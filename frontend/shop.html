@@ -1,0 +1,946 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Shop exclusive handmade products at Handmade Heavens.">
+
+    <title>Shop All Products | Handmade Heavens</title>
+
+    <link rel="icon" href="images/logo.png">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<script src="/js/api.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="announcement-bar">
+        Handcrafted with Love | Made for You
+    </div>
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+
+                <img src="images/logo.png"
+                     alt="Handmade Heavens">
+
+            </a>
+
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <ul class="navigation" id="navigation">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li class="dropdown">
+
+                    <button type="button"
+                            class="dropdown-toggle">
+
+                        Shop
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+                            <a href="shop.html">
+                                All Products
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=bangles">
+                                Thread Bangles
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=earrings">
+                                Handmade Earrings
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=necklaces">
+                                Designer Necklaces
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=sarees">
+                                Handmade Sarees
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=blouses">
+                                Maggam Blouses
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=tops">
+                                Embroidered Tops
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <li>
+                    <a href="customize.html">Customize</a>
+                </li>
+
+                <li>
+                    <a href="about.html">About Us</a>
+                </li>
+
+                <li>
+                    <a href="contact.html">Contact</a>
+                </li>
+
+            </ul>
+
+
+            <!-- NAVIGATION ICONS -->
+
+            <div class="nav-icons">
+
+                <button type="button"
+                        id="searchToggle"
+                        aria-label="Search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+                <a href="login.html" aria-label="My account">
+
+                    <i class="fa-regular fa-user"></i>
+
+                </a>
+
+                <a href="wishlist.html" aria-label="Wishlist">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                    <span id="wishlistCount">0</span>
+
+                </a>
+
+                <a href="cart.html" aria-label="Shopping cart">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    <span id="cartCount">0</span>
+
+                </a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- HEADER SEARCH -->
+
+        <div class="search-panel" id="searchPanel" hidden>
+
+            <form action="shop.html" method="GET">
+
+                <input type="search"
+                       name="search"
+                       placeholder="Search handmade products..."
+                       aria-label="Search products"
+                       required>
+
+                <button type="submit" aria-label="Submit search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+
+            <a href="index.html">Home</a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <span>All Products</span>
+
+        </div>
+
+
+        <!-- SHOP BANNER -->
+
+        <section class="shop-hero">
+
+            <div class="shop-hero-content">
+
+                <span class="section-subtitle">
+                    THE ART OF HANDCRAFTED ELEGANCE
+                </span>
+
+                <h1>Explore Our Collections</h1>
+
+                <p>
+                    Discover beautiful handmade creations,
+                    inspired by Indian heritage and crafted
+                    with love for every occasion.
+                </p>
+
+                <a href="#shopCollection"
+                   class="collection-button">
+
+                    Discover Products
+
+                    <i class="fa-solid fa-arrow-down"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORY QUICK FILTERS -->
+
+        <section class="category-navigation"
+                 aria-label="Product categories">
+
+            <a href="shop.html?category=all"
+               class="active"
+               data-shop-category="all">
+
+                All Products
+
+            </a>
+
+            <a href="shop.html?category=bangles"
+               data-shop-category="bangles">
+
+                Bangles
+
+            </a>
+
+            <a href="shop.html?category=earrings"
+               data-shop-category="earrings">
+
+                Earrings
+
+            </a>
+
+            <a href="shop.html?category=necklaces"
+               data-shop-category="necklaces">
+
+                Necklaces
+
+            </a>
+
+            <a href="shop.html?category=sarees"
+               data-shop-category="sarees">
+
+                Sarees
+
+            </a>
+
+            <a href="shop.html?category=blouses"
+               data-shop-category="blouses">
+
+                Blouses
+
+            </a>
+
+            <a href="shop.html?category=tops"
+               data-shop-category="tops">
+
+                Tops
+
+            </a>
+
+        </section>
+
+
+        <!-- MAIN SHOP SECTION -->
+
+        <section class="collection-section"
+                 id="shopCollection">
+
+            <div class="collection-heading">
+
+                <span class="section-subtitle">
+                    HANDMADE WITH LOVE
+                </span>
+
+                <h2>Shop All Products</h2>
+
+                <p>
+                    Find something beautiful for every occasion.
+                </p>
+
+            </div>
+
+
+            <div class="shop-layout">
+
+                <!-- FILTER SIDEBAR -->
+
+                <aside class="shop-sidebar"
+                       id="shopSidebar">
+
+                    <div class="filter-header">
+
+                        <h2>
+                            <i class="fa-solid fa-sliders"></i>
+                            Filters
+                        </h2>
+
+                        <button type="button"
+                                id="resetFilters">
+
+                            Reset All
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- CATEGORY FILTER -->
+
+                    <div class="filter-group">
+
+                        <h3>Categories</h3>
+
+                        <label class="filter-option">
+
+                            <input type="checkbox"
+                                   name="category"
+                                   value="bangles">
+
+                            <span>Thread Bangles</span>
+
+                            <span class="filter-count">6</span>
+
+                        </label>
+
+                        <label class="filter-option">
+
+                            <input type="checkbox"
+                                   name="category"
+                                   value="earrings">
+
+                            <span>Handmade Earrings</span>
+
+                            <span class="filter-count">6</span>
+
+                        </label>
+
+                        <label class="filter-option">
+
+                            <input type="checkbox"
+                                   name="category"
+                                   value="necklaces">
+
+                            <span>Designer Necklaces</span>
+
+                            <span class="filter-count">6</span>
+
+                        </label>
+
+                        <label class="filter-option">
+
+                            <input type="checkbox"
+                                   name="category"
+                                   value="sarees">
+
+                            <span>Handmade Sarees</span>
+
+                            <span class="filter-count">6</span>
+
+                        </label>
+
+                        <label class="filter-option">
+
+                            <input type="checkbox"
+                                   name="category"
+                                   value="blouses">
+
+                            <span>Maggam Blouses</span>
+
+                            <span class="filter-count">6</span>
+
+                        </label>
+
+                        <label class="filter-option">
+
+                            <input type="checkbox"
+                                   name="category"
+                                   value="tops">
+
+                            <span>Embroidered Tops</span>
+
+                            <span class="filter-count">6</span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- PRICE FILTER -->
+
+                    <div class="filter-group">
+
+                        <h3>Price Range</h3>
+
+                        <div class="price-filter-inputs">
+
+                            <div>
+
+                                <label for="minPrice">
+                                    Minimum (₹)
+                                </label>
+
+                                <input type="number"
+                                       id="minPrice"
+                                       min="0"
+                                       max="5000"
+                                       value="0">
+
+                            </div>
+
+                            <div>
+
+                                <label for="maxPrice">
+                                    Maximum (₹)
+                                </label>
+
+                                <input type="number"
+                                       id="maxPrice"
+                                       min="0"
+                                       max="5000"
+                                       value="5000">
+
+                            </div>
+
+                        </div>
+
+                        <button type="button"
+                                class="apply-filter-button"
+                                id="applyPriceFilter">
+
+                            Apply Price
+
+                        </button>
+
+                        <p id="priceFilterError"
+                           role="alert"
+                           hidden>
+
+                            Please enter a valid price range.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- COLLECTION FILTER -->
+
+                    <div class="filter-group">
+
+                        <h3>Collections</h3>
+
+                        <label class="filter-option">
+
+                            <input type="checkbox"
+                                   name="collection"
+                                   value="festive">
+
+                            <span>Festive Collection</span>
+
+                        </label>
+
+                        <label class="filter-option">
+
+                            <input type="checkbox"
+                                   name="collection"
+                                   value="regular">
+
+                            <span>Everyday Collection</span>
+
+                        </label>
+
+                        <label class="filter-option">
+
+                            <input type="checkbox"
+                                   id="bestsellerFilter">
+
+                            <span>Bestsellers Only</span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- DISCOUNT FILTER -->
+
+                    <div class="filter-group">
+
+                        <h3>Discount</h3>
+
+                        <label class="filter-option">
+
+                            <input type="radio"
+                                   name="discount"
+                                   value="0"
+                                   checked>
+
+                            <span>All Products</span>
+
+                        </label>
+
+                        <label class="filter-option">
+
+                            <input type="radio"
+                                   name="discount"
+                                   value="10">
+
+                            <span>10% and above</span>
+
+                        </label>
+
+                        <label class="filter-option">
+
+                            <input type="radio"
+                                   name="discount"
+                                   value="20">
+
+                            <span>20% and above</span>
+
+                        </label>
+
+                        <label class="filter-option">
+
+                            <input type="radio"
+                                   name="discount"
+                                   value="30">
+
+                            <span>30% and above</span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- CUSTOMIZATION PROMOTION -->
+
+                    <div class="sidebar-promotion">
+
+                        <i class="fa-solid fa-palette"></i>
+
+                        <h3>Made Just for You</h3>
+
+                        <p>
+                            Personalize your favourite
+                            handmade designs.
+                        </p>
+
+                        <a href="customize.html">
+                            Customize Now
+                        </a>
+
+                    </div>
+
+                </aside>
+
+
+                <!-- PRODUCTS AREA -->
+
+                <div class="shop-main">
+
+
+                    <!-- MOBILE FILTER BUTTON -->
+
+                    <button type="button"
+                            class="mobile-filter-button"
+                            id="mobileFilterToggle"
+                            aria-controls="shopSidebar"
+                            aria-expanded="false">
+
+                        <i class="fa-solid fa-sliders"></i>
+
+                        Show Filters
+
+                    </button>
+
+
+                    <!-- PRODUCT TOOLBAR -->
+
+                    <div class="collection-toolbar">
+
+                        <p id="productCount"
+                           aria-live="polite">
+
+                            Loading products...
+
+                        </p>
+
+                        <div class="collection-controls">
+
+                            <div class="collection-search">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                <input type="search"
+                                       id="shopSearch"
+                                       placeholder="Search products..."
+                                       aria-label="Search products">
+
+                            </div>
+
+                            <select id="sortProducts"
+                                    aria-label="Sort products">
+
+                                <option value="default">
+                                    Recommended
+                                </option>
+
+                                <option value="price-low">
+                                    Price: Low to High
+                                </option>
+
+                                <option value="price-high">
+                                    Price: High to Low
+                                </option>
+
+                                <option value="name-az">
+                                    Name: A to Z
+                                </option>
+
+                                <option value="discount">
+                                    Highest Discount
+                                </option>
+
+                                <option value="bestsellers">
+                                    Bestsellers First
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTIVE FILTERS -->
+
+                    <div class="active-filters"
+                         id="activeFilters"
+                         aria-live="polite">
+
+                    </div>
+
+
+                    <!-- DYNAMIC PRODUCT GRID -->
+
+                    <div class="product-grid category-product-grid shop-product-grid"
+                         id="shopProducts">
+
+                        <!-- All 36 products will be
+                             inserted using JavaScript -->
+
+                    </div>
+
+
+                    <!-- NO PRODUCTS MESSAGE -->
+
+                    <div class="empty-products"
+                         id="emptyProducts"
+                         hidden>
+
+                        <i class="fa-solid fa-box-open"></i>
+
+                        <h3>No products found</h3>
+
+                        <p>
+                            Try changing your filters
+                            or search keywords.
+                        </p>
+
+                        <button type="button"
+                                id="clearFilters">
+
+                            Clear All Filters
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- PAGINATION -->
+
+                    <div class="shop-pagination"
+                         id="shopPagination"
+                         aria-label="Product pages">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMIZATION SECTION -->
+
+        <section class="category-customization">
+
+            <div class="category-custom-image">
+
+                <img src="images/customization/custom-design.png"
+                     alt="Customized handmade products"
+                     loading="lazy">
+
+            </div>
+
+            <div class="category-custom-content">
+
+                <span class="section-subtitle">
+                    YOUR VISION, OUR CRAFT
+                </span>
+
+                <h2>Designed Especially for You</h2>
+
+                <p>
+                    Choose your favourite colours, patterns,
+                    sizes and decorations. Let us create
+                    something that reflects your personality.
+                </p>
+
+                <div class="custom-features">
+
+                    <span>
+                        <i class="fa-solid fa-check"></i>
+                        Personalized colours
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-check"></i>
+                        Exclusive handmade designs
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-check"></i>
+                        Customized sizes
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-check"></i>
+                        Special occasion collections
+                    </span>
+
+                </div>
+
+                <a href="customize.html"
+                   class="customize-category-button">
+
+                    Start Customizing
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SHOPPING BENEFITS -->
+
+        <section class="collection-benefits">
+
+            <div class="collection-benefit">
+
+                <i class="fa-solid fa-hands-holding-heart"></i>
+
+                <h3>Handcrafted</h3>
+
+                <p>Made with love and care</p>
+
+            </div>
+
+            <div class="collection-benefit">
+
+                <i class="fa-solid fa-gem"></i>
+
+                <h3>Premium Designs</h3>
+
+                <p>Inspired by Indian craftsmanship</p>
+
+            </div>
+
+            <div class="collection-benefit">
+
+                <i class="fa-solid fa-palette"></i>
+
+                <h3>Personalization</h3>
+
+                <p>Made according to your preferences</p>
+
+            </div>
+
+            <div class="collection-benefit">
+
+                <i class="fa-solid fa-headset"></i>
+
+                <h3>Customer Support</h3>
+
+                <p>Here to help you shop</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-column">
+
+                <img src="images/logo.png"
+                     alt="Handmade Heavens"
+                     class="footer-logo">
+
+                <p>
+                    Celebrating Indian craftsmanship
+                    through beautiful handmade creations.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="customize.html">Customize</a>
+                <a href="about.html">About Us</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Collections</h3>
+
+                <a href="category.html?type=bangles">Bangles</a>
+                <a href="category.html?type=earrings">Earrings</a>
+                <a href="category.html?type=necklaces">Necklaces</a>
+                <a href="category.html?type=sarees">Sarees</a>
+                <a href="category.html?type=blouses">Blouses</a>
+                <a href="category.html?type=tops">Tops</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Customer Care</h3>
+
+                <a href="contact.html">Contact Us</a>
+                <a href="orders.html">My Orders</a>
+                <a href="wishlist.html">My Wishlist</a>
+                <a href="privacy.html">Privacy Policy</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Handmade Heavens.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+
+    <button type="button"
+            class="whatsapp-button"
+            id="whatsappButton"
+            aria-label="Contact us on WhatsApp">
+
+        <i class="fa-brands fa-whatsapp"></i>
+
+    </button>
+
+
+    <!-- JAVASCRIPT FILES -->
+
+    <script src="js/products.js" defer></script>
+
+    <script src="js/script.js" defer></script>
+
+    <script src="js/shop.js" defer></script>
+
+    <script src="js/whatsapp.js" defer></script>
+
+<script src="/js/live-products.js" defer></script>
+<script src="/js/session.js" defer></script>
+<script src="/js/live-shopping.js" defer></script>
+</body>
+
+</html>

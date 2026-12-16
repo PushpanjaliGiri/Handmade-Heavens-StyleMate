@@ -1,0 +1,1736 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Learn how Handmade Heavens StyleMate handles customer information and privacy.">
+
+    <title>Privacy Policy | Handmade Heavens StyleMate</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- EXISTING CSS FILES -->
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+
+        :root {
+            --privacy-green: #174D3B;
+            --privacy-crimson: #9D2342;
+            --privacy-gold: #C5A059;
+            --privacy-cream: #FBF6EC;
+            --privacy-border: #E3D8C5;
+            --privacy-muted: #756F65;
+        }
+
+        .privacy-page {
+            background: var(--privacy-cream);
+            font-family: 'Poppins', sans-serif;
+            min-height: 80vh;
+        }
+
+        .privacy-page * {
+            box-sizing: border-box;
+        }
+
+        .privacy-page a {
+            text-decoration: none;
+        }
+
+        /* HERO SECTION */
+
+        .privacy-hero {
+            background: linear-gradient(
+                135deg,
+                #103D30,
+                #28634C
+            );
+
+            color: white;
+            padding: 60px 25px;
+            text-align: center;
+        }
+
+        .privacy-hero > i {
+            color: var(--privacy-gold);
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .privacy-hero h1 {
+            font-family: 'Lora', Georgia, serif;
+            font-size: clamp(30px, 5vw, 48px);
+            color: white;
+            margin: 0 0 18px;
+        }
+
+        .privacy-hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #E9DDC6;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* MAIN CONTAINER */
+
+        .privacy-container {
+            width: 92%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 45px 0 65px;
+        }
+
+        .privacy-layout {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            align-items: start;
+            gap: 30px;
+        }
+
+        /* SIDEBAR */
+
+        .privacy-sidebar {
+            position: sticky;
+            top: 130px;
+
+            background: white;
+            border: 1px solid var(--privacy-border);
+            border-radius: 9px;
+
+            padding: 25px;
+        }
+
+        .privacy-sidebar h2 {
+            font-family: 'Lora', Georgia, serif;
+            color: var(--privacy-green);
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .privacy-sidebar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .privacy-sidebar li {
+            border-bottom: 1px solid #F0E8D9;
+            list-style: none;
+        }
+
+        .privacy-sidebar a {
+            display: block;
+            padding: 13px 0;
+            font-size: 12px;
+            color: var(--privacy-muted);
+            line-height: 1.6;
+        }
+
+        .privacy-sidebar a:hover {
+            color: var(--privacy-crimson);
+        }
+
+        /* POLICY CONTENT */
+
+        .privacy-content {
+            min-width: 0;
+            background: white;
+            border: 1px solid var(--privacy-border);
+            border-radius: 10px;
+            padding: 40px;
+
+            box-shadow:
+                0 8px 25px rgba(23,46,69,0.05);
+        }
+
+        .privacy-introduction {
+            background: #F7F2E8;
+            border-left: 4px solid var(--privacy-gold);
+            padding: 22px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .privacy-introduction h2 {
+            color: var(--privacy-green);
+            font-family: 'Lora', Georgia, serif;
+            font-size: 25px;
+            margin: 0 0 15px;
+        }
+
+        .privacy-section {
+            padding: 25px 0;
+            border-bottom: 1px solid var(--privacy-border);
+            scroll-margin-top: 150px;
+        }
+
+        .privacy-section:last-child {
+            border-bottom: none;
+        }
+
+        .privacy-section h2 {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            font-family: 'Lora', Georgia, serif;
+            color: var(--privacy-green);
+            font-size: 24px;
+            line-height: 1.5;
+
+            margin: 0 0 20px;
+        }
+
+        .privacy-section h2 i {
+            color: var(--privacy-gold);
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .privacy-section h3 {
+            color: var(--privacy-green);
+            font-size: 15px;
+            font-weight: 600;
+            margin: 22px 0 12px;
+        }
+
+        .privacy-content p {
+            color: var(--privacy-muted);
+            font-size: 13px;
+            line-height: 2;
+            margin: 0 0 15px;
+        }
+
+        .privacy-content ul {
+            padding-left: 23px;
+            margin: 15px 0;
+        }
+
+        .privacy-content li {
+            color: var(--privacy-muted);
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 9px;
+            list-style: disc;
+        }
+
+        .privacy-content strong {
+            color: var(--privacy-green);
+        }
+
+        .privacy-content a {
+            color: var(--privacy-crimson);
+            font-weight: 500;
+        }
+
+        /* INFORMATION BOX */
+
+        .privacy-note {
+            padding: 18px;
+            margin-top: 18px;
+            background: #F4EDDF;
+            border: 1px solid var(--privacy-border);
+            border-radius: 6px;
+        }
+
+        .privacy-note p {
+            margin: 0;
+        }
+
+        /* DATA TABLE */
+
+        .privacy-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .privacy-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .privacy-table th {
+            background: var(--privacy-green);
+            color: white;
+            text-align: left;
+            padding: 13px;
+            font-size: 12px;
+        }
+
+        .privacy-table td {
+            color: var(--privacy-muted);
+            font-size: 12px;
+            line-height: 1.8;
+            padding: 13px;
+            border: 1px solid var(--privacy-border);
+        }
+
+        .privacy-table tr:nth-child(even) {
+            background: #FBF6EC;
+        }
+
+        /* PRIVACY CONTACT */
+
+        .privacy-contact-card {
+            background: var(--privacy-green);
+            border-radius: 10px;
+            padding: 35px 25px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .privacy-contact-card > i {
+            color: var(--privacy-gold);
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .privacy-contact-card h2 {
+            color: white;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .privacy-contact-card p {
+            color: #E9DDC6;
+        }
+
+        .privacy-contact-card a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            background: #168C48;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .privacy-contact-card a:hover {
+            background: #116B37;
+        }
+
+        /* BOTTOM BUTTONS */
+
+        .privacy-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .privacy-action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            background: var(--privacy-green);
+            color: white !important;
+            padding: 13px 22px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .privacy-action-button:hover {
+            background: var(--privacy-crimson);
+        }
+
+        .privacy-page a:focus-visible {
+            outline: 3px solid var(--privacy-gold);
+            outline-offset: 4px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 950px) {
+
+            .privacy-layout {
+                grid-template-columns: 220px minmax(0, 1fr);
+                gap: 20px;
+            }
+
+            .privacy-content {
+                padding: 25px;
+            }
+
+            .privacy-sidebar {
+                padding: 20px;
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .privacy-container {
+                width: 94%;
+                padding: 25px 0 40px;
+            }
+
+            .privacy-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .privacy-sidebar {
+                position: static;
+            }
+
+            .privacy-sidebar ul {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .privacy-sidebar a {
+                font-size: 11px;
+            }
+
+            .privacy-content {
+                padding: 22px 18px;
+            }
+
+            .privacy-section h2 {
+                font-size: 20px;
+            }
+
+            .privacy-hero {
+                padding: 45px 20px;
+            }
+
+            .privacy-section {
+                scroll-margin-top: 100px;
+            }
+
+        }
+
+        @media (max-width: 400px) {
+
+            .privacy-sidebar ul {
+                grid-template-columns: 1fr;
+            }
+
+            .privacy-actions a {
+                width: 100%;
+            }
+
+        }
+
+        @media print {
+
+            .header,
+            .announcement-bar,
+            .footer,
+            .whatsapp-float,
+            .privacy-sidebar,
+            .privacy-actions {
+                display: none !important;
+            }
+
+            .privacy-layout {
+                display: block;
+            }
+
+            .privacy-content {
+                border: none;
+                box-shadow: none;
+            }
+
+        }
+
+    </style>
+
+<script src="/js/api.js" defer></script>
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+
+<div class="announcement-bar">
+    Handcrafted with Love | Made Especially for You
+</div>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="navbar">
+
+        <a href="index.html" class="logo">
+            <img src="images/logo.png"
+                 alt="Handmade Heavens StyleMate">
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <ul class="navigation">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li class="dropdown">
+
+                    <button type="button"
+                            class="dropdown-toggle">
+
+                        Shop
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+                            <a href="shop.html">All Products</a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=bangles">
+                                Thread Bangles
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=earrings">
+                                Earrings
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=necklaces">
+                                Necklaces
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=sarees">
+                                Sarees
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=blouses">
+                                Blouses
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=tops">
+                                Tops
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <li>
+                    <a href="customize.html">Customize</a>
+                </li>
+
+                <li>
+                    <a href="virtual-tryon.html">
+                        Virtual Try-On
+                    </a>
+                </li>
+
+                <li>
+                    <a href="about.html">About Us</a>
+                </li>
+
+                <li>
+                    <a href="contact.html">Contact Us</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div class="header-icons">
+
+            <a href="login.html" aria-label="My Account">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+            <a href="wishlist.html" aria-label="Wishlist">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <span id="wishlistCount">0</span>
+
+            </a>
+
+            <a href="cart.html" aria-label="Shopping Cart">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span id="cartCount">0</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="privacy-page">
+
+    <!-- BREADCRUMB -->
+
+    <div class="product-breadcrumb">
+
+        <a href="index.html">Home</a>
+
+        <i class="fa-solid fa-angle-right"></i>
+
+        <span>Privacy Policy</span>
+
+    </div>
+
+    <!-- HERO -->
+
+    <section class="privacy-hero">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <h1>Privacy Policy</h1>
+
+        <p>
+            Your privacy matters to us.
+            Learn how Handmade Heavens StyleMate
+            handles information during your
+            shopping experience.
+        </p>
+
+    </section>
+
+    <div class="privacy-container">
+
+        <div class="privacy-layout">
+
+            <!-- SIDEBAR -->
+
+            <aside class="privacy-sidebar">
+
+                <h2>Contents</h2>
+
+                <ul>
+
+                    <li>
+                        <a href="#introduction">
+                            01. Introduction
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#information">
+                            02. Information We Collect
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#information-use">
+                            03. Use of Information
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#accounts">
+                            04. Customer Accounts
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#orders">
+                            05. Orders and Payments
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#customization">
+                            06. Customization Requests
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#virtual-tryon">
+                            07. Virtual Try-On
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#browser-storage">
+                            08. Browser Storage
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#third-party">
+                            09. Third-Party Services
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#security">
+                            10. Data Security
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#retention">
+                            11. Data Retention
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#rights">
+                            12. Privacy Choices
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#children">
+                            13. Children's Privacy
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#updates">
+                            14. Policy Updates
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#contact">
+                            15. Contact Information
+                        </a>
+                    </li>
+
+                </ul>
+
+            </aside>
+
+            <!-- POLICY CONTENT -->
+
+            <article class="privacy-content">
+
+                <div class="privacy-introduction">
+
+                    <h2>Handmade Heavens StyleMate</h2>
+
+                    <p>
+                        Privacy Policy — Development Version
+                    </p>
+
+                    <p>
+                        Last updated: 16 December 2026
+                    </p>
+
+                    <p>
+                        This policy describes the current
+                        demonstration website. It will be
+                        reviewed and updated before the
+                        production website is launched.
+                    </p>
+
+                </div>
+
+                <!-- 1. INTRODUCTION -->
+
+                <section class="privacy-section"
+                         id="introduction">
+
+                    <h2>
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        1. Introduction
+
+                    </h2>
+
+                    <p>
+                        Welcome to Handmade Heavens StyleMate,
+                        a shopping platform designed for
+                        handmade accessories, clothing and
+                        personalized fashion.
+                    </p>
+
+                    <p>
+                        This Privacy Policy explains the
+                        information that may be processed
+                        when you browse products, prepare
+                        an order request, use customization
+                        features or contact us.
+                    </p>
+
+                    <p>
+                        Please review this information
+                        before providing personal details.
+                    </p>
+
+                </section>
+
+                <!-- 2. INFORMATION COLLECTION -->
+
+                <section class="privacy-section"
+                         id="information">
+
+                    <h2>
+
+                        <i class="fa-solid fa-database"></i>
+
+                        2. Information We Collect
+
+                    </h2>
+
+                    <p>
+                        Depending on the features you use,
+                        the website may process the following
+                        information:
+                    </p>
+
+                    <div class="privacy-table-wrapper">
+
+                        <table class="privacy-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Information</th>
+                                    <th>Purpose</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Full name</td>
+                                    <td>Customer identification</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Mobile number</td>
+                                    <td>Customer communication</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Email address</td>
+                                    <td>Account and enquiry assistance</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Delivery address</td>
+                                    <td>Preparing delivery requests</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Shopping preferences</td>
+                                    <td>Wishlist and shopping cart</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Product measurements</td>
+                                    <td>Personalized product requests</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Reference images</td>
+                                    <td>Customization previews</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Camera or uploaded photos</td>
+                                    <td>Virtual try-on functionality</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Payment preference</td>
+                                    <td>Order request preparation</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p>
+                        Only provide information relevant
+                        to your shopping or service request.
+                    </p>
+
+                </section>
+
+                <!-- 3. INFORMATION USE -->
+
+                <section class="privacy-section"
+                         id="information-use">
+
+                    <h2>
+
+                        <i class="fa-solid fa-list-check"></i>
+
+                        3. How Information Is Used
+
+                    </h2>
+
+                    <p>
+                        Information may be used for the
+                        following purposes:
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            Preparing customer order requests.
+                        </li>
+
+                        <li>
+                            Providing product information
+                            and shopping assistance.
+                        </li>
+
+                        <li>
+                            Processing customization enquiries.
+                        </li>
+
+                        <li>
+                            Maintaining shopping cart
+                            and wishlist information.
+                        </li>
+
+                        <li>
+                            Supporting virtual product previews.
+                        </li>
+
+                        <li>
+                            Communicating about delivery,
+                            availability and payment preferences.
+                        </li>
+
+                        <li>
+                            Supporting customer accounts
+                            when authentication becomes available.
+                        </li>
+
+                    </ul>
+
+                </section>
+
+                <!-- 4. ACCOUNTS -->
+
+                <section class="privacy-section"
+                         id="accounts">
+
+                    <h2>
+
+                        <i class="fa-solid fa-user-lock"></i>
+
+                        4. Customer Accounts
+
+                    </h2>
+
+                    <p>
+                        Registration and login interfaces
+                        allow customers to enter account
+                        information.
+                    </p>
+
+                    <p>
+                        Backend authentication is currently
+                        under development. Functional customer
+                        accounts and password recovery will
+                        become available after integration.
+                    </p>
+
+                    <p>
+                        The frontend does not intentionally
+                        save account passwords in browser
+                        local storage.
+                    </p>
+
+                    <p>
+                        If the Remember Me option is used
+                        after successful login, the email
+                        address may be remembered in the
+                        browser.
+                    </p>
+
+                    <div class="privacy-note">
+
+                        <p>
+                            <strong>Security advice:</strong>
+                            Do not enter real account passwords
+                            into the development website.
+                            Never share your passwords,
+                            banking PINs or OTPs through
+                            customer support messages.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- 5. ORDERS AND PAYMENTS -->
+
+                <section class="privacy-section"
+                         id="orders">
+
+                    <h2>
+
+                        <i class="fa-solid fa-credit-card"></i>
+
+                        5. Orders and Payments
+
+                    </h2>
+
+                    <p>
+                        The checkout process prepares
+                        order requests containing selected
+                        products, quantities, contact details,
+                        delivery information and payment
+                        preferences.
+                    </p>
+
+                    <p>
+                        These details may be included
+                        in a WhatsApp message that you
+                        choose to send to the seller.
+                    </p>
+
+                    <p>
+                        The website currently offers
+                        Cash on Delivery and UPI as
+                        payment preferences only.
+                    </p>
+
+                    <p>
+                        Online payment processing is not
+                        currently connected. Preparing an
+                        order request does not confirm an
+                        order or complete a payment.
+                    </p>
+
+                </section>
+
+                <!-- 6. CUSTOMIZATION -->
+
+                <section class="privacy-section"
+                         id="customization">
+
+                    <h2>
+
+                        <i class="fa-solid fa-palette"></i>
+
+                        6. Customization Requests
+
+                    </h2>
+
+                    <p>
+                        When preparing a personalized
+                        product request, you may provide:
+                    </p>
+
+                    <ul>
+
+                        <li>Product category and design preferences.</li>
+
+                        <li>Preferred colours and measurements.</li>
+
+                        <li>Quantity and estimated budget.</li>
+
+                        <li>Occasion and preferred delivery date.</li>
+
+                        <li>Reference images and design descriptions.</li>
+
+                        <li>Customer contact information.</li>
+
+                    </ul>
+
+                    <p>
+                        The customization form allows
+                        local reference-image previews.
+                        Customers may manually attach
+                        reference images to their WhatsApp
+                        conversation when necessary.
+                    </p>
+
+                    <p>
+                        Please avoid sharing confidential
+                        information or images belonging
+                        to others without their permission.
+                    </p>
+
+                </section>
+
+                <!-- 7. VIRTUAL TRY ON -->
+
+                <section class="privacy-section"
+                         id="virtual-tryon">
+
+                    <h2>
+
+                        <i class="fa-solid fa-camera"></i>
+
+                        7. Virtual Try-On and Photos
+
+                    </h2>
+
+                    <p>
+                        The virtual try-on feature is
+                        intended to provide illustrative
+                        product previews.
+                    </p>
+
+                    <p>
+                        Depending on the implementation,
+                        this feature may request permission
+                        to access your camera or allow
+                        you to select a photo.
+                    </p>
+
+                    <p>
+                        You can deny camera access or
+                        revoke camera permissions through
+                        your browser settings.
+                    </p>
+
+                    <p>
+                        The complete image-processing
+                        behaviour, storage and third-party
+                        dependencies are still being
+                        reviewed during development.
+                    </p>
+
+                    <div class="privacy-note">
+
+                        <p>
+                            <strong>Development notice:</strong>
+                            Use sample or non-sensitive
+                            images during testing. Do not
+                            upload confidential or private
+                            photographs until the feature's
+                            privacy behaviour is verified.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- 8. BROWSER STORAGE -->
+
+                <section class="privacy-section"
+                         id="browser-storage">
+
+                    <h2>
+
+                        <i class="fa-solid fa-hard-drive"></i>
+
+                        8. Browser Storage
+
+                    </h2>
+
+                    <p>
+                        The current website uses browser
+                        local storage to maintain some
+                        shopping information.
+                    </p>
+
+                    <div class="privacy-table-wrapper">
+
+                        <table class="privacy-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Storage Item</th>
+                                    <th>Purpose</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Shopping Cart</td>
+                                    <td>Selected products and quantities</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Wishlist</td>
+                                    <td>Favourite products</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Order History</td>
+                                    <td>Prepared order requests</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Customization Requests</td>
+                                    <td>Personalized product requests</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Remembered Email</td>
+                                    <td>Optional login convenience</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p>
+                        Locally stored information may
+                        remain available after closing
+                        the browser and can be accessible
+                        to other people using the same
+                        browser profile.
+                    </p>
+
+                    <p>
+                        You can remove your locally
+                        saved order history using the
+                        Clear Local History option on
+                        the My Orders page.
+                    </p>
+
+                    <p>
+                        Browser site settings can also
+                        be used to clear website storage.
+                        This may remove saved shopping
+                        preferences and order requests.
+                    </p>
+
+                    <a href="orders.html">
+                        Manage Local Order History →
+                    </a>
+
+                </section>
+
+                <!-- 9. THIRD PARTY SERVICES -->
+
+                <section class="privacy-section"
+                         id="third-party">
+
+                    <h2>
+
+                        <i class="fa-solid fa-share-nodes"></i>
+
+                        9. Third-Party Services
+
+                    </h2>
+
+                    <p>
+                        The website uses or links to
+                        third-party services to support
+                        certain features.
+                    </p>
+
+                    <h3>WhatsApp</h3>
+
+                    <p>
+                        When you choose to send an order,
+                        customization request or enquiry,
+                        WhatsApp opens with a prepared
+                        message containing the information
+                        you entered.
+                    </p>
+
+                    <p>
+                        WhatsApp handles information
+                        according to its own privacy policy.
+                    </p>
+
+                    <a href="https://www.whatsapp.com/legal/privacy-policy"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        WhatsApp Privacy Policy →
+
+                    </a>
+
+                    <h3>Google Fonts and External Resources</h3>
+
+                    <p>
+                        External font and icon services
+                        may receive technical information,
+                        such as IP addresses and browser
+                        request details, when their
+                        resources are loaded.
+                    </p>
+
+                    <h3>Future Payment and Delivery Partners</h3>
+
+                    <p>
+                        Additional information about
+                        payment processors and delivery
+                        partners will be provided when
+                        these services are integrated.
+                    </p>
+
+                </section>
+
+                <!-- 10. SECURITY -->
+
+                <section class="privacy-section"
+                         id="security">
+
+                    <h2>
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        10. Data Security
+
+                    </h2>
+
+                    <p>
+                        The production website is intended
+                        to use appropriate security measures,
+                        including:
+                    </p>
+
+                    <ul>
+
+                        <li>Secure HTTPS communication.</li>
+
+                        <li>Server-side input validation.</li>
+
+                        <li>Secure password hashing.</li>
+
+                        <li>Controlled database access.</li>
+
+                        <li>Protected customer authentication.</li>
+
+                        <li>Authorized administrative access.</li>
+
+                    </ul>
+
+                    <p>
+                        These measures require completion
+                        and verification of the backend
+                        before production deployment.
+                    </p>
+
+                    <p>
+                        No website or information storage
+                        method can guarantee absolute security.
+                    </p>
+
+                </section>
+
+                <!-- 11. RETENTION -->
+
+                <section class="privacy-section"
+                         id="retention">
+
+                    <h2>
+
+                        <i class="fa-regular fa-clock"></i>
+
+                        11. Data Retention
+
+                    </h2>
+
+                    <p>
+                        Browser-stored information may
+                        remain on your device until you
+                        clear it or the website removes it.
+                    </p>
+
+                    <p>
+                        Removing browser information
+                        does not automatically remove
+                        messages previously sent through
+                        WhatsApp or records retained
+                        by the seller.
+                    </p>
+
+                    <p>
+                        Production database retention
+                        periods and deletion procedures
+                        will be defined before the
+                        backend service becomes available.
+                    </p>
+
+                </section>
+
+                <!-- 12. RIGHTS -->
+
+                <section class="privacy-section"
+                         id="rights">
+
+                    <h2>
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                        12. Your Privacy Choices
+
+                    </h2>
+
+                    <p>
+                        You can take the following steps
+                        to manage your information:
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            Browse products without creating
+                            a customer account.
+                        </li>
+
+                        <li>
+                            Choose whether to send an
+                            enquiry or order request.
+                        </li>
+
+                        <li>
+                            Decline optional marketing consent.
+                        </li>
+
+                        <li>
+                            Remove products from your
+                            shopping cart and wishlist.
+                        </li>
+
+                        <li>
+                            Clear locally saved order history.
+                        </li>
+
+                        <li>
+                            Manage camera permissions
+                            through browser settings.
+                        </li>
+
+                        <li>
+                            Contact us to request access,
+                            correction or deletion of
+                            information held by the seller,
+                            subject to applicable requirements.
+                        </li>
+
+                    </ul>
+
+                    <p>
+                        Applicable privacy and consumer
+                        rights remain unaffected by
+                        this policy.
+                    </p>
+
+                </section>
+
+                <!-- 13. CHILDREN -->
+
+                <section class="privacy-section"
+                         id="children">
+
+                    <h2>
+
+                        <i class="fa-solid fa-children"></i>
+
+                        13. Children's Privacy
+
+                    </h2>
+
+                    <p>
+                        This shopping website is intended
+                        for adults. Children should not
+                        independently submit personal
+                        information or prepare purchases.
+                    </p>
+
+                    <p>
+                        Parents or legal guardians should
+                        manage purchases and communications
+                        on behalf of children.
+                    </p>
+
+                    <p>
+                        Contact us if you believe a child
+                        has provided personal information
+                        without appropriate authorization.
+                    </p>
+
+                </section>
+
+                <!-- 14. UPDATES -->
+
+                <section class="privacy-section"
+                         id="updates">
+
+                    <h2>
+
+                        <i class="fa-solid fa-file-pen"></i>
+
+                        14. Changes to This Policy
+
+                    </h2>
+
+                    <p>
+                        This Privacy Policy may be
+                        updated as website features,
+                        services and information-handling
+                        practices change.
+                    </p>
+
+                    <p>
+                        The policy will be reviewed
+                        before production deployment,
+                        backend activation and payment
+                        integration.
+                    </p>
+
+                </section>
+
+                <!-- 15. CONTACT -->
+
+                <section class="privacy-section"
+                         id="contact">
+
+                    <h2>
+
+                        <i class="fa-regular fa-envelope"></i>
+
+                        15. Contact Information
+
+                    </h2>
+
+                    <p>
+                        If you have questions about
+                        privacy, personal information
+                        or this policy, contact Handmade
+                        Heavens StyleMate using the
+                        following customer support channel.
+                    </p>
+
+                    <p>
+
+                        <strong>Business Name:</strong>
+
+                        Handmade Heavens StyleMate
+
+                    </p>
+
+                    <p>
+
+                        <strong>WhatsApp:</strong>
+
+                        <a href="https://wa.me/917981946018"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            +91 7981946018
+
+                        </a>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Contact Page:</strong>
+
+                        <a href="contact.html">
+                            Contact Us
+                        </a>
+
+                    </p>
+
+                </section>
+
+                <!-- PRIVACY SUPPORT -->
+
+                <section class="privacy-contact-card">
+
+                    <i class="fa-solid fa-shield-heart"></i>
+
+                    <h2>Have a Privacy Question?</h2>
+
+                    <p>
+                        Connect with us to discuss
+                        your privacy concerns or requests.
+                    </p>
+
+                    <a href="https://wa.me/917981946018?text=Hello%20Handmade%20Heavens%2C%20I%20have%20a%20privacy-related%20question."
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                        Contact Privacy Support
+
+                    </a>
+
+                </section>
+
+                <!-- BOTTOM ACTIONS -->
+
+                <div class="privacy-actions">
+
+                    <a href="index.html"
+                       class="privacy-action-button">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        Back to Home
+
+                    </a>
+
+                    <a href="shop.html"
+                       class="privacy-action-button">
+
+                        <i class="fa-solid fa-bag-shopping"></i>
+
+                        Continue Shopping
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="product-footer-content">
+
+        <div>
+
+            <h2>Handmade Heavens</h2>
+
+            <p>StyleMate</p>
+
+            <p>
+                Celebrating traditional craftsmanship
+                and timeless elegance.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+
+            <a href="shop.html">Shop</a>
+
+            <a href="customize.html">Customize</a>
+
+            <a href="about.html">About Us</a>
+
+        </div>
+
+        <div>
+
+            <h3>Customer Care</h3>
+
+            <a href="contact.html">Contact Us</a>
+
+            <a href="orders.html">My Orders</a>
+
+            <a href="wishlist.html">Wishlist</a>
+
+            <a href="privacy.html"
+               aria-current="page">
+
+                Privacy Policy
+
+            </a>
+
+            <a href="https://wa.me/917981946018"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                +91 7981946018
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="product-footer-bottom">
+
+        &copy; 2026 Handmade Heavens StyleMate.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+
+<a href="https://wa.me/917981946018"
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contact us on WhatsApp"
+   style="text-decoration:none;">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+    <span class="whatsapp-tooltip">
+        Need help? Chat with us!
+    </span>
+
+</a>
+
+<!-- TOAST -->
+
+<div class="toast"
+     id="toast"
+     role="status"
+     aria-live="polite">
+</div>
+
+<!-- EXISTING JAVASCRIPT -->
+
+<script src="js/products.js" defer></script>
+<script src="js/script.js" defer></script>
+<script src="js/whatsapp.js" defer></script>
+
+<script src="/js/session.js" defer></script>
+</body>
+
+</html>

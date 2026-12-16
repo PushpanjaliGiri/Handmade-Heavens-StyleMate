@@ -1,0 +1,37 @@
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Java build files
+target/
+*.class
+
+# Generated frontend copy
+backend/src/main/resources/static/
+
+# Logs and backups
+*.log
+*.bak*
+*.dump
+*.dumpstream
+
+# Dependencies
+node_modules/
+venv/
+__pycache__/
+
+# IDE settings
+.vscode/
+.idea/
+*.iml
+
+# System files
+.DS_Store
+Thumbs.db
+
+/src/

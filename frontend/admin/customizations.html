@@ -1,0 +1,2243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customization Management | Handmade Heavens Admin</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="/admin/admin.css?v=2">
+
+    <style>
+        .custom-details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .custom-detail-card {
+            padding: 20px;
+            background: #F9FBF9;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+        }
+
+        .custom-detail-card h3 {
+            font-family: 'Lora', serif;
+            color: var(--primary);
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .custom-detail-card p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .custom-detail-card strong {
+            color: var(--primary);
+        }
+
+        .custom-full-width {
+            grid-column: 1 / -1;
+        }
+
+        .custom-section-title {
+            font-family: 'Lora', serif;
+            color: var(--primary);
+            font-size: 21px;
+            margin: 25px 0 18px;
+        }
+
+        .custom-note {
+            padding: 15px;
+            background: #FFF8E9;
+            color: #806024;
+            border: 1px solid #EADBB9;
+            border-radius: 7px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .custom-request-id {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .custom-secondary-text {
+            display: block;
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .custom-dialog {
+            width: min(850px, 94vw);
+        }
+
+        .custom-whatsapp {
+            background: #168C48;
+            color: white;
+        }
+
+        .custom-whatsapp:hover {
+            background: #116B37;
+        }
+
+        .custom-history-item {
+            background: #F9FBF9;
+            border-left: 3px solid var(--gold);
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .custom-history-item small {
+            display: block;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .custom-details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<script src="/js/api.js" defer></script>
+<style>body{visibility:hidden}</style>
+</head>
+
+<body data-page="customizations">
+
+<div class="sidebar-overlay"
+     id="sidebarOverlay"
+     hidden></div>
+
+<!-- SIDEBAR -->
+
+<aside class="admin-sidebar" id="adminSidebar">
+
+    <div class="sidebar-brand">
+
+        <a href="index.html" class="admin-logo">
+            <img src="/images/logo.png"
+                 alt="Handmade Heavens StyleMate">
+        </a>
+
+        <h2>Handmade Heavens</h2>
+        <p>STYLEMATE ADMIN</p>
+
+    </div>
+
+    <nav class="sidebar-navigation"
+         aria-label="Admin navigation">
+
+        <span class="sidebar-section-title">
+            WORKSPACE
+        </span>
+
+        <a href="index.html" class="sidebar-link">
+            <i class="fa-solid fa-table-columns"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <span class="sidebar-section-title">
+            STORE MANAGEMENT
+        </span>
+
+        <a href="products.html" class="sidebar-link">
+            <i class="fa-solid fa-box-open"></i>
+            <span>Products</span>
+        </a>
+
+        <a href="products.html?view=categories"
+           class="sidebar-link">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Categories</span>
+        </a>
+
+        <a href="orders.html" class="sidebar-link">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>Orders</span>
+        </a>
+
+        <a href="customers.html" class="sidebar-link">
+            <i class="fa-solid fa-users"></i>
+            <span>Customers</span>
+        </a>
+
+        <a href="customizations.html"
+           class="sidebar-link active"
+           aria-current="page">
+
+            <i class="fa-solid fa-palette"></i>
+            <span>Customization</span>
+
+            <span class="sidebar-count"
+                  id="sidebarCustomCount">0</span>
+
+        </a>
+
+        <a href="products.html?view=inventory"
+           class="sidebar-link">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <span>Inventory</span>
+        </a>
+
+        <span class="sidebar-section-title">
+            BUSINESS
+        </span>
+
+        <a href="index.html#analytics"
+           class="sidebar-link">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Analytics</span>
+        </a>
+
+        <a href="/admin/settings.html" class="sidebar-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+
+        <span class="sidebar-section-title">
+            STORE
+        </span>
+
+        <a href="/index.html"
+           class="sidebar-link"
+           target="_blank"
+           rel="noopener noreferrer">
+            <i class="fa-solid fa-store"></i>
+            <span>View Website</span>
+        </a>
+
+        <button type="button"
+                class="sidebar-link"
+                disabled>
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Logout</span>
+        </button>
+
+    </nav>
+
+    <div class="sidebar-footer">
+        <span class="sidebar-status-dot"></span>
+        <span>Development Mode</span>
+        <small>Version 1.0</small>
+    </div>
+
+</aside>
+
+<!-- WORKSPACE -->
+
+<div class="admin-workspace">
+
+    <header class="admin-header">
+
+        <div class="admin-header-left">
+
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle sidebar"
+                    aria-controls="adminSidebar"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <div class="header-breadcrumb">
+                <span>Admin</span>
+                <i class="fa-solid fa-angle-right"></i>
+                <strong>Customization</strong>
+            </div>
+
+        </div>
+
+        <div class="admin-header-right">
+
+            <button type="button"
+                    class="header-icon-button"
+                    id="refreshRequests"
+                    aria-label="Refresh requests">
+
+                <i class="fa-solid fa-rotate-right"></i>
+
+            </button>
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+
+                <div class="admin-profile-details">
+                    <strong>Administrator</strong>
+                    <small>Development Preview</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="admin-main">
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <span class="section-eyebrow">
+                    PERSONALIZED CREATIONS
+                </span>
+
+                <h1>Customization Management</h1>
+
+                <p>
+                    Review personalized design requests,
+                    prepare quotations and manage production.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="admin-button admin-button-primary"
+                    id="exportRequests">
+
+                <i class="fa-solid fa-download"></i>
+
+                Export Requests
+
+            </button>
+
+        </div>
+
+        <!-- DEVELOPMENT NOTICE -->
+
+        <div class="development-notice">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <div>
+
+                <strong>Development Preview</strong>
+
+                <p>
+                    Requests are loaded from this browser.
+                    Quotations and status updates are demonstration
+                    records, not confirmed customer agreements.
+                    Use fictional customer information during testing.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- STATISTICS -->
+
+        <section class="dashboard-section">
+
+            <div class="statistics-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-green">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+
+                        <span class="stat-label">Requests</span>
+
+                    </div>
+
+                    <p>Total Requests</p>
+                    <h3 id="totalRequests">0</h3>
+
+                    <div class="stat-card-footer">
+                        Local customization requests
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-gold">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+
+                        <span class="stat-label">Pending</span>
+
+                    </div>
+
+                    <p>Pending Requests</p>
+                    <h3 id="pendingRequests">0</h3>
+
+                    <div class="stat-card-footer">
+                        Awaiting initial review
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-navy">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+
+                        <span class="stat-label">Reviewing</span>
+
+                    </div>
+
+                    <p>Under Review</p>
+                    <h3 id="reviewingRequests">0</h3>
+
+                    <div class="stat-card-footer">
+                        Demo design review
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-green">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <span class="stat-label">Approved</span>
+
+                    </div>
+
+                    <p>Approved Requests</p>
+                    <h3 id="approvedRequests">0</h3>
+
+                    <div class="stat-card-footer">
+                        Demo approved designs
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-purple">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+
+                        <span class="stat-label">Production</span>
+
+                    </div>
+
+                    <p>In Progress</p>
+                    <h3 id="progressRequests">0</h3>
+
+                    <div class="stat-card-footer">
+                        Demo production stage
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+
+                        <span class="stat-label">Completed</span>
+
+                    </div>
+
+                    <p>Completed Requests</p>
+                    <h3 id="completedRequests">0</h3>
+
+                    <div class="stat-card-footer">
+                        Demo completed designs
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-crimson">
+                            <i class="fa-solid fa-ban"></i>
+                        </div>
+
+                        <span class="stat-label">Rejected</span>
+
+                    </div>
+
+                    <p>Rejected Requests</p>
+                    <h3 id="rejectedRequests">0</h3>
+
+                    <div class="stat-card-footer">
+                        Demo rejected requests
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-gold">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                        </div>
+
+                        <span class="stat-label">Quotation</span>
+
+                    </div>
+
+                    <p>Estimated Quotation Value</p>
+                    <h3 id="quotationValue">â‚¹0</h3>
+
+                    <div class="stat-card-footer">
+                        Not verified revenue
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- FILTERS -->
+
+        <div class="management-toolbar">
+
+            <div class="filter-group">
+
+                <input type="search"
+                       id="requestSearch"
+                       placeholder="Search request or customer..."
+                       aria-label="Search requests">
+
+                <select id="categoryFilter"
+                        aria-label="Filter category">
+
+                    <option value="all">All Categories</option>
+                    <option value="bangles">Thread Bangles</option>
+                    <option value="earrings">Earrings</option>
+                    <option value="necklaces">Necklaces</option>
+                    <option value="sarees">Sarees</option>
+                    <option value="blouses">Blouses</option>
+                    <option value="tops">Tops</option>
+
+                </select>
+
+                <select id="statusFilter"
+                        aria-label="Filter status">
+
+                    <option value="all">All Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="reviewing">Under Review</option>
+                    <option value="approved">Approved</option>
+                    <option value="progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                    <option value="rejected">Rejected</option>
+
+                </select>
+
+                <select id="requestSort"
+                        aria-label="Sort requests">
+
+                    <option value="latest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="budget-high">Highest Budget</option>
+                    <option value="budget-low">Lowest Budget</option>
+
+                </select>
+
+            </div>
+
+            <button type="button"
+                    class="admin-button admin-button-secondary"
+                    id="clearFilters">
+
+                <i class="fa-solid fa-filter-circle-xmark"></i>
+                Clear Filters
+
+            </button>
+
+        </div>
+
+        <!-- REQUEST TABLE -->
+
+        <article class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>Customization Requests</h3>
+                    <p id="requestResultCount">
+                        Loading requests...
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="admin-button admin-button-secondary"
+                        id="resetStatuses">
+
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Reset Demo Updates
+
+                </button>
+
+            </div>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Customer</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Budget</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="requestsTableBody">
+
+                        <tr>
+                            <td colspan="8"
+                                class="table-empty">
+                                Loading requests...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="pagination"
+                 id="requestPagination"></div>
+
+        </article>
+
+    </main>
+
+    <footer class="admin-footer">
+
+        <p>
+            &copy; 2026 Handmade Heavens StyleMate.
+            All Rights Reserved.
+        </p>
+
+        <span>Admin Dashboard | Version 1.0</span>
+
+    </footer>
+
+</div>
+
+<!-- REQUEST DETAILS DIALOG -->
+
+<dialog class="admin-dialog custom-dialog"
+        id="requestDialog"
+        aria-labelledby="requestDialogTitle">
+
+    <div class="dialog-header">
+
+        <h2 id="requestDialogTitle">
+            Customization Details
+        </h2>
+
+        <button type="button"
+                class="dialog-close"
+                id="closeDialog"
+                aria-label="Close dialog">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <div class="dialog-body">
+
+        <div id="requestDetails"></div>
+
+        <h3 class="custom-section-title">
+            Manage Design Request
+        </h3>
+
+        <div class="custom-note">
+
+            Status and quotation changes are stored locally
+            for demonstration purposes. They do not automatically
+            send messages or confirm a customer's purchase.
+
+        </div>
+
+        <form id="requestUpdateForm">
+
+            <input type="hidden" id="selectedRequestId">
+
+            <div class="admin-form-grid">
+
+                <div class="admin-form-field">
+
+                    <label for="updateStatus">
+                        Request Status
+                    </label>
+
+                    <select id="updateStatus" required>
+
+                        <option value="pending">Pending</option>
+                        <option value="reviewing">Under Review</option>
+                        <option value="approved">Approved</option>
+                        <option value="progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                        <option value="rejected">Rejected</option>
+
+                    </select>
+
+                </div>
+
+                <div class="admin-form-field">
+
+                    <label for="quotation">
+                        Total Estimated Quotation (â‚¹)
+                    </label>
+
+                    <input type="number"
+                           id="quotation"
+                           min="0"
+                           max="10000000"
+                           step="0.01"
+                           placeholder="Enter total quotation">
+
+                </div>
+
+                <div class="admin-form-field full-width">
+
+                    <label for="completionDate">
+                        Estimated Completion Date
+                    </label>
+
+                    <input type="date"
+                           id="completionDate">
+
+                </div>
+
+                <div class="admin-form-field full-width">
+
+                    <label for="adminNotes">
+                        Administrator Notes
+                    </label>
+
+                    <textarea id="adminNotes"
+                              maxlength="1500"
+                              placeholder="Design review, material requirements and production notes..."></textarea>
+
+                </div>
+
+            </div>
+
+            <h3 class="custom-section-title">
+                Update History
+            </h3>
+
+            <div id="requestHistory"></div>
+
+            <div class="admin-form-actions">
+
+                <button type="button"
+                        class="admin-button custom-whatsapp"
+                        id="contactCustomer">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Contact Customer
+
+                </button>
+
+                <button type="button"
+                        class="admin-button admin-button-secondary"
+                        id="cancelDialog">
+
+                    Close
+
+                </button>
+
+                <button type="submit"
+                        class="admin-button admin-button-primary">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Demo Update
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+<!-- TOAST -->
+
+<div class="admin-toast"
+     id="adminToast"
+     role="status"
+     aria-live="polite"
+     hidden></div>
+
+<!-- EXISTING SCRIPTS -->
+
+<script src="/js/products.js?v=2" defer></script>
+<script src="/admin/admin.js?v=2" defer></script>
+
+<script>
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const $ = id => document.getElementById(id);
+
+    const Admin = window.HandmadeAdmin;
+
+    if (!Admin) {
+
+        $("requestResultCount").textContent =
+            "Admin JavaScript could not be loaded.";
+
+        return;
+
+    }
+
+    const escape = Admin.escapeHTML;
+
+    const STORAGE_KEY =
+        "hh_admin_demo_customizations";
+
+    const PAGE_SIZE = 10;
+
+    let requests = [];
+    let updates = Object.create(null);
+    let currentPage = 1;
+
+    const STATUSES = {
+
+        pending: {
+            label: "Pending",
+            badge: "status-pending"
+        },
+
+        reviewing: {
+            label: "Under Review",
+            badge: "status-processing"
+        },
+
+        approved: {
+            label: "Demo Approved",
+            badge: "status-confirmed"
+        },
+
+        progress: {
+            label: "Demo In Progress",
+            badge: "status-processing"
+        },
+
+        completed: {
+            label: "Demo Completed",
+            badge: "status-success"
+        },
+
+        rejected: {
+            label: "Demo Rejected",
+            badge: "status-danger"
+        }
+
+    };
+
+    /* NORMALIZE REQUEST INFORMATION */
+
+    function normalizeRequest(raw, index) {
+
+        const customer = raw.customer ||
+                         raw.customerDetails ||
+                         raw.contactDetails || {};
+
+        const design = raw.design ||
+                       raw.designDetails ||
+                       raw.customization || {};
+
+        const categoryValue = String(
+
+            raw.category ||
+            raw.productCategory ||
+            design.category ||
+            ""
+
+        ).toLowerCase();
+
+        const category = Admin.categories.find(item =>
+
+            item.id === categoryValue ||
+
+            item.name.toLowerCase() === categoryValue
+
+        );
+
+        return {
+
+            id: String(
+                raw.requestId ||
+                raw.customizationId ||
+                raw.id ||
+                `local-request-${index + 1}`
+            ),
+
+            hasOriginalId: Boolean(
+                raw.requestId ||
+                raw.customizationId ||
+                raw.id
+            ),
+
+            createdAt:
+                raw.createdAt ||
+                raw.timestamp ||
+                raw.date || "",
+
+            name:
+                customer.name ||
+                customer.fullName ||
+                raw.customerName ||
+                raw.fullName ||
+                raw.name ||
+                "Guest Customer",
+
+            phone:
+                customer.phone ||
+                customer.mobile ||
+                raw.customerPhone ||
+                raw.phone ||
+                raw.mobile || "",
+
+            email:
+                customer.email ||
+                raw.customerEmail ||
+                raw.email || "",
+
+            category:
+                category?.id || categoryValue,
+
+            categoryName:
+                raw.categoryName ||
+                category?.name ||
+                categoryValue ||
+                "Not specified",
+
+            product:
+                raw.productName ||
+                raw.baseProductName ||
+                raw.baseProduct?.name ||
+                design.productName ||
+                Admin.getCatalogue().find(p =>
+                    p.id === (
+                        raw.productId ||
+                        raw.baseProductId ||
+                        raw.baseProduct
+                    )
+                )?.name ||
+                "Custom Design",
+
+            color:
+                raw.colorName ||
+                raw.preferredColor ||
+                raw.color ||
+                design.colorName ||
+                design.color || "",
+
+            size:
+                raw.size ||
+                raw.measurements ||
+                design.size || "",
+
+            quantity:
+
+                Admin.getNumber(
+                    raw.quantity ??
+                    design.quantity
+                ),
+
+            budget:
+
+                Admin.getNumber(
+                    raw.totalBudget ??
+                    raw.budget ??
+                    raw.estimatedBudget ??
+                    design.budget
+                ),
+
+            occasion:
+                raw.occasion ||
+                design.occasion || "",
+
+            preferredDate:
+                raw.preferredDate ||
+                raw.deliveryDate ||
+                design.preferredDate || "",
+
+            description:
+                raw.description ||
+                raw.designDescription ||
+                raw.requirements ||
+                design.description || ""
+
+        };
+
+    }
+
+    /* LOAD SAVED REQUESTS */
+
+    function loadRequests() {
+
+        requests = Admin.getCustomizationRequests()
+
+            .filter(item =>
+                item && typeof item === "object"
+            )
+
+            .map(normalizeRequest);
+
+        const saved = Admin.readStorage(
+            STORAGE_KEY,
+            {}
+        );
+
+        updates = Object.create(null);
+
+        if (saved &&
+            typeof saved === "object" &&
+            !Array.isArray(saved)) {
+
+            Object.entries(saved).forEach(([id, data]) => {
+
+                if (data && typeof data === "object") {
+                    updates[id] = data;
+                }
+
+            });
+
+        }
+
+    }
+
+    function getUpdate(request) {
+
+        const saved = request.hasOriginalId
+
+            ? updates[request.id] || {}
+
+            : {};
+
+        return {
+
+            status: Object.hasOwn(
+                STATUSES,
+                saved.status
+            ) ? saved.status : "pending",
+
+            quotation: Admin.getNumber(saved.quotation),
+
+            completionDate: saved.completionDate || "",
+
+            notes: saved.notes || "",
+
+            history: Array.isArray(saved.history)
+
+                ? saved.history.filter(Boolean)
+
+                : []
+
+        };
+
+    }
+
+    /* STATISTICS */
+
+    function renderStatistics() {
+
+        const counts = {
+            pending: 0,
+            reviewing: 0,
+            approved: 0,
+            progress: 0,
+            completed: 0,
+            rejected: 0
+        };
+
+        let quotationTotal = 0;
+
+        requests.forEach(request => {
+
+            const update = getUpdate(request);
+
+            counts[update.status]++;
+
+            if (update.status !== "rejected") {
+                quotationTotal += update.quotation;
+            }
+
+        });
+
+        $("totalRequests").textContent =
+            requests.length;
+
+        $("pendingRequests").textContent =
+            counts.pending;
+
+        $("reviewingRequests").textContent =
+            counts.reviewing;
+
+        $("approvedRequests").textContent =
+            counts.approved;
+
+        $("progressRequests").textContent =
+            counts.progress;
+
+        $("completedRequests").textContent =
+            counts.completed;
+
+        $("rejectedRequests").textContent =
+            counts.rejected;
+
+        $("sidebarCustomCount").textContent =
+            counts.pending;
+
+        $("quotationValue").textContent =
+            Admin.formatCurrency(quotationTotal);
+
+    }
+
+    /* FILTER REQUESTS */
+
+    function getFilteredRequests() {
+
+        const search = $("requestSearch")
+            .value.trim().toLowerCase();
+
+        const category = $("categoryFilter").value;
+
+        const status = $("statusFilter").value;
+
+        const sort = $("requestSort").value;
+
+        const filtered = requests.filter(request => {
+
+            const matchesSearch = [
+
+                request.id,
+                request.name,
+                request.phone,
+                request.categoryName,
+                request.product
+
+            ].some(value =>
+
+                String(value || "")
+                    .toLowerCase()
+                    .includes(search)
+
+            );
+
+            return matchesSearch &&
+
+                (
+                    category === "all" ||
+                    request.category === category
+                ) &&
+
+                (
+                    status === "all" ||
+                    getUpdate(request).status === status
+                );
+
+        });
+
+        const dateValue = request =>
+            new Date(request.createdAt).getTime() || 0;
+
+        if (sort === "oldest") {
+
+            filtered.sort(
+                (a, b) => dateValue(a) - dateValue(b)
+            );
+
+        } else if (sort === "budget-high") {
+
+            filtered.sort(
+                (a, b) => b.budget - a.budget
+            );
+
+        } else if (sort === "budget-low") {
+
+            filtered.sort(
+                (a, b) => a.budget - b.budget
+            );
+
+        } else {
+
+            filtered.sort(
+                (a, b) => dateValue(b) - dateValue(a)
+            );
+
+        }
+
+        return filtered;
+
+    }
+
+    /* REQUEST TABLE */
+
+    function renderRequests() {
+
+        const filtered = getFilteredRequests();
+
+        const totalPages = Math.max(
+            1,
+            Math.ceil(filtered.length / PAGE_SIZE)
+        );
+
+        currentPage = Math.min(
+            Math.max(currentPage, 1),
+            totalPages
+        );
+
+        const start = (currentPage - 1) * PAGE_SIZE;
+
+        const visible = filtered.slice(
+            start,
+            start + PAGE_SIZE
+        );
+
+        $("requestResultCount").textContent =
+            filtered.length
+
+            ? `Showing ${start + 1}â€“${start + visible.length}
+               of ${filtered.length} requests`
+
+            : "No matching customization requests";
+
+        const table = $("requestsTableBody");
+
+        if (!visible.length) {
+
+            table.innerHTML = `
+
+                <tr>
+                    <td colspan="8" class="table-empty">
+
+                        <i class="fa-solid fa-palette"></i>
+
+                        <p>No customization requests available.</p>
+
+                        <p>
+                            Prepare a test request from the
+                            customer customization page.
+                        </p>
+
+                    </td>
+                </tr>
+
+            `;
+
+        } else {
+
+            table.innerHTML = visible.map(request => {
+
+                const update = getUpdate(request);
+
+                const status = STATUSES[update.status];
+
+                return `
+
+                    <tr>
+
+                        <td>
+                            <span class="custom-request-id">
+                                ${escape(request.id)}
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong>
+                                ${escape(request.name)}
+                            </strong>
+                        </td>
+
+                        <td>
+                            ${escape(request.categoryName)}
+
+                            <span class="custom-secondary-text">
+                                ${escape(request.product)}
+                            </span>
+                        </td>
+
+                        <td>
+                            ${request.quantity || "--"}
+                        </td>
+
+                        <td class="product-price">
+
+                            ${request.budget
+
+                                ? Admin.formatCurrency(request.budget)
+
+                                : "Not specified"
+
+                            }
+
+                        </td>
+
+                        <td>
+                            ${escape(
+                                Admin.formatDate(request.createdAt)
+                            )}
+                        </td>
+
+                        <td>
+                            <span class="status-badge ${status.badge}">
+                                ${status.label}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <button type="button"
+                                        class="table-action-button"
+                                        data-index="${requests.indexOf(request)}"
+                                        aria-label="View customization request">
+
+                                    <i class="fa-regular fa-eye"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        class="table-action-button"
+                                        data-index="${requests.indexOf(request)}"
+                                        aria-label="Edit customization request">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }).join("");
+
+        }
+
+        renderPagination(totalPages);
+
+    }
+
+    /* PAGINATION */
+
+    function renderPagination(totalPages) {
+
+        const container = $("requestPagination");
+
+        container.replaceChildren();
+
+        function addButton(label, page, disabled) {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.textContent = label;
+            button.disabled = disabled;
+
+            if (String(page) === label &&
+                page === currentPage) {
+
+                button.classList.add("active");
+
+                button.setAttribute(
+                    "aria-current",
+                    "page"
+                );
+
+            }
+
+            button.addEventListener("click", () => {
+
+                currentPage = page;
+                renderRequests();
+
+            });
+
+            container.appendChild(button);
+
+        }
+
+        addButton(
+            "Previous",
+            currentPage - 1,
+            currentPage === 1
+        );
+
+        for (
+            let page = Math.max(1, currentPage - 2);
+            page <= Math.min(totalPages, currentPage + 2);
+            page++
+        ) {
+
+            addButton(String(page), page, false);
+
+        }
+
+        addButton(
+            "Next",
+            currentPage + 1,
+            currentPage === totalPages
+        );
+
+    }
+
+    /* DISPLAY REQUEST DETAILS */
+
+    function displayValue(value) {
+
+        if (value === null ||
+            value === undefined ||
+            value === "") {
+
+            return "Not specified";
+
+        }
+
+        if (typeof value === "object") {
+
+            return escape(JSON.stringify(value, null, 2));
+
+        }
+
+        return escape(value);
+
+    }
+
+    function openRequest(index) {
+
+        const request = requests[index];
+
+        if (!request) {
+
+            Admin.showToast(
+                "Request not found.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        const update = getUpdate(request);
+
+        const status = STATUSES[update.status];
+
+        $("requestDetails").innerHTML = `
+
+            <div class="custom-details-grid">
+
+                <div class="custom-detail-card">
+
+                    <h3>Request Information</h3>
+
+                    <p>
+                        <strong>Request ID:</strong>
+                        ${escape(request.id)}
+                    </p>
+
+                    <p>
+                        <strong>Request Date:</strong>
+                        ${escape(
+                            Admin.formatDate(request.createdAt)
+                        )}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="status-badge ${status.badge}">
+                            ${status.label}
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>Category:</strong>
+                        ${displayValue(request.categoryName)}
+                    </p>
+
+                    <p>
+                        <strong>Base Product:</strong>
+                        ${displayValue(request.product)}
+                    </p>
+
+                </div>
+
+                <div class="custom-detail-card">
+
+                    <h3>Customer Information</h3>
+
+                    <p>
+                        <strong>Name:</strong>
+                        ${displayValue(request.name)}
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        ${displayValue(request.phone)}
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        ${displayValue(request.email)}
+                    </p>
+
+                </div>
+
+                <div class="custom-detail-card">
+
+                    <h3>Design Requirements</h3>
+
+                    <p>
+                        <strong>Preferred Color:</strong>
+                        ${displayValue(request.color)}
+                    </p>
+
+                    <p>
+                        <strong>Size / Measurements:</strong>
+                        ${displayValue(request.size)}
+                    </p>
+
+                    <p>
+                        <strong>Quantity:</strong>
+                        ${request.quantity || "Not specified"}
+                    </p>
+
+                    <p>
+                        <strong>Occasion:</strong>
+                        ${displayValue(request.occasion)}
+                    </p>
+
+                </div>
+
+                <div class="custom-detail-card">
+
+                    <h3>Budget and Delivery</h3>
+
+                    <p>
+                        <strong>Customer Budget:</strong>
+
+                        ${request.budget
+
+                            ? Admin.formatCurrency(request.budget)
+
+                            : "Not specified"
+
+                        }
+
+                    </p>
+
+                    <p>
+                        <strong>Preferred Date:</strong>
+                        ${displayValue(request.preferredDate)}
+                    </p>
+
+                    <p>
+                        <strong>Estimated Quotation:</strong>
+
+                        ${update.quotation
+
+                            ? Admin.formatCurrency(update.quotation)
+
+                            : "Not prepared"
+
+                        }
+
+                    </p>
+
+                    <p>
+                        <strong>Estimated Completion:</strong>
+                        ${displayValue(update.completionDate)}
+                    </p>
+
+                </div>
+
+                <div class="custom-detail-card custom-full-width">
+
+                    <h3>Custom Design Description</h3>
+
+                    <p>
+                        ${displayValue(request.description)}
+                    </p>
+
+                </div>
+
+                <div class="custom-detail-card custom-full-width">
+
+                    <h3>Reference Images</h3>
+
+                    <p>
+                        Reference images are not uploaded to
+                        the admin server yet. Check images
+                        separately if the customer has manually
+                        shared them through WhatsApp.
+                    </p>
+
+                </div>
+
+            </div>
+
+        `;
+
+        $("selectedRequestId").value = String(index);
+
+        $("updateStatus").value = update.status;
+
+        $("quotation").value = update.quotation || "";
+
+        $("completionDate").value =
+            update.completionDate;
+
+        $("adminNotes").value = update.notes;
+
+        $("requestUpdateForm")
+            .querySelector('button[type="submit"]')
+            .disabled = !request.hasOriginalId;
+
+        renderHistory(update.history);
+
+        if (!$("requestDialog").open) {
+
+            $("requestDialog").showModal();
+
+        }
+
+    }
+
+    /* UPDATE HISTORY */
+
+    function renderHistory(history) {
+
+        const container = $("requestHistory");
+
+        if (!history.length) {
+
+            container.innerHTML = `
+
+                <div class="custom-history-item">
+                    No administrator updates yet.
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+        container.innerHTML = history
+
+            .slice()
+            .reverse()
+
+            .map(item => `
+
+                <div class="custom-history-item">
+
+                    ${escape(item.message)}
+
+                    <small>
+                        ${escape(
+                            Admin.formatDate(item.date)
+                        )}
+                    </small>
+
+                </div>
+
+            `).join("");
+
+    }
+
+    /* SAVE DEMO STATUS AND QUOTATION */
+
+    $("requestUpdateForm").addEventListener(
+
+        "submit",
+
+        function (event) {
+
+            event.preventDefault();
+
+            const index = Number(
+                $("selectedRequestId").value
+            );
+
+            const request = requests[index];
+
+            if (!request || !request.hasOriginalId) {
+
+                Admin.showToast(
+                    "A valid request ID is required.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            const status = $("updateStatus").value;
+
+            const quotation = Number(
+                $("quotation").value || 0
+            );
+
+            if (!Object.hasOwn(STATUSES, status) ||
+
+                !Number.isFinite(quotation) ||
+
+                quotation < 0 ||
+
+                quotation > 10000000) {
+
+                Admin.showToast(
+                    "Enter valid update details.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            const previous = getUpdate(request);
+
+            const nextUpdates = Object.assign(
+                Object.create(null),
+                updates
+            );
+
+            nextUpdates[request.id] = {
+
+                status,
+
+                quotation,
+
+                completionDate:
+                    $("completionDate").value,
+
+                notes:
+                    $("adminNotes").value.trim(),
+
+                updatedAt:
+                    new Date().toISOString(),
+
+                history: [
+
+                    ...previous.history,
+
+                    {
+                        date: new Date().toISOString(),
+
+                        message:
+
+                            `${STATUSES[previous.status].label} â†’ ` +
+
+                            `${STATUSES[status].label}; Quotation: ` +
+
+                            Admin.formatCurrency(quotation)
+                    }
+
+                ].slice(-50)
+
+            };
+
+            if (!Admin.writeStorage(
+                STORAGE_KEY,
+                nextUpdates
+            )) {
+
+                return;
+
+            }
+
+            updates = nextUpdates;
+
+            renderAll();
+
+            openRequest(index);
+
+            Admin.showToast(
+                "Demonstration update saved successfully."
+            );
+
+        }
+
+    );
+
+    /* WHATSAPP CUSTOMER COMMUNICATION */
+
+    $("contactCustomer").addEventListener(
+
+        "click",
+
+        function () {
+
+            const request = requests[
+                Number($("selectedRequestId").value)
+            ];
+
+            if (!request) {
+                return;
+            }
+
+            let phone = String(request.phone || "")
+                .replace(/\D/g, "");
+
+            if (/^[6-9][0-9]{9}$/.test(phone)) {
+
+                phone = "91" + phone;
+
+            }
+
+            if (!/^91[6-9][0-9]{9}$/.test(phone)) {
+
+                Admin.showToast(
+                    "Valid customer mobile number unavailable.",
+                    "warning"
+                );
+
+                return;
+
+            }
+
+            const approved = window.confirm(
+
+                "Only contact customers who have authorized " +
+
+                "communication. Do not message sample phone " +
+
+                "numbers during testing.\n\nContinue to WhatsApp?"
+
+            );
+
+            if (!approved) {
+                return;
+            }
+
+            const message = [
+
+                "Hello,",
+
+                "",
+
+                "This is Handmade Heavens StyleMate.",
+
+                "",
+
+                `Regarding customization request: ${request.id}`,
+
+                `Category: ${request.categoryName}`,
+
+                "",
+
+                "We would like to discuss your design requirements.",
+
+                "",
+
+                "Thank you!"
+
+            ].join("\n");
+
+            window.open(
+
+                `https://wa.me/${phone}?text=` +
+
+                encodeURIComponent(message),
+
+                "_blank",
+
+                "noopener,noreferrer"
+
+            );
+
+        }
+
+    );
+
+    /* EXPORT CSV */
+
+    function exportRequests() {
+
+        const filtered = getFilteredRequests();
+
+        if (!filtered.length) {
+
+            Admin.showToast(
+                "No requests available to export.",
+                "warning"
+            );
+
+            return;
+
+        }
+
+        function csvCell(value) {
+
+            let text = String(value ?? "");
+
+            if (/^[\s]*[=+\-@]/.test(text) ||
+                /^[\t\r\n]/.test(text)) {
+
+                text = "'" + text;
+
+            }
+
+            return '"' + text.replace(/"/g, '""') + '"';
+
+        }
+
+        const headers = [
+
+            "Request ID",
+
+            "Category",
+
+            "Quantity",
+
+            "Customer Budget INR",
+
+            "Estimated Quotation INR",
+
+            "Preferred Date",
+
+            "Demo Status"
+
+        ];
+
+        const rows = filtered.map(request => {
+
+            const update = getUpdate(request);
+
+            return [
+
+                request.id,
+
+                request.categoryName,
+
+                request.quantity,
+
+                request.budget,
+
+                update.quotation,
+
+                request.preferredDate,
+
+                STATUSES[update.status].label
+
+            ];
+
+        });
+
+        const csv = [headers, ...rows]
+
+            .map(row => row.map(csvCell).join(","))
+
+            .join("\r\n");
+
+        const blob = new Blob(
+
+            ["\uFEFF", csv],
+
+            { type: "text/csv;charset=utf-8;" }
+
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+            "handmade-heavens-customization-report.csv";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(
+            () => URL.revokeObjectURL(url),
+            1000
+        );
+
+        Admin.showToast(
+            "Customization report exported."
+        );
+
+    }
+
+    /* RESET ADMIN UPDATES */
+
+    function resetUpdates() {
+
+        if (!window.confirm(
+
+            "Reset all demo customization updates?\n\n" +
+
+            "Original customer requests will not be deleted."
+
+        )) {
+
+            return;
+
+        }
+
+        try {
+
+            localStorage.removeItem(STORAGE_KEY);
+
+            loadRequests();
+
+            renderAll();
+
+            $("requestDialog").close();
+
+            Admin.showToast(
+                "Demo customization updates reset."
+            );
+
+        } catch (error) {
+
+            Admin.showToast(
+                "Unable to reset updates.",
+                "error"
+            );
+
+        }
+
+    }
+
+    /* CLEAR FILTERS */
+
+    function clearFilters() {
+
+        $("requestSearch").value = "";
+
+        $("categoryFilter").value = "all";
+
+        $("statusFilter").value = "all";
+
+        $("requestSort").value = "latest";
+
+        currentPage = 1;
+
+        renderRequests();
+
+    }
+
+    function renderAll() {
+
+        renderStatistics();
+
+        renderRequests();
+
+    }
+
+    /* EVENT LISTENERS */
+
+    $("requestsTableBody").addEventListener(
+
+        "click",
+
+        function (event) {
+
+            const button = event.target.closest(
+                "button[data-index]"
+            );
+
+            if (button) {
+
+                openRequest(
+                    Number(button.dataset.index)
+                );
+
+            }
+
+        }
+
+    );
+
+    $("requestSearch").addEventListener(
+
+        "input",
+
+        () => {
+
+            currentPage = 1;
+
+            renderRequests();
+
+        }
+
+    );
+
+    [
+
+        "categoryFilter",
+
+        "statusFilter",
+
+        "requestSort"
+
+    ].forEach(id => {
+
+        $(id).addEventListener("change", () => {
+
+            currentPage = 1;
+
+            renderRequests();
+
+        });
+
+    });
+
+    $("clearFilters").addEventListener(
+        "click",
+        clearFilters
+    );
+
+    $("exportRequests").addEventListener(
+        "click",
+        exportRequests
+    );
+
+    $("resetStatuses").addEventListener(
+        "click",
+        resetUpdates
+    );
+
+    $("refreshRequests").addEventListener(
+
+        "click",
+
+        () => {
+
+            $("requestDialog").close();
+
+            loadRequests();
+
+            renderAll();
+
+            Admin.showToast("Requests refreshed.");
+
+        }
+
+    );
+
+    $("closeDialog").addEventListener(
+        "click",
+        () => $("requestDialog").close()
+    );
+
+    $("cancelDialog").addEventListener(
+        "click",
+        () => $("requestDialog").close()
+    );
+
+    window.addEventListener("storage", event => {
+
+        if (
+
+            event.key === "hh_custom_requests" ||
+
+            event.key === STORAGE_KEY ||
+
+            event.key === null
+
+        ) {
+
+            $("requestDialog").close();
+
+            loadRequests();
+
+            renderAll();
+
+        }
+
+    });
+
+    /* INITIALIZATION */
+
+    loadRequests();
+
+    renderAll();
+
+    console.log(
+
+        "Customization Management initialized:",
+
+        requests.length,
+
+        "requests"
+
+    );
+
+});
+
+</script>
+
+<script src="/js/session.js" defer></script>
+<script src="/admin/live-admin.js" defer></script>
+<script src="/admin/live-operations.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,665 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>StyleMate | Handmade Heavens</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/tryon.css?v=2">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="/js/api.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="stylemate-header">
+
+        <a href="index.html" class="brand">
+
+            <img src="images/logo.png"
+                 alt="Handmade Heavens Logo">
+
+            <span>Handmade Heavens</span>
+
+        </a>
+
+        <nav class="stylemate-nav">
+
+            <a href="index.html">Home</a>
+
+            <a href="shop.html">Shop</a>
+
+            <a href="customize.html">Customize</a>
+
+            <a href="virtual-tryon.html" class="active">
+                StyleMate
+            </a>
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+        <div class="header-actions">
+
+            <a href="wishlist.html" aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </a>
+
+            <a href="cart.html" aria-label="Shopping cart">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </a>
+
+            <a href="login.html" aria-label="Login">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="stylemate-hero">
+
+        <span class="hero-label">
+
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+            YOUR PERSONAL VIRTUAL STYLIST
+
+        </span>
+
+        <h1>Discover Your Perfect Look</h1>
+
+        <p>
+            Where traditional craftsmanship meets modern technology.
+            Explore, experiment and discover your unique style
+            before you shop.
+        </p>
+
+        <div class="hero-features">
+
+            <span>
+                <i class="fa-solid fa-video"></i>
+                Live Camera
+            </span>
+
+            <span>
+                <i class="fa-solid fa-image"></i>
+                Photo Upload
+            </span>
+
+            <span>
+                <i class="fa-solid fa-gem"></i>
+                Virtual Styling
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- STYLEMATE STUDIO -->
+
+    <main class="stylemate-studio">
+
+        <!-- LEFT PANEL -->
+
+        <aside class="product-panel">
+
+            <div class="panel-heading">
+
+                <span class="section-number">01</span>
+
+                <h2>Explore Collections</h2>
+
+                <p>
+                    Select your favourite handmade product.
+                </p>
+
+            </div>
+
+            <div class="category-buttons">
+
+                <button type="button"
+                        class="category-btn active"
+                        data-category="bangles">
+                    Bangles
+                </button>
+
+                <button type="button"
+                        class="category-btn"
+                        data-category="earrings">
+                    Earrings
+                </button>
+
+                <button type="button"
+                        class="category-btn"
+                        data-category="necklaces">
+                    Necklaces
+                </button>
+
+                <button type="button"
+                        class="category-btn"
+                        data-category="sarees">
+                    Sarees
+                </button>
+
+                <button type="button"
+                        class="category-btn"
+                        data-category="blouses">
+                    Blouses
+                </button>
+
+                <button type="button"
+                        class="category-btn"
+                        data-category="tops">
+                    Tops
+                </button>
+
+            </div>
+
+            <div id="stylemateProducts"
+                 class="stylemate-products">
+
+                <!-- Products loaded from products.js -->
+
+            </div>
+
+        </aside>
+
+
+        <!-- CENTER PANEL -->
+
+        <section class="preview-panel">
+
+            <div class="preview-heading">
+
+                <div>
+
+                    <span class="section-number">02</span>
+
+                    <h2>Virtual Try-On Studio</h2>
+
+                </div>
+
+                <span id="cameraStatus"
+                      class="camera-status"
+                      aria-live="polite">
+
+                    Camera Off
+
+                </span>
+
+            </div>
+
+
+            <!-- PREVIEW AREA -->
+
+            <div class="preview-area" id="previewArea">
+
+                <div class="preview-placeholder"
+                     id="previewPlaceholder">
+
+                    <div class="camera-icon">
+
+                        <i class="fa-solid fa-camera-retro"></i>
+
+                    </div>
+
+                    <h3>Your Virtual Mirror</h3>
+
+                    <p>
+                        Upload a photo or enable your camera
+                        to begin your styling experience.
+                    </p>
+
+                </div>
+
+                <video id="cameraVideo"
+                       autoplay
+                       playsinline
+                       muted
+                       hidden>
+                </video>
+
+                <img id="uploadedPhoto"
+                     alt="Your uploaded photo"
+                     hidden>
+
+                <canvas id="tryOnCanvas" hidden>
+                </canvas>
+
+                <img id="productOverlay"
+                     alt="Virtual product overlay"
+                     draggable="false"
+                     hidden>
+
+            </div>
+
+
+            <!-- CAMERA CONTROLS -->
+
+            <div class="preview-controls">
+
+                <button type="button"
+                        id="startCameraBtn"
+                        class="primary-btn">
+
+                    <i class="fa-solid fa-video"></i>
+
+                    Start Camera
+
+                </button>
+
+                <button type="button"
+                        id="stopCameraBtn"
+                        class="secondary-btn"
+                        disabled>
+
+                    <i class="fa-solid fa-video-slash"></i>
+
+                    Stop Camera
+
+                </button>
+
+                <label for="photoInput"
+                       class="secondary-btn">
+
+                    <i class="fa-solid fa-upload"></i>
+
+                    Upload Photo
+
+                </label>
+
+                <input type="file"
+                       id="photoInput"
+                       accept="image/jpeg,image/png,image/webp"
+                       hidden>
+
+                <button type="button"
+                        id="captureBtn"
+                        class="secondary-btn"
+                        disabled>
+
+                    <i class="fa-solid fa-camera"></i>
+
+                    Capture Look
+
+                </button>
+
+                <button type="button"
+                        id="resetBtn"
+                        class="secondary-btn">
+
+                    <i class="fa-solid fa-rotate-left"></i>
+
+                    Reset
+
+                </button>
+
+            </div>
+
+            <p id="tryonMessage"
+               class="tryon-message"
+               aria-live="polite">
+            </p>
+
+            <div class="privacy-note">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <p>
+                    StyleMate is designed to process your
+                    camera and photos locally in your browser.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT PANEL -->
+
+        <aside class="styling-panel">
+
+            <div class="panel-heading">
+
+                <span class="section-number">03</span>
+
+                <h2>Personalize Your Look</h2>
+
+                <p>
+                    Adjust the selected product to suit your style.
+                </p>
+
+            </div>
+
+
+            <!-- SELECTED PRODUCT -->
+
+            <div class="selected-product">
+
+                <img id="selectedProductImage"
+                     alt="Selected product"
+                     hidden>
+
+                <h3 id="selectedProductName">
+
+                    No product selected
+
+                </h3>
+
+                <p id="selectedProductPrice"></p>
+
+            </div>
+
+
+            <!-- ADJUSTMENTS -->
+
+            <div class="adjustment-controls">
+
+                <h3>
+
+                    <i class="fa-solid fa-sliders"></i>
+
+                    Product Adjustments
+
+                </h3>
+
+                <div class="control-group">
+
+                    <label for="sizeSlider">
+
+                        Size
+
+                        <span id="sizeValue">100%</span>
+
+                    </label>
+
+                    <input type="range"
+                           id="sizeSlider"
+                           min="20"
+                           max="250"
+                           value="100">
+
+                </div>
+
+                <div class="control-group">
+
+                    <label for="rotationSlider">
+
+                        Rotation
+
+                        <span id="rotationValue">0°</span>
+
+                    </label>
+
+                    <input type="range"
+                           id="rotationSlider"
+                           min="-180"
+                           max="180"
+                           value="0">
+
+                </div>
+
+                <div class="control-group">
+
+                    <label for="horizontalSlider">
+
+                        Horizontal Position
+
+                        <span id="horizontalValue">50%</span>
+
+                    </label>
+
+                    <input type="range"
+                           id="horizontalSlider"
+                           min="0"
+                           max="100"
+                           value="50">
+
+                </div>
+
+                <div class="control-group">
+
+                    <label for="verticalSlider">
+
+                        Vertical Position
+
+                        <span id="verticalValue">50%</span>
+
+                    </label>
+
+                    <input type="range"
+                           id="verticalSlider"
+                           min="0"
+                           max="100"
+                           value="50">
+
+                </div>
+
+                <div class="control-group">
+
+                    <label for="opacitySlider">
+
+                        Opacity
+
+                        <span id="opacityValue">100%</span>
+
+                    </label>
+
+                    <input type="range"
+                           id="opacitySlider"
+                           min="10"
+                           max="100"
+                           value="100">
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT ACTIONS -->
+
+            <div class="styling-actions">
+
+                <button type="button"
+                        id="resetAdjustmentsBtn"
+                        class="secondary-btn full-width">
+
+                    <i class="fa-solid fa-rotate-left"></i>
+
+                    Reset Adjustments
+
+                </button>
+
+                <button type="button"
+                        id="downloadLookBtn"
+                        class="secondary-btn full-width"
+                        disabled>
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Download My Look
+
+                </button>
+
+                <button type="button"
+                        id="stylemateCartBtn"
+                        class="primary-btn full-width"
+                        disabled>
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    Add to Cart
+
+                </button>
+
+                <button type="button"
+                        id="stylemateWishlistBtn"
+                        class="secondary-btn full-width"
+                        disabled>
+
+                    <i class="fa-regular fa-heart"></i>
+
+                    Add to Wishlist
+
+                </button>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how-it-works">
+
+        <div class="section-heading">
+
+            <span>YOUR STYLE, YOUR WAY</span>
+
+            <h2>How StyleMate Works</h2>
+
+            <p>
+                Discover your favourite look in four simple steps.
+            </p>
+
+        </div>
+
+        <div class="steps-container">
+
+            <article class="step-card">
+
+                <i class="fa-solid fa-gem"></i>
+
+                <h3>01. Choose a Product</h3>
+
+                <p>
+                    Explore our exclusive handmade collections
+                    and select your favourite design.
+                </p>
+
+            </article>
+
+            <article class="step-card">
+
+                <i class="fa-solid fa-camera"></i>
+
+                <h3>02. Upload or Capture</h3>
+
+                <p>
+                    Upload a clear photograph or activate
+                    your device camera.
+                </p>
+
+            </article>
+
+            <article class="step-card">
+
+                <i class="fa-solid fa-sliders"></i>
+
+                <h3>03. Personalize</h3>
+
+                <p>
+                    Adjust the product size, position,
+                    rotation and opacity.
+                </p>
+
+            </article>
+
+            <article class="step-card">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <h3>04. Shop Your Look</h3>
+
+                <p>
+                    Save your favourite look and add
+                    your selected product to the cart.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- DISCLAIMER -->
+
+    <section class="tryon-disclaimer">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <p>
+            Virtual try-on provides an illustrative preview.
+            Actual product appearance, colour, size and fitting
+            may vary.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="stylemate-footer">
+
+        <img src="images/logo.png"
+             alt="Handmade Heavens">
+
+        <h3>Handmade Heavens</h3>
+
+        <p>Tradition Meets Technology.</p>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="shop.html">Shop</a>
+
+            <a href="customize.html">Customize</a>
+
+            <a href="privacy.html">Privacy Policy</a>
+
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <p>
+            &copy; 2026 Handmade Heavens.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- EXISTING JAVASCRIPT FILES -->
+
+    <script src="js/script.js"></script>
+
+    <script src="js/products.js"></script>
+
+    <script src="js/tryon.js"></script>
+
+<script src="/js/session.js" defer></script>
+</body>
+
+</html>

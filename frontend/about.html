@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Handmade Heavens StyleMate</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .about-page {
+            background: #FBF6EC;
+            color: #174D3B;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .about-page * {
+            box-sizing: border-box;
+        }
+
+        .about-page a {
+            text-decoration: none;
+        }
+
+        .about-hero {
+            padding: 100px 25px;
+            text-align: center;
+            background:
+                linear-gradient(
+                    rgba(16,61,48,.88),
+                    rgba(16,61,48,.88)
+                ),
+                url("images/banners/hero.png")
+                center / cover;
+            color: white;
+        }
+
+        .about-hero h1 {
+            font-family: 'Lora', serif;
+            font-size: clamp(32px, 5vw, 58px);
+            color: white;
+            margin: 20px 0;
+        }
+
+        .about-hero span {
+            color: #E5C689;
+        }
+
+        .about-hero p {
+            max-width: 650px;
+            margin: 20px auto 30px;
+            line-height: 1.9;
+            color: #E9DDC6;
+        }
+
+        .about-label {
+            color: #9D2342;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .about-hero .about-label {
+            color: #E5C689;
+        }
+
+        .about-container {
+            width: 92%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 65px 0;
+        }
+
+        .about-story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .about-story img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #C5A059;
+        }
+
+        .about-page h2 {
+            font-family: 'Lora', serif;
+            font-size: clamp(26px, 3vw, 38px);
+            margin: 15px 0 22px;
+        }
+
+        .about-story p {
+            color: #756F65;
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 18px;
+        }
+
+        .about-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #174D3B;
+            color: white;
+            border-radius: 5px;
+            padding: 15px 25px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .about-button:hover {
+            background: #9D2342;
+            color: white;
+        }
+
+        .about-gold-button {
+            background: #C5A059;
+            color: #172E45;
+        }
+
+        .about-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .about-purpose {
+            background: #F0E8D9;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .about-card {
+            background: white;
+            padding: 30px 25px;
+            border: 1px solid #E3D8C5;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,.04);
+        }
+
+        .about-card i {
+            color: #C5A059;
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .about-card h3 {
+            font-family: 'Lora', serif;
+            color: #174D3B;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .about-card p {
+            color: #756F65;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .about-collection {
+            background: white;
+            border: 1px solid #E3D8C5;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .about-collection:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.1);
+        }
+
+        .about-collection img {
+            display: block;
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .about-collection-content {
+            padding: 22px;
+        }
+
+        .about-collection h3 {
+            color: #174D3B;
+            font-family: 'Lora', serif;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .about-collection span {
+            color: #9D2342;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .about-craft {
+            background: #174D3B;
+            color: white;
+        }
+
+        .about-craft h2 {
+            color: white;
+        }
+
+        .about-craft p {
+            color: #E9DDC6;
+        }
+
+        .about-craft .about-label {
+            color: #E5C689;
+        }
+
+        .about-cta {
+            background: #174D3B;
+            color: white;
+            text-align: center;
+            padding: 55px 25px;
+            border-radius: 10px;
+        }
+
+        .about-cta h2 {
+            color: white;
+        }
+
+        .about-cta p {
+            color: #E9DDC6;
+            margin-bottom: 25px;
+            line-height: 1.9;
+        }
+
+        .about-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .about-whatsapp {
+            background: #168C48;
+        }
+
+        @media (max-width: 900px) {
+            .about-story {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .about-story img {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .about-hero {
+                padding: 65px 20px;
+            }
+
+            .about-container {
+                padding: 40px 0;
+            }
+
+            .about-grid {
+                gap: 12px;
+            }
+
+            .about-purpose .about-grid,
+            .about-benefits .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-collection img {
+                height: 170px;
+            }
+
+            .about-collection-content {
+                padding: 15px 8px;
+            }
+
+            .about-collection h3 {
+                font-size: 17px;
+            }
+        }
+    </style>
+<script src="/js/api.js" defer></script>
+</head>
+
+<body>
+
+<div class="announcement-bar">
+    Handcrafted with Love | Made Especially for You
+</div>
+
+<header class="header">
+    <div class="navbar">
+
+        <a href="index.html" class="logo">
+            <img src="images/logo.png"
+                 alt="Handmade Heavens StyleMate">
+        </a>
+
+        <nav aria-label="Main navigation">
+            <ul class="navigation">
+
+                <li><a href="index.html">Home</a></li>
+
+                <li class="dropdown">
+                    <button type="button" class="dropdown-toggle">
+                        Shop
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <ul class="dropdown-menu">
+                        <li><a href="shop.html">All Products</a></li>
+                        <li><a href="category.html?type=bangles">Thread Bangles</a></li>
+                        <li><a href="category.html?type=earrings">Earrings</a></li>
+                        <li><a href="category.html?type=necklaces">Necklaces</a></li>
+                        <li><a href="category.html?type=sarees">Sarees</a></li>
+                        <li><a href="category.html?type=blouses">Blouses</a></li>
+                        <li><a href="category.html?type=tops">Tops</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="customize.html">Customize</a></li>
+
+                <li><a href="virtual-tryon.html">Virtual Try-On</a></li>
+
+                <li>
+                    <a href="about.html"
+                       aria-current="page"
+                       style="color:#9D2342;">
+                        About Us
+                    </a>
+                </li>
+
+                <li><a href="contact.html">Contact Us</a></li>
+
+            </ul>
+        </nav>
+
+        <div class="header-icons">
+
+            <a href="login.html" aria-label="My Account">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+            <a href="wishlist.html" aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+                <span id="wishlistCount">0</span>
+            </a>
+
+            <a href="cart.html" aria-label="Shopping Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </a>
+
+        </div>
+    </div>
+</header>
+
+<main class="about-page">
+
+    <div class="product-breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <span>About Us</span>
+    </div>
+
+    <!-- HERO -->
+
+    <section class="about-hero">
+
+        <span class="about-label">
+            OUR STORY · OUR PASSION
+        </span>
+
+        <h1>
+            Every Creation<br>
+            <span>Tells a Story</span>
+        </h1>
+
+        <p>
+            Welcome to Handmade Heavens StyleMate,
+            where traditional craftsmanship meets
+            modern elegance and personal style.
+        </p>
+
+        <a href="shop.html"
+           class="about-button about-gold-button">
+            Explore Our Collections
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </section>
+
+    <!-- OUR STORY -->
+
+    <section class="about-container about-story">
+
+        <img src="images/customization/custom-design.png"
+             alt="Personalized handmade creations">
+
+        <div>
+
+            <span class="about-label">WHO WE ARE</span>
+
+            <h2>Tradition Meets Modern Elegance</h2>
+
+            <p>
+                Handmade Heavens StyleMate celebrates
+                creativity, individuality and the
+                beauty of handmade fashion.
+            </p>
+
+            <p>
+                Our collections bring together traditional
+                Indian designs and modern fashion, including
+                thread bangles, earrings, necklaces, sarees,
+                embroidered blouses and stylish tops.
+            </p>
+
+            <p>
+                We believe fashion should reflect your
+                personality. Through our customization
+                service, you can share your preferred
+                colours, patterns and design ideas.
+            </p>
+
+            <a href="customize.html" class="about-button">
+                Create Your Own Design
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- MISSION AND VISION -->
+
+    <section class="about-purpose">
+
+        <div class="about-container">
+
+            <div class="about-heading">
+                <span class="about-label">OUR PURPOSE</span>
+                <h2>What Inspires Us</h2>
+            </div>
+
+            <div class="about-grid">
+
+                <article class="about-card">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                    <p>
+                        To make beautiful handmade fashion
+                        accessible and personal through
+                        creativity and customization.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <i class="fa-regular fa-eye"></i>
+                    <h3>Our Vision</h3>
+                    <p>
+                        To bring traditional craftsmanship
+                        and modern technology together
+                        through a personalized shopping
+                        experience.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <i class="fa-regular fa-gem"></i>
+                    <h3>Our Values</h3>
+                    <p>
+                        Creativity, individuality,
+                        transparency, attention to detail
+                        and customer care.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- COLLECTIONS -->
+
+    <section class="about-container">
+
+        <div class="about-heading">
+            <span class="about-label">DISCOVER YOUR STYLE</span>
+            <h2>Our Handmade Collections</h2>
+        </div>
+
+        <div class="about-grid">
+
+            <a href="category.html?type=bangles"
+               class="about-collection">
+                <img src="images/categories/bangles.png"
+                     alt="Thread bangles" loading="lazy">
+                <div class="about-collection-content">
+                    <h3>Thread Bangles</h3>
+                    <span>Explore Collection →</span>
+                </div>
+            </a>
+
+            <a href="category.html?type=earrings"
+               class="about-collection">
+                <img src="images/categories/earrings.png"
+                     alt="Earrings" loading="lazy">
+                <div class="about-collection-content">
+                    <h3>Earrings</h3>
+                    <span>Explore Collection →</span>
+                </div>
+            </a>
+
+            <a href="category.html?type=necklaces"
+               class="about-collection">
+                <img src="images/categories/necklaces.png"
+                     alt="Necklaces" loading="lazy">
+                <div class="about-collection-content">
+                    <h3>Necklaces</h3>
+                    <span>Explore Collection →</span>
+                </div>
+            </a>
+
+            <a href="category.html?type=sarees"
+               class="about-collection">
+                <img src="images/categories/sarees.png"
+                     alt="Sarees" loading="lazy">
+                <div class="about-collection-content">
+                    <h3>Sarees</h3>
+                    <span>Explore Collection →</span>
+                </div>
+            </a>
+
+            <a href="category.html?type=blouses"
+               class="about-collection">
+                <img src="images/categories/blouses.png"
+                     alt="Blouses" loading="lazy">
+                <div class="about-collection-content">
+                    <h3>Blouses</h3>
+                    <span>Explore Collection →</span>
+                </div>
+            </a>
+
+            <a href="category.html?type=tops"
+               class="about-collection">
+                <img src="images/categories/tops.png"
+                     alt="Stylish tops" loading="lazy">
+                <div class="about-collection-content">
+                    <h3>Stylish Tops</h3>
+                    <span>Explore Collection →</span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- CRAFTSMANSHIP -->
+
+    <section class="about-craft">
+
+        <div class="about-container about-story">
+
+            <div>
+                <span class="about-label">
+                    THE BEAUTY OF HANDMADE
+                </span>
+
+                <h2>Creativity in Every Detail</h2>
+
+                <p>
+                    Discover beautiful combinations of
+                    colours, textures, embroidery and
+                    traditional design inspiration.
+                </p>
+
+                <p>
+                    From everyday accessories to festive
+                    fashion, explore creations that
+                    complement your individuality.
+                </p>
+
+                <a href="customize.html"
+                   class="about-button about-gold-button">
+                    Customize Your Style
+                </a>
+            </div>
+
+            <img src="images/banners/festive.png"
+                 alt="Festive fashion collection"
+                 loading="lazy">
+
+        </div>
+
+    </section>
+
+    <!-- BENEFITS -->
+
+    <section class="about-container about-benefits">
+
+        <div class="about-heading">
+            <span class="about-label">THE STYLEMATE EXPERIENCE</span>
+            <h2>Why Choose Us?</h2>
+        </div>
+
+        <div class="about-grid">
+
+            <article class="about-card">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                <h3>Handmade Collections</h3>
+                <p>Fashion inspired by traditional craftsmanship.</p>
+            </article>
+
+            <article class="about-card">
+                <i class="fa-solid fa-palette"></i>
+                <h3>Custom Designs</h3>
+                <p>Request your preferred colours, sizes and patterns.</p>
+            </article>
+
+            <article class="about-card">
+                <i class="fa-solid fa-camera"></i>
+                <h3>Virtual Try-On</h3>
+                <p>Explore illustrative virtual fashion previews.</p>
+                <a href="virtual-tryon.html" class="about-button">
+                    Explore Try-On
+                </a>
+            </article>
+
+            <article class="about-card">
+                <i class="fa-regular fa-heart"></i>
+                <h3>Personal Wishlist</h3>
+                <p>Save your favourite products for later.</p>
+            </article>
+
+            <article class="about-card">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <h3>Easy Shopping</h3>
+                <p>Browse products and prepare your order requests.</p>
+            </article>
+
+            <article class="about-card">
+                <i class="fa-brands fa-whatsapp"></i>
+                <h3>Personal Assistance</h3>
+                <p>Connect with us directly through WhatsApp.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- FINAL SECTION -->
+
+    <section class="about-container">
+
+        <div class="about-cta">
+
+            <h2>Made Especially for You</h2>
+
+            <p>
+                Discover beautiful handmade creations
+                that reflect your unique style.
+            </p>
+
+            <div class="about-actions">
+
+                <a href="shop.html"
+                   class="about-button about-gold-button">
+                    Start Shopping
+                </a>
+
+                <a href="https://wa.me/917981946018"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="about-button about-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Chat With Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="product-footer-content">
+
+        <div>
+            <h2>Handmade Heavens</h2>
+            <p>StyleMate</p>
+            <p>Celebrating craftsmanship and timeless elegance.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About Us</a>
+        </div>
+
+        <div>
+            <h3>Customer Care</h3>
+            <a href="contact.html">Contact Us</a>
+            <a href="orders.html">My Orders</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="https://wa.me/917981946018"
+               target="_blank"
+               rel="noopener noreferrer">
+                +91 7981946018
+            </a>
+        </div>
+
+    </div>
+
+    <div class="product-footer-bottom">
+        &copy; 2026 Handmade Heavens StyleMate.
+        All Rights Reserved.
+    </div>
+
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+
+<a href="https://wa.me/917981946018"
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contact us on WhatsApp"
+   style="text-decoration:none;">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+    <span class="whatsapp-tooltip">
+        Need help? Chat with us!
+    </span>
+
+</a>
+
+<div class="toast" id="toast"
+     role="status" aria-live="polite"></div>
+
+<script src="js/products.js" defer></script>
+<script src="js/script.js" defer></script>
+<script src="js/whatsapp.js" defer></script>
+
+<script src="/js/session.js" defer></script>
+</body>
+</html>

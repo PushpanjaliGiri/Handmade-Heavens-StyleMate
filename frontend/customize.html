@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customize Your Design | Handmade Heavens StyleMate</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/customize.css">
+
+<script src="/js/api.js" defer></script>
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+
+<div class="announcement-bar">
+    Handcrafted with Love | Made Especially for You
+</div>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="navbar">
+
+        <a href="index.html" class="logo">
+
+            <img src="images/logo.png"
+                 alt="Handmade Heavens StyleMate">
+
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <ul class="navigation">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li class="dropdown">
+
+                    <button type="button"
+                            class="dropdown-toggle">
+
+                        Shop
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+                            <a href="shop.html">All Products</a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=bangles">
+                                Thread Bangles
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=earrings">
+                                Earrings
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=necklaces">
+                                Necklaces
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=sarees">
+                                Sarees
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=blouses">
+                                Blouses
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=tops">
+                                Tops
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <li>
+                    <a href="customize.html"
+                       class="active"
+                       aria-current="page">
+                        Customize
+                    </a>
+                </li>
+
+                <li>
+                    <a href="virtual-tryon.html">
+                        Virtual Try-On
+                    </a>
+                </li>
+
+                <li>
+                    <a href="about.html">About Us</a>
+                </li>
+
+                <li>
+                    <a href="contact.html">Contact</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div class="header-icons">
+
+            <a href="login.html" aria-label="My Account">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+            <a href="wishlist.html" aria-label="Wishlist">
+
+                <i class="fa-regular fa-heart"></i>
+                <span id="wishlistCount">0</span>
+
+            </a>
+
+            <a href="cart.html" aria-label="Shopping Cart">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="customize-page">
+
+    <!-- BREADCRUMB -->
+
+    <div class="product-breadcrumb">
+
+        <a href="index.html">Home</a>
+
+        <i class="fa-solid fa-angle-right"></i>
+
+        <span>Customize Your Design</span>
+
+    </div>
+
+    <!-- HERO SECTION -->
+
+    <section class="custom-hero">
+
+        <div class="custom-hero-content">
+
+            <span class="custom-eyebrow">
+
+                YOUR IMAGINATION. OUR CRAFTSMANSHIP.
+
+            </span>
+
+            <h1>
+                Designed by You.
+                <br>
+                Handcrafted by Us.
+            </h1>
+
+            <p>
+
+                Create something truly yours. From beautiful
+                thread bangles to elegant embroidered outfits,
+                bring your imagination to life with personalized
+                handmade creations.
+
+            </p>
+
+            <a href="#customizationForm"
+               class="custom-button">
+
+                Start Customizing
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+        <div class="custom-hero-image">
+
+            <img src="images/customization/custom-design.png"
+                 alt="Personalized handmade designs">
+
+        </div>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="custom-process">
+
+        <div class="custom-section-heading">
+
+            <span>MADE ESPECIALLY FOR YOU</span>
+
+            <h2>How Customization Works</h2>
+
+        </div>
+
+        <div class="custom-process-grid">
+
+            <article class="process-card">
+
+                <span class="process-number">01</span>
+
+                <i class="fa-solid fa-palette"></i>
+
+                <h3>Choose Your Design</h3>
+
+                <p>Select your favourite product and style.</p>
+
+            </article>
+
+            <article class="process-card">
+
+                <span class="process-number">02</span>
+
+                <i class="fa-solid fa-pen-ruler"></i>
+
+                <h3>Personalize It</h3>
+
+                <p>Choose colours, sizes and design details.</p>
+
+            </article>
+
+            <article class="process-card">
+
+                <span class="process-number">03</span>
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                <h3>Connect With Us</h3>
+
+                <p>Send your design requirements on WhatsApp.</p>
+
+            </article>
+
+            <article class="process-card">
+
+                <span class="process-number">04</span>
+
+                <i class="fa-solid fa-gift"></i>
+
+                <h3>Made Just for You</h3>
+
+                <p>Confirm your order and personalized design.</p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- CUSTOMIZATION FORM -->
+
+    <section class="custom-form-section"
+             id="customFormSection">
+
+        <div class="custom-section-heading">
+
+            <span>CREATE YOUR OWN MASTERPIECE</span>
+
+            <h2>Personalize Your Product</h2>
+
+            <p>
+                Tell us how you would like your product designed.
+            </p>
+
+        </div>
+
+        <div class="custom-layout">
+
+            <form id="customizationForm"
+                  class="custom-form">
+
+                <h3>
+                    <i class="fa-solid fa-palette"></i>
+                    Product Preferences
+                </h3>
+
+                <div class="form-grid">
+
+                    <!-- CATEGORY -->
+
+                    <div class="custom-field">
+
+                        <label for="customCategory">
+                            Product Category *
+                        </label>
+
+                        <select id="customCategory" required>
+
+                            <option value="">Select category</option>
+
+                            <option value="bangles">
+                                Thread Bangles
+                            </option>
+
+                            <option value="earrings">
+                                Handmade Earrings
+                            </option>
+
+                            <option value="necklaces">
+                                Designer Necklaces
+                            </option>
+
+                            <option value="sarees">
+                                Handmade Sarees
+                            </option>
+
+                            <option value="blouses">
+                                Maggam Blouses
+                            </option>
+
+                            <option value="tops">
+                                Embroidered Tops
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- PRODUCT -->
+
+                    <div class="custom-field">
+
+                        <label for="customProduct">
+                            Base Product
+                        </label>
+
+                        <select id="customProduct">
+
+                            <option value="">
+                                Create a new design
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- SIZE -->
+
+                    <div class="custom-field">
+
+                        <label for="customSize">
+                            Preferred Size
+                        </label>
+
+                        <select id="customSize">
+
+                            <option value="">
+                                Select size if applicable
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- QUANTITY -->
+
+                    <div class="custom-field">
+
+                        <label for="customQuantity">
+                            Quantity *
+                        </label>
+
+                        <input type="number"
+                               id="customQuantity"
+                               min="1"
+                               max="100"
+                               value="1"
+                               required>
+
+                    </div>
+
+                    <!-- COLOUR -->
+
+                    <div class="custom-field">
+
+                        <label for="customColor">
+                            Preferred Colour *
+                        </label>
+
+                        <div class="color-input-group">
+
+                            <input type="color"
+                                   id="customColorPicker"
+                                   value="#174d3b"
+                                   aria-label="Choose colour">
+
+                            <input type="text"
+                                   id="customColor"
+                                   placeholder="E.g. Maroon and Gold"
+                                   maxlength="100"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- OCCASION -->
+
+                    <div class="custom-field">
+
+                        <label for="customOccasion">
+                            Occasion
+                        </label>
+
+                        <select id="customOccasion">
+
+                            <option value="">
+                                Select occasion
+                            </option>
+
+                            <option>Wedding</option>
+                            <option>Engagement</option>
+                            <option>Birthday</option>
+                            <option>Festival</option>
+                            <option>Traditional Event</option>
+                            <option>Everyday Wear</option>
+                            <option>Gifting</option>
+                            <option>Other</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- BUDGET -->
+
+                    <div class="custom-field">
+
+                        <label for="customBudget">
+                            Total Budget (₹) *
+                        </label>
+
+                        <input type="number"
+                               id="customBudget"
+                               min="1"
+                               step="1"
+                               placeholder="Enter your budget"
+                               required>
+
+                    </div>
+
+                    <!-- DELIVERY DATE -->
+
+                    <div class="custom-field">
+
+                        <label for="requiredDate">
+                            Preferred Delivery Date
+                        </label>
+
+                        <input type="date"
+                               id="requiredDate">
+
+                    </div>
+
+                </div>
+
+                <!-- DESIGN DESCRIPTION -->
+
+                <div class="custom-field">
+
+                    <label for="designDescription">
+                        Describe Your Dream Design *
+                    </label>
+
+                    <textarea id="designDescription"
+                              rows="5"
+                              minlength="10"
+                              maxlength="2000"
+                              placeholder="Describe the patterns, embroidery, stones, colours and other details..."
+                              required></textarea>
+
+                </div>
+
+                <!-- REFERENCE IMAGE -->
+
+                <div class="custom-field">
+
+                    <label for="referenceImage">
+                        Reference Image (Optional)
+                    </label>
+
+                    <label class="reference-upload"
+                           for="referenceImage">
+
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                        <strong>
+                            Choose a Reference Image
+                        </strong>
+
+                        <span>
+                            JPG, PNG or WEBP — maximum 5 MB
+                        </span>
+
+                        <input type="file"
+                               id="referenceImage"
+                               accept="image/jpeg,image/png,image/webp">
+
+                    </label>
+
+                    <div id="referencePreviewBox" hidden>
+
+                        <img id="referencePreview"
+                             alt="Design reference preview">
+
+                        <p id="referenceFileName"></p>
+
+                        <button type="button"
+                                id="removeReference">
+
+                            Remove Image
+
+                        </button>
+
+                    </div>
+
+                    <p class="image-help">
+
+                        Attach this image manually in WhatsApp
+                        when sending your customization request.
+
+                    </p>
+
+                </div>
+
+                <!-- CUSTOMER DETAILS -->
+
+                <h3>
+
+                    <i class="fa-regular fa-user"></i>
+
+                    Your Contact Details
+
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="custom-field">
+
+                        <label for="customerName">
+                            Full Name *
+                        </label>
+
+                        <input type="text"
+                               id="customerName"
+                               placeholder="Enter your full name"
+                               maxlength="100"
+                               autocomplete="name"
+                               required>
+
+                    </div>
+
+                    <div class="custom-field">
+
+                        <label for="customerPhone">
+                            Mobile Number *
+                        </label>
+
+                        <input type="tel"
+                               id="customerPhone"
+                               placeholder="10-digit mobile number"
+                               pattern="[6-9][0-9]{9}"
+                               maxlength="10"
+                               inputmode="numeric"
+                               autocomplete="tel-national"
+                               required>
+
+                    </div>
+
+                    <div class="custom-field full-width">
+
+                        <label for="customerEmail">
+                            Email Address (Optional)
+                        </label>
+
+                        <input type="email"
+                               id="customerEmail"
+                               placeholder="Enter your email"
+                               maxlength="150"
+                               autocomplete="email">
+
+                    </div>
+
+                </div>
+
+                <!-- CONSENT -->
+
+                <label class="custom-consent">
+
+                    <input type="checkbox"
+                           id="customConsent"
+                           required>
+
+                    <span>
+
+                        I agree to save my request in this browser
+                        and share my contact and customization
+                        details through WhatsApp. I understand
+                        that final pricing and delivery depend
+                        on design confirmation.
+
+                    </span>
+
+                </label>
+
+                <!-- WHATSAPP INFORMATION -->
+
+                <div class="custom-whatsapp-note">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    <div>
+
+                        <strong>
+                            Direct WhatsApp Assistance
+                        </strong>
+
+                        <p>
+
+                            Your request will be saved locally
+                            and WhatsApp will open automatically.
+                            Press Send in WhatsApp to complete
+                            your request.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit"
+                        class="custom-submit">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    Send Customization Request via WhatsApp
+
+                </button>
+
+                <div id="customFormStatus"
+                     role="status"
+                     aria-live="polite">
+                </div>
+
+            </form>
+
+            <!-- LIVE DESIGN SUMMARY -->
+
+            <aside class="custom-summary">
+
+                <h3>Your Design Summary</h3>
+
+                <div class="custom-preview-image">
+
+                    <img id="selectedProductImage"
+                         src="images/customization/custom-design.png"
+                         alt="Selected product">
+
+                </div>
+
+                <div class="custom-summary-row">
+
+                    <span>Category</span>
+
+                    <strong id="summaryCategory">
+                        Not selected
+                    </strong>
+
+                </div>
+
+                <div class="custom-summary-row">
+
+                    <span>Product</span>
+
+                    <strong id="summaryProduct">
+                        New Design
+                    </strong>
+
+                </div>
+
+                <div class="custom-summary-row">
+
+                    <span>Size</span>
+
+                    <strong id="summarySize">
+                        Not selected
+                    </strong>
+
+                </div>
+
+                <div class="custom-summary-row">
+
+                    <span>Colour</span>
+
+                    <strong id="summaryColor">
+                        Not selected
+                    </strong>
+
+                </div>
+
+                <div class="custom-summary-row">
+
+                    <span>Quantity</span>
+
+                    <strong id="summaryQuantity">1</strong>
+
+                </div>
+
+                <div class="custom-summary-row">
+
+                    <span>Occasion</span>
+
+                    <strong id="summaryOccasion">
+                        Not selected
+                    </strong>
+
+                </div>
+
+                <div class="custom-summary-row">
+
+                    <span>Preferred Date</span>
+
+                    <strong id="summaryDate">Flexible</strong>
+
+                </div>
+
+                <div class="custom-summary-total">
+
+                    <span>Your Budget</span>
+
+                    <strong id="summaryBudget">₹0</strong>
+
+                </div>
+
+                <div class="custom-information">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <p>
+
+                        Your budget is a preference, not a confirmed
+                        price. Final pricing depends on the materials,
+                        craftsmanship and design complexity.
+
+                    </p>
+
+                </div>
+
+                <a href="https://wa.me/917981946018"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="custom-help-button">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    Need Help? Chat With Us
+
+                </a>
+
+            </aside>
+
+        </div>
+
+    </section>
+
+    <!-- SUCCESS SECTION -->
+
+    <section id="customSuccess"
+             class="custom-success"
+             hidden>
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <h2>Customization Request Prepared!</h2>
+
+        <p>
+
+            Your customization details have been saved locally.
+            Please send the prepared WhatsApp message to complete
+            your request.
+
+        </p>
+
+        <div class="request-id-box">
+
+            <span>Your Request ID</span>
+
+            <strong id="customRequestId"></strong>
+
+        </div>
+
+        <button type="button"
+                id="sendAgainButton"
+                class="whatsapp-send-again">
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+            Open WhatsApp Again
+
+        </button>
+
+        <div class="success-actions">
+
+            <button type="button"
+                    id="newCustomRequest"
+                    class="custom-button">
+
+                Create Another Design
+
+            </button>
+
+            <a href="shop.html"
+               class="custom-button">
+
+                Continue Shopping
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="product-footer-content">
+
+        <div>
+
+            <h2>Handmade Heavens</h2>
+
+            <p>StyleMate</p>
+
+            <p>
+
+                Celebrating traditional craftsmanship
+                and timeless elegance.
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+
+            <a href="shop.html">Shop</a>
+
+            <a href="customize.html">Customize</a>
+
+            <a href="about.html">About Us</a>
+
+        </div>
+
+        <div>
+
+            <h3>Customer Care</h3>
+
+            <a href="contact.html">Contact Us</a>
+
+            <a href="orders.html">My Orders</a>
+
+            <a href="wishlist.html">Wishlist</a>
+
+            <a href="privacy.html">Privacy Policy</a>
+
+            <a href="https://wa.me/917981946018"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <i class="fa-brands fa-whatsapp"></i>
+                +91 7981946018
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="product-footer-bottom">
+
+        &copy; 2026 Handmade Heavens StyleMate.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+<!-- TOAST NOTIFICATION -->
+
+<div class="toast"
+     id="toast"
+     role="status"
+     aria-live="polite">
+</div>
+
+<!-- JAVASCRIPT FILES -->
+
+<script src="js/products.js" defer></script>
+<script src="js/script.js" defer></script>
+<script src="js/whatsapp.js" defer></script>
+<script src="js/customize.js" defer></script>
+
+<script src="/js/session.js" defer></script>
+</body>
+</html>

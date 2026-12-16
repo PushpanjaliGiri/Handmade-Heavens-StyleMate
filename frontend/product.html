@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details | Handmade Heavens StyleMate</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+<script src="/js/api.js" defer></script>
+</head>
+
+<body>
+
+<!-- =========================
+     ANNOUNCEMENT BAR
+========================== -->
+
+<div class="announcement-bar">
+
+    Handcrafted with Love | Made Especially for You
+
+</div>
+
+<!-- =========================
+     HEADER
+========================== -->
+
+<header class="header">
+
+    <div class="navbar">
+
+        <a href="index.html" class="logo">
+
+            <img src="images/logo.png"
+                 alt="Handmade Heavens StyleMate">
+
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <ul class="navigation">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li class="dropdown">
+
+                    <button type="button"
+                            class="dropdown-toggle">
+
+                        Shop
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+                            <a href="shop.html">All Products</a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=bangles">
+                                Thread Bangles
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=earrings">
+                                Earrings
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=necklaces">
+                                Necklaces
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=sarees">
+                                Sarees
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=blouses">
+                                Blouses
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=tops">
+                                Tops
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <li>
+                    <a href="customize.html">Customize</a>
+                </li>
+
+                <li>
+                    <a href="virtual-tryon.html">Virtual Try-On</a>
+                </li>
+
+                <li>
+                    <a href="about.html">About Us</a>
+                </li>
+
+                <li>
+                    <a href="contact.html">Contact</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div class="header-icons">
+
+            <a href="login.html" aria-label="My Account">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+            <a href="wishlist.html" aria-label="Wishlist">
+
+                <i class="fa-regular fa-heart"></i>
+                <span id="wishlistCount">0</span>
+
+            </a>
+
+            <a href="cart.html" aria-label="Shopping Cart">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="product-page">
+
+    <!-- =========================
+         BREADCRUMB
+    ========================== -->
+
+    <div class="product-breadcrumb">
+
+        <a href="index.html">Home</a>
+
+        <i class="fa-solid fa-angle-right"></i>
+
+        <a href="shop.html">Shop</a>
+
+        <i class="fa-solid fa-angle-right"></i>
+
+        <a id="breadcrumbCategory" href="shop.html">
+            Category
+        </a>
+
+        <i class="fa-solid fa-angle-right"></i>
+
+        <span id="breadcrumbProduct">Product</span>
+
+    </div>
+
+    <!-- PRODUCT NOT FOUND -->
+
+    <section id="productNotFound" hidden>
+
+        <h2>Product Not Found</h2>
+
+        <p>
+            The product you are looking for is unavailable.
+        </p>
+
+        <a href="shop.html">Explore Our Collections</a>
+
+    </section>
+
+    <!-- =========================
+         PRODUCT DETAILS
+    ========================== -->
+
+    <section class="product-detail-layout"
+             id="productDetails"
+             hidden>
+
+        <!-- LEFT SIDE: PRODUCT IMAGE -->
+
+        <div class="product-gallery">
+
+            <div class="main-product-image">
+
+                <span class="detail-product-badge"
+                      id="productBadge"
+                      hidden>
+                </span>
+
+                <img id="mainProductImage"
+                     alt="Product image">
+
+                <button type="button"
+                        class="image-zoom-button"
+                        id="zoomButton"
+                        aria-label="Enlarge product image">
+
+                    <i class="fa-solid fa-expand"></i>
+
+                </button>
+
+            </div>
+
+            <div class="product-thumbnails"
+                 id="productThumbnails">
+            </div>
+
+            <div class="gallery-note">
+
+                <i class="fa-solid fa-hand-sparkles"></i>
+
+                Carefully handcrafted with attention to detail.
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE: PRODUCT INFORMATION -->
+
+        <div class="product-detail-info">
+
+            <p class="product-detail-category"
+               id="productCategory">
+            </p>
+
+            <h1 id="productName"></h1>
+
+            <div class="product-availability">
+
+                <span id="stockStatus"></span>
+
+                <span class="handmade-label">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    Handmade with Love
+
+                </span>
+
+            </div>
+
+            <!-- PRICE -->
+
+            <div class="detail-price-container">
+
+                <span class="detail-current-price"
+                      id="productPrice">
+                </span>
+
+                <span class="detail-old-price"
+                      id="productOldPrice">
+                </span>
+
+                <span class="detail-discount"
+                      id="productDiscount">
+                </span>
+
+            </div>
+
+            <p class="detail-description"
+               id="productDescription">
+            </p>
+
+            <hr class="product-divider">
+
+            <!-- SIZE SELECTION -->
+
+            <div class="product-option"
+                 id="sizeSection"
+                 hidden>
+
+                <h3>Select Size</h3>
+
+                <div class="size-options"
+                     id="sizeOptions">
+                </div>
+
+                <p id="sizeMessage"
+                   aria-live="polite">
+                </p>
+
+            </div>
+
+            <!-- QUANTITY -->
+
+            <div class="product-option">
+
+                <h3>Quantity</h3>
+
+                <div class="quantity-container">
+
+                    <button type="button"
+                            id="decreaseQuantity"
+                            aria-label="Decrease quantity">
+
+                        <i class="fa-solid fa-minus"></i>
+
+                    </button>
+
+                    <input type="number"
+                           id="productQuantity"
+                           value="1"
+                           min="1"
+                           readonly
+                           aria-label="Product quantity">
+
+                    <button type="button"
+                            id="increaseQuantity"
+                            aria-label="Increase quantity">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- PURCHASE BUTTONS -->
+
+            <div class="detail-action-buttons">
+
+                <button type="button"
+                        id="addToCartButton"
+                        class="detail-cart-button">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    Add to Cart
+
+                </button>
+
+                <button type="button"
+                        id="buyNowButton"
+                        class="detail-buy-button">
+
+                    Buy Now
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+                <button type="button"
+                        id="detailWishlistButton"
+                        class="wishlist-button detail-wishlist-button"
+                        aria-label="Add to wishlist"
+                        aria-pressed="false">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+            </div>
+
+            <!-- SPECIAL FEATURES -->
+
+            <div class="product-special-actions">
+
+                <a href="virtual-tryon.html"
+                   id="tryOnButton">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    Virtual Try-On
+
+                </a>
+
+                <a href="customize.html"
+                   id="customizeButton">
+
+                    <i class="fa-solid fa-palette"></i>
+
+                    Customize This Product
+
+                </a>
+
+                <button type="button"
+                        id="whatsappEnquiryButton">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    Enquire on WhatsApp
+
+                </button>
+
+            </div>
+
+            <!-- PRODUCT HIGHLIGHTS -->
+
+            <div class="product-highlights">
+
+                <div>
+
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+
+                    <span>Handcrafted Products</span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-gift"></i>
+
+                    <span>Perfect for Gifting</span>
+
+                </div>
+
+                <div>
+
+                    <i class="fa-solid fa-palette"></i>
+
+                    <span>Personalized Designs</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         ADDITIONAL INFORMATION
+    ========================== -->
+
+    <section class="product-additional-info"
+             id="additionalInformation"
+             hidden>
+
+        <div class="product-tabs">
+
+            <button type="button"
+                    class="product-tab active"
+                    data-tab="descriptionPanel">
+
+                Description
+
+            </button>
+
+            <button type="button"
+                    class="product-tab"
+                    data-tab="carePanel">
+
+                Product Care
+
+            </button>
+
+            <button type="button"
+                    class="product-tab"
+                    data-tab="customizationPanel">
+
+                Customization
+
+            </button>
+
+        </div>
+
+        <div class="product-tab-panel"
+             id="descriptionPanel">
+
+            <h2>About This Product</h2>
+
+            <p id="fullProductDescription"></p>
+
+        </div>
+
+        <div class="product-tab-panel"
+             id="carePanel"
+             hidden>
+
+            <h2>Product Care Instructions</h2>
+
+            <ul>
+
+                <li>Handle handcrafted products gently.</li>
+
+                <li>Store in a clean and dry place.</li>
+
+                <li>Avoid direct contact with harsh chemicals.</li>
+
+                <li>Follow material-specific care instructions.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="product-tab-panel"
+             id="customizationPanel"
+             hidden>
+
+            <h2>Made Especially for You</h2>
+
+            <p>
+
+                Contact us to discuss your preferred colours,
+                designs, sizes and customization requirements.
+
+            </p>
+
+            <a href="customize.html">
+
+                Request Customization
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         RELATED PRODUCTS
+    ========================== -->
+
+    <section class="related-products-section"
+             id="relatedProductsSection"
+             hidden>
+
+        <div class="related-section-heading">
+
+            <span>DISCOVER MORE</span>
+
+            <h2>You May Also Love</h2>
+
+            <p>
+
+                Explore more handcrafted pieces
+                from our collection.
+
+            </p>
+
+        </div>
+
+        <div class="related-product-grid"
+             id="relatedProducts">
+
+        </div>
+
+        <a href="shop.html"
+           class="view-all-products">
+
+            View All Products
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </section>
+
+</main>
+
+<!-- =========================
+     IMAGE ZOOM MODAL
+========================== -->
+
+<dialog class="product-image-modal"
+        id="imageZoomModal">
+
+    <button type="button"
+            id="closeZoomModal"
+            aria-label="Close image">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <img id="zoomedProductImage"
+         alt="Enlarged product image">
+
+</dialog>
+
+<!-- =========================
+     FOOTER
+========================== -->
+
+<footer class="footer">
+
+    <div class="product-footer-content">
+
+        <div>
+
+            <h2>Handmade Heavens</h2>
+
+            <p>StyleMate</p>
+
+            <p>
+
+                Celebrating traditional craftsmanship
+                and timeless elegance.
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+
+            <a href="shop.html">Shop</a>
+
+            <a href="customize.html">Customize</a>
+
+            <a href="about.html">About Us</a>
+
+        </div>
+
+        <div>
+
+            <h3>Customer Care</h3>
+
+            <a href="contact.html">Contact Us</a>
+
+            <a href="orders.html">My Orders</a>
+
+            <a href="wishlist.html">Wishlist</a>
+
+            <a href="privacy.html">Privacy Policy</a>
+
+        </div>
+
+    </div>
+
+    <div class="product-footer-bottom">
+
+        &copy; 2026 Handmade Heavens StyleMate.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+<!-- NOTIFICATION -->
+
+<div class="toast"
+     id="toast"
+     role="status"
+     aria-live="polite">
+</div>
+
+<!-- =========================
+     JAVASCRIPT FILES
+========================== -->
+
+<script src="js/products.js" defer></script>
+
+<script src="js/script.js" defer></script>
+
+<script src="js/product.js" defer></script>
+
+<script src="js/whatsapp.js" defer></script>
+
+<script src="/js/session.js" defer></script>
+<script src="/js/live-variants.js" defer></script>
+<script src="/js/live-shopping.js" defer></script>
+</body>
+</html>

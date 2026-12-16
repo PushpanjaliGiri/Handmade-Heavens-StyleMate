@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Handmade Heavens StyleMate</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS FILES -->
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+</head>
+
+<body>
+
+<!-- ======================================
+     ANNOUNCEMENT BAR
+======================================= -->
+
+<div class="announcement-bar">
+
+    Handcrafted with Love | Made Especially for You
+
+</div>
+
+<!-- ======================================
+     HEADER
+======================================= -->
+
+<header class="header">
+
+    <div class="navbar">
+
+        <a href="index.html" class="logo">
+
+            <img src="images/logo.png"
+                 alt="Handmade Heavens StyleMate">
+
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <ul class="navigation">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li class="dropdown">
+
+                    <button type="button"
+                            class="dropdown-toggle">
+
+                        Shop
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+                            <a href="shop.html">All Products</a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=bangles">
+                                Thread Bangles
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=earrings">
+                                Earrings
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=necklaces">
+                                Necklaces
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=sarees">
+                                Sarees
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=blouses">
+                                Blouses
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="category.html?type=tops">
+                                Tops
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <li>
+                    <a href="customize.html">Customize</a>
+                </li>
+
+                <li>
+                    <a href="virtual-tryon.html">
+                        Virtual Try-On
+                    </a>
+                </li>
+
+                <li>
+                    <a href="about.html">About Us</a>
+                </li>
+
+                <li>
+                    <a href="contact.html">Contact</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <!-- HEADER ICONS -->
+
+        <div class="header-icons">
+
+            <a href="login.html"
+               aria-label="My Account"
+               aria-current="page">
+
+                <i class="fa-regular fa-user"
+                   style="color:#9D2342"></i>
+
+            </a>
+
+            <a href="wishlist.html"
+               aria-label="Wishlist">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <span id="wishlistCount">0</span>
+
+            </a>
+
+            <a href="cart.html"
+               aria-label="Shopping Cart">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span id="cartCount">0</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ======================================
+     MAIN LOGIN PAGE
+======================================= -->
+
+<main class="auth-page">
+
+    <!-- BREADCRUMB -->
+
+    <div class="product-breadcrumb">
+
+        <a href="index.html">Home</a>
+
+        <i class="fa-solid fa-angle-right"></i>
+
+        <span>My Account</span>
+
+    </div>
+
+    <!-- LOGIN CONTAINER -->
+
+    <section class="auth-container">
+
+        <div class="auth-card login-card">
+
+            <!-- ==================================
+                 LEFT SIDE - BRAND INFORMATION
+            =================================== -->
+
+            <div class="auth-brand-panel">
+
+                <div class="auth-decoration decoration-top"></div>
+
+                <div class="auth-decoration decoration-bottom"></div>
+
+                <div class="auth-brand-content">
+
+                    <div class="auth-brand-logo">
+
+                        <img src="images/logo.png"
+                             alt="Handmade Heavens StyleMate">
+
+                    </div>
+
+                    <span class="auth-brand-label">
+
+                        HANDCRAFTED ELEGANCE
+
+                    </span>
+
+                    <h1>Welcome Back!</h1>
+
+                    <p>
+
+                        Step into your world of timeless elegance,
+                        traditional craftsmanship and personalized
+                        handmade creations.
+
+                    </p>
+
+                    <div class="auth-brand-divider"></div>
+
+                    <div class="auth-benefits">
+
+                        <div class="auth-benefit">
+
+                            <i class="fa-solid fa-bag-shopping"></i>
+
+                            <span>Discover Beautiful Collections</span>
+
+                        </div>
+
+                        <div class="auth-benefit">
+
+                            <i class="fa-solid fa-palette"></i>
+
+                            <span>Personalize Your Favourite Designs</span>
+
+                        </div>
+
+                        <div class="auth-benefit">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                            <span>Save Your Favourite Products</span>
+
+                        </div>
+
+                        <div class="auth-benefit">
+
+                            <i class="fa-solid fa-box"></i>
+
+                            <span>Manage Your Orders</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="auth-brand-quote">
+
+                        <i class="fa-solid fa-quote-left"></i>
+
+                        <p>
+
+                            Every handmade creation tells a story.
+                            Make yours extraordinary.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ==================================
+                 RIGHT SIDE - LOGIN FORM
+            =================================== -->
+
+            <div class="auth-form-panel">
+
+                <div class="auth-form-heading">
+
+                    <span class="auth-eyebrow">
+
+                        YOUR PERSONAL SPACE
+
+                    </span>
+
+                    <h2>Sign In</h2>
+
+                    <p>
+
+                        Enter your details to access your account.
+
+                    </p>
+
+                </div>
+
+                <!-- LOGIN / REGISTER TABS -->
+
+                <div class="auth-tabs">
+
+                    <a href="login.html"
+                       class="auth-tab active"
+                       aria-current="page">
+
+                        <i class="fa-solid fa-right-to-bracket"></i>
+
+                        Login
+
+                    </a>
+
+                    <a href="register.html"
+                       class="auth-tab">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Register
+
+                    </a>
+
+                </div>
+
+                <!-- LOGIN FORM -->
+
+                <form id="loginForm"
+                      class="auth-form"
+                      method="post">
+
+                    <!-- EMAIL ADDRESS -->
+
+                    <div class="auth-field">
+
+                        <label for="loginEmail">
+
+                            Email Address *
+
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <i class="fa-regular fa-envelope
+                                      auth-input-icon"></i>
+
+                            <input type="email"
+                                   id="loginEmail"
+                                   name="email"
+                                   placeholder="Enter your email address"
+                                   autocomplete="email"
+                                   maxlength="254"
+                                   required>
+
+                        </div>
+
+                        <small id="loginEmailError"
+                               class="auth-field-error"
+                               aria-live="polite"></small>
+
+                    </div>
+
+                    <!-- PASSWORD -->
+
+                    <div class="auth-field">
+
+                        <label for="loginPassword">
+
+                            Password *
+
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <i class="fa-solid fa-lock
+                                      auth-input-icon"></i>
+
+                            <input type="password"
+                                   id="loginPassword"
+                                   name="password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    data-target="loginPassword"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                        <small id="loginPasswordError"
+                               class="auth-field-error"
+                               aria-live="polite"></small>
+
+                    </div>
+
+                    <!-- REMEMBER ME AND FORGOT PASSWORD -->
+
+                    <div class="auth-options">
+
+                        <label class="remember-me">
+
+                            <input type="checkbox"
+                                   id="rememberMe">
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                        <button type="button"
+                                id="forgotPasswordButton"
+                                class="forgot-password-button">
+
+                            Forgot Password?
+
+                        </button>
+
+                    </div>
+
+                    <!-- LOGIN STATUS -->
+
+                    <div id="loginStatus"
+                         class="auth-status"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+                    </div>
+
+                    <!-- SUBMIT BUTTON -->
+
+                    <button type="submit"
+                            id="loginButton"
+                            class="auth-submit-button"
+                            disabled>
+
+                        <span>Sign In</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                    <noscript>
+
+                        <p>
+                            Please enable JavaScript to sign in.
+                        </p>
+
+                    </noscript>
+
+                </form>
+
+                <!-- CREATE NEW ACCOUNT -->
+
+                <div class="auth-account-switch">
+
+                    <p>
+
+                        New to Handmade Heavens?
+
+                        <a href="register.html">
+
+                            Create an Account
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+                <!-- CONTINUE AS GUEST -->
+
+                <div class="auth-separator">
+
+                    <span>OR</span>
+
+                </div>
+
+                <a href="shop.html"
+                   class="guest-shopping-button">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    Continue Shopping as Guest
+
+                </a>
+
+                <!-- PRIVACY INFORMATION -->
+
+                <div class="auth-security-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <p>
+
+                        Your password will be handled through our
+                        authentication service when it is connected.
+
+                    </p>
+
+                </div>
+
+                <!-- CUSTOMER SUPPORT -->
+
+                <div class="auth-support">
+
+                    <p>Need help accessing your account?</p>
+
+                    <a href="https://wa.me/917981946018?text=Hello%20Handmade%20Heavens%20StyleMate%21%20I%20need%20help%20with%20my%20account."
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                        Chat with us on WhatsApp
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ======================================
+         FORGOT PASSWORD DIALOG
+    ======================================= -->
+
+    <dialog id="forgotPasswordDialog"
+            class="auth-dialog"
+            aria-labelledby="forgotPasswordTitle">
+
+        <div class="auth-dialog-content">
+
+            <button type="button"
+                    id="closeForgotPassword"
+                    class="auth-dialog-close"
+                    aria-label="Close password recovery">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <div class="auth-dialog-icon">
+
+                <i class="fa-solid fa-key"></i>
+
+            </div>
+
+            <h2 id="forgotPasswordTitle">
+
+                Forgot Your Password?
+
+            </h2>
+
+            <p>
+
+                Enter your registered email address to request
+                password recovery.
+
+            </p>
+
+            <form id="forgotPasswordForm"
+                  method="post">
+
+                <div class="auth-field">
+
+                    <label for="recoveryEmail">
+
+                        Registered Email Address
+
+                    </label>
+
+                    <div class="auth-input-wrapper">
+
+                        <i class="fa-regular fa-envelope
+                                  auth-input-icon"></i>
+
+                        <input type="email"
+                               id="recoveryEmail"
+                               name="email"
+                               autocomplete="email"
+                               placeholder="Enter registered email"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <div id="recoveryStatus"
+                     class="auth-status"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
+                <button type="submit"
+                        id="recoveryButton"
+                        class="auth-submit-button"
+                        disabled>
+
+                    Request Password Reset
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+            <button type="button"
+                    id="backToLogin"
+                    class="back-to-login">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Login
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- ======================================
+         CUSTOMER BENEFITS
+    ======================================= -->
+
+    <section class="auth-feature-section">
+
+        <div class="auth-feature">
+
+            <i class="fa-solid fa-hand-holding-heart"></i>
+
+            <h3>Handcrafted with Love</h3>
+
+            <p>Traditional craftsmanship and timeless elegance.</p>
+
+        </div>
+
+        <div class="auth-feature">
+
+            <i class="fa-solid fa-palette"></i>
+
+            <h3>Personalized Designs</h3>
+
+            <p>Handmade creations designed around your style.</p>
+
+        </div>
+
+        <div class="auth-feature">
+
+            <i class="fa-solid fa-gift"></i>
+
+            <h3>Beautiful Collections</h3>
+
+            <p>Discover something special for every occasion.</p>
+
+        </div>
+
+        <div class="auth-feature">
+
+            <i class="fa-solid fa-headset"></i>
+
+            <h3>Customer Assistance</h3>
+
+            <p>Connect with us for product and account support.</p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- ======================================
+     FOOTER
+======================================= -->
+
+<footer class="footer">
+
+    <div class="product-footer-content">
+
+        <div>
+
+            <h2>Handmade Heavens</h2>
+
+            <p>StyleMate</p>
+
+            <p>
+
+                Celebrating traditional craftsmanship
+                and timeless elegance.
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+
+            <a href="shop.html">Shop</a>
+
+            <a href="customize.html">Customize</a>
+
+            <a href="about.html">About Us</a>
+
+        </div>
+
+        <div>
+
+            <h3>Customer Care</h3>
+
+            <a href="contact.html">Contact Us</a>
+
+            <a href="orders.html">My Orders</a>
+
+            <a href="wishlist.html">Wishlist</a>
+
+            <a href="privacy.html">Privacy Policy</a>
+
+            <a href="https://wa.me/917981946018"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                +91 7981946018
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="product-footer-bottom">
+
+        &copy; 2026 Handmade Heavens StyleMate.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+<!-- TOAST NOTIFICATION -->
+
+<div class="toast"
+     id="toast"
+     role="status"
+     aria-live="polite">
+</div>
+
+<!-- ======================================
+     JAVASCRIPT FILES
+======================================= -->
+
+<script src="js/products.js" defer></script>
+
+<script src="js/script.js" defer></script>
+
+<script src="js/whatsapp.js" defer></script>
+
+<script src="js/api.js" defer></script>
+
+<script src="js/auth.js" defer></script>
+
+<script src="/js/session.js" defer></script>
+</body>
+
+</html>

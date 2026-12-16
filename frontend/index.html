@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Discover handmade Indian jewellery, sarees, embroidery and personalized designs at Handmade Heavens.">
+
+    <title>Handmade Heavens | StyleMate</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="/js/api.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Announcement Bar -->
+
+    <div class="announcement-bar">
+        <div class="announcement-content">
+            <span>✦ Handcrafted Collections</span>
+            <span class="separator">|</span>
+            <span>Custom Designs</span>
+            <span class="separator">|</span>
+            <span>Try Before You Buy</span>
+        </div>
+
+        <div class="announcement-links">
+            <a href="orders.html">
+                <i class="fa-solid fa-truck"></i>
+                Track Order
+            </a>
+
+            <a href="contact.html">
+                <i class="fa-regular fa-circle-question"></i>
+                Help
+            </a>
+        </div>
+    </div>
+
+
+    <!-- Navigation -->
+
+    <header class="main-header">
+
+        <a href="index.html" class="brand">
+            <img src="images/logo.png"
+                 alt="Handmade Heavens Logo">
+        </a>
+
+        <nav class="navigation" id="navigation">
+
+            <a href="index.html" class="active">Home</a>
+
+            <div class="dropdown">
+
+                <button type="button" class="dropdown-toggle"
+                        aria-expanded="false">
+                    Shop
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="dropdown-menu">
+
+                    <a href="shop.html">All Products</a>
+
+                    <a href="category.html?type=bangles">
+                        Thread Bangles
+                    </a>
+
+                    <a href="category.html?type=earrings">
+                        Earrings
+                    </a>
+
+                    <a href="category.html?type=necklaces">
+                        Necklaces
+                    </a>
+
+                    <a href="category.html?type=sarees">
+                        Sarees
+                    </a>
+
+                    <a href="category.html?type=blouses">
+                        Designer Blouses
+                    </a>
+
+                    <a href="category.html?type=tops">
+                        Embroidered Tops
+                    </a>
+
+                </div>
+            </div>
+
+            <a href="customize.html">Customize</a>
+
+            <a href="virtual-tryon.html" class="stylemate-link">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                StyleMate
+            </a>
+
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+
+        <!-- Header Icons -->
+
+        <div class="header-actions">
+
+            <button id="searchToggle"
+                    class="icon-button"
+                    aria-label="Search products">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <a href="login.html"
+               class="icon-button"
+               aria-label="My account">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+            <a href="wishlist.html"
+               class="icon-button"
+               aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+                <span class="count-badge" id="wishlistCount">0</span>
+            </a>
+
+            <a href="cart.html"
+               class="icon-button"
+               aria-label="Shopping cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="count-badge" id="cartCount">0</span>
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open menu"
+                    aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Search Bar -->
+
+    <section class="search-panel" id="searchPanel" hidden>
+
+        <form action="shop.html" method="get">
+
+            <input type="search"
+                   name="search"
+                   placeholder="Search bangles, sarees, jewellery..."
+                   aria-label="Search products"
+                   required>
+
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <main>
+
+        <!-- Hero Banner -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="traditional-decoration">
+                    ─── ❋ ───
+                </div>
+
+                <h1>
+                    Handmade<br>
+                    Heavens
+                </h1>
+
+                <div class="traditional-decoration">
+                    ─── ❋ ───
+                </div>
+
+                <p class="hero-tagline">
+                    Rooted in Tradition.<br>
+                    Crafted with Love.
+                </p>
+
+                <p class="hero-description">
+                    Discover the timeless beauty of Indian
+                    craftsmanship, handmade jewellery,
+                    fashion and embroidery.
+                </p>
+
+                <a href="shop.html" class="primary-button">
+                    Explore Collection
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Shop By Category -->
+
+        <section class="category-section" id="categories">
+
+            <div class="section-heading">
+
+                <span class="heading-decoration">❧</span>
+
+                <h2>Shop by Category</h2>
+
+                <span class="heading-decoration">❧</span>
+
+            </div>
+
+            <p class="section-description">
+                Discover handcrafted treasures for every occasion.
+            </p>
+
+            <div class="category-grid">
+
+                <a href="category.html?type=bangles"
+                   class="category-card">
+
+                    <img src="images/categories/bangles.png"
+                         alt="Handmade silk thread bangles"
+                         loading="lazy">
+
+                    <h3>Thread Bangles</h3>
+
+                </a>
+
+                <a href="category.html?type=earrings"
+                   class="category-card">
+
+                    <img src="images/categories/earrings.png"
+                         alt="Traditional handmade earrings"
+                         loading="lazy">
+
+                    <h3>Earrings</h3>
+
+                </a>
+
+                <a href="category.html?type=necklaces"
+                   class="category-card">
+
+                    <img src="images/categories/necklaces.png"
+                         alt="Handcrafted necklaces"
+                         loading="lazy">
+
+                    <h3>Necklaces</h3>
+
+                </a>
+
+                <a href="category.html?type=sarees"
+                   class="category-card">
+
+                    <img src="images/categories/sarees.png"
+                         alt="Traditional Indian sarees"
+                         loading="lazy">
+
+                    <h3>Sarees</h3>
+
+                </a>
+
+                <a href="category.html?type=blouses"
+                   class="category-card">
+
+                    <img src="images/categories/blouses.png"
+                         alt="Hand embroidered designer blouses"
+                         loading="lazy">
+
+                    <h3>Designer Blouses</h3>
+
+                </a>
+
+                <a href="category.html?type=tops"
+                   class="category-card">
+
+                    <img src="images/categories/tops.png"
+                         alt="Hand embroidered tops"
+                         loading="lazy">
+
+                    <h3>Embroidered Tops</h3>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Bestselling Products -->
+
+        <section class="featured-section">
+
+            <div class="section-heading">
+
+                <span class="heading-decoration">❧</span>
+
+                <h2>Our Bestsellers</h2>
+
+                <span class="heading-decoration">❧</span>
+
+            </div>
+
+            <p class="section-description">
+                Timeless designs loved by our customers.
+            </p>
+
+            <div class="product-grid" id="featuredProducts">
+                <!-- Products will be loaded using JavaScript -->
+            </div>
+
+            <div class="center-button">
+                <a href="shop.html" class="outline-button">
+                    View All Products
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- Festive Collection -->
+
+        <section class="festive-section">
+
+            <div class="festive-content">
+
+                <span class="small-heading">
+                    CELEBRATE IN STYLE
+                </span>
+
+                <h2>Bridal & Festive Collection</h2>
+
+                <p>
+                    Beautiful handmade creations for weddings,
+                    festivals and unforgettable celebrations.
+                </p>
+
+                <a href="shop.html?collection=festive"
+                   class="primary-button">
+                    Explore Festive Collection
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Customized Designs -->
+
+        <section class="customization-section">
+
+            <div class="customization-image">
+
+                <img src="images/customization/custom-design.png"
+                     alt="Traditional handmade customization materials"
+                     loading="lazy">
+
+            </div>
+
+            <div class="customization-content">
+
+                <span class="small-heading">
+                    MADE ESPECIALLY FOR YOU
+                </span>
+
+                <h2>Your Design. Your Style.</h2>
+
+                <p>
+                    Make every creation uniquely yours.
+                    Choose your favourite colours, patterns,
+                    embroidery, sizes and decorative details.
+                </p>
+
+                <div class="customization-features">
+
+                    <span>
+                        <i class="fa-solid fa-palette"></i>
+                        Choose Your Colours
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-pen-ruler"></i>
+                        Personalize Your Design
+                    </span>
+
+                    <span>
+                        <i class="fa-regular fa-eye"></i>
+                        Preview Your Creation
+                    </span>
+
+                </div>
+
+                <a href="customize.html" class="primary-button">
+                    Customize Your Design
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- StyleMate Virtual Dressing Room -->
+
+        <section class="stylemate-section">
+
+            <div class="stylemate-content">
+
+                <span class="small-heading">
+                    YOUR PERSONAL VIRTUAL DRESSING ROOM
+                </span>
+
+                <h2>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Meet StyleMate
+                </h2>
+
+                <p>
+                    Discover how our handmade collections
+                    complement your personal style.
+                </p>
+
+                <div class="tryon-steps">
+
+                    <div class="tryon-step">
+
+                        <i class="fa-solid fa-image"></i>
+
+                        <h3>Choose Photo</h3>
+
+                        <p>Select your photograph.</p>
+
+                    </div>
+
+                    <div class="tryon-step">
+
+                        <i class="fa-solid fa-bag-shopping"></i>
+
+                        <h3>Select Products</h3>
+
+                        <p>Choose your favourite designs.</p>
+
+                    </div>
+
+                    <div class="tryon-step">
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        <h3>Preview Your Look</h3>
+
+                        <p>Discover your virtual style.</p>
+
+                    </div>
+
+                </div>
+
+                <a href="virtual-tryon.html"
+                   class="gold-button">
+                    Try StyleMate
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <div class="privacy-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <span>
+                        Designed for private, on-device
+                        photo processing.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Why Choose Us -->
+
+        <section class="benefits-section">
+
+            <div class="section-heading">
+
+                <span class="heading-decoration">❧</span>
+
+                <h2>Why Handmade Heavens?</h2>
+
+                <span class="heading-decoration">❧</span>
+
+            </div>
+
+            <div class="benefits-grid">
+
+                <div class="benefit-card">
+
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+
+                    <h3>Handcrafted with Love</h3>
+
+                    <p>
+                        Inspired by traditional Indian craftsmanship.
+                    </p>
+
+                </div>
+
+                <div class="benefit-card">
+
+                    <i class="fa-solid fa-palette"></i>
+
+                    <h3>Personalized Designs</h3>
+
+                    <p>
+                        Beautiful creations tailored to your style.
+                    </p>
+
+                </div>
+
+                <div class="benefit-card">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <h3>Privacy First</h3>
+
+                    <p>
+                        Customer privacy is central to our design.
+                    </p>
+
+                </div>
+
+                <div class="benefit-card">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    <h3>Personal Assistance</h3>
+
+                    <p>
+                        Connect with us for product enquiries.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="main-footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <h2>Handmade Heavens</h2>
+
+                <p>Rooted in Tradition. Crafted with Love.</p>
+
+                <p>
+                    Celebrating the timeless beauty of Indian
+                    handmade fashion, jewellery and embroidery.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="customize.html">Customize</a>
+                <a href="virtual-tryon.html">StyleMate</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Customer Care</h3>
+
+                <a href="contact.html">Contact Us</a>
+                <a href="orders.html">Track Order</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="about.html">About Us</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>My Account</h3>
+
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Shopping Cart</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Handmade Heavens – StyleMate.
+                All rights reserved.
+            </p>
+
+            <span>Made with love in India 🇮🇳</span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Floating WhatsApp Support -->
+
+    <a href="https://wa.me/917981946018"
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contact us on WhatsApp"
+   style="text-decoration: none;">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+    <span class="whatsapp-tooltip">
+        Need help? Chat with us!
+    </span>
+
+</a>
+
+    <!-- JavaScript Files -->
+
+    <script src="js/products.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/whatsapp.js" defer></script>
+
+<script src="/js/live-products.js" defer></script>
+<script src="/js/session.js" defer></script>
+<script src="/js/live-shopping.js" defer></script>
+</body>
+</html>

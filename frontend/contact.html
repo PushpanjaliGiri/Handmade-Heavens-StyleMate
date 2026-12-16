@@ -1,0 +1,3243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Contact Handmade Heavens StyleMate for product enquiries, custom designs, order assistance and delivery information.">
+
+    <title>Contact Us | Handmade Heavens StyleMate</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- EXISTING CSS FILES -->
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+
+        /* ==========================================
+           HANDMADE HEAVENS - CONTACT US
+        ========================================== */
+
+        :root {
+
+            --contact-green: #174D3B;
+            --contact-dark-green: #103D30;
+            --contact-crimson: #9D2342;
+            --contact-gold: #C5A059;
+            --contact-cream: #FBF6EC;
+            --contact-navy: #172E45;
+            --contact-border: #E3D8C5;
+            --contact-muted: #756F65;
+            --contact-whatsapp: #168C48;
+
+        }
+
+        .contact-page {
+
+            background: var(--contact-cream);
+            font-family: 'Poppins', sans-serif;
+            min-height: 80vh;
+
+        }
+
+        .contact-page * {
+
+            box-sizing: border-box;
+
+        }
+
+        .contact-page [hidden] {
+
+            display: none !important;
+
+        }
+
+        .contact-page a {
+
+            text-decoration: none;
+
+        }
+
+        .contact-page input,
+        .contact-page select,
+        .contact-page textarea,
+        .contact-page button {
+
+            font-family: inherit;
+
+        }
+
+        .contact-container {
+
+            width: 92%;
+            max-width: 1250px;
+            margin: 0 auto;
+
+        }
+
+        /* ==========================================
+           HERO SECTION
+        ========================================== */
+
+        .contact-hero {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            min-height: 340px;
+            padding: 60px 25px;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    rgba(16,61,48,0.96),
+                    rgba(23,77,59,0.87)
+                ),
+
+                url("images/banners/hero.png")
+                center / cover no-repeat;
+
+            color: white;
+            text-align: center;
+
+        }
+
+        .contact-hero-content {
+
+            max-width: 750px;
+
+        }
+
+        .contact-hero-content > i {
+
+            color: var(--contact-gold);
+            font-size: 35px;
+            margin-bottom: 20px;
+
+        }
+
+        .contact-hero-label {
+
+            display: block;
+
+            color: #E5C689;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 3px;
+
+            margin-bottom: 18px;
+
+        }
+
+        .contact-hero h1 {
+
+            color: white;
+
+            font-family: 'Lora', Georgia, serif;
+            font-size: clamp(35px, 5vw, 55px);
+            font-weight: 600;
+
+            margin: 0 0 20px;
+
+        }
+
+        .contact-hero p {
+
+            color: #E9DDC6;
+            font-size: 14px;
+            line-height: 1.9;
+
+            margin: 0;
+
+        }
+
+        /* ==========================================
+           SECTION HEADINGS
+        ========================================== */
+
+        .contact-section-heading {
+
+            text-align: center;
+
+            max-width: 700px;
+            margin: 0 auto 40px;
+
+        }
+
+        .contact-eyebrow {
+
+            display: block;
+            color: var(--contact-crimson);
+
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            font-weight: 600;
+
+            margin-bottom: 15px;
+
+        }
+
+        .contact-section-heading h2 {
+
+            color: var(--contact-green);
+
+            font-family: 'Lora', Georgia, serif;
+            font-size: clamp(28px, 4vw, 40px);
+
+            margin: 0 0 18px;
+
+        }
+
+        .contact-section-heading p {
+
+            color: var(--contact-muted);
+            font-size: 13px;
+            line-height: 1.9;
+
+        }
+
+        /* ==========================================
+           CONTACT INFORMATION CARDS
+        ========================================== */
+
+        .contact-info-section {
+
+            padding: 65px 0 40px;
+
+        }
+
+        .contact-info-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 25px;
+
+        }
+
+        .contact-info-card {
+
+            background: white;
+            border: 1px solid var(--contact-border);
+
+            border-radius: 9px;
+            padding: 35px 25px;
+
+            text-align: center;
+
+            box-shadow:
+                0 5px 20px rgba(23,46,69,0.05);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+
+        }
+
+        .contact-info-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 12px 30px rgba(23,46,69,0.09);
+
+        }
+
+        .contact-info-icon {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 75px;
+            height: 75px;
+
+            margin: 0 auto 22px;
+
+            background: var(--contact-cream);
+            border: 1px solid var(--contact-border);
+            border-radius: 50%;
+
+            color: var(--contact-gold);
+            font-size: 30px;
+
+        }
+
+        .contact-info-card h3 {
+
+            font-family: 'Lora', Georgia, serif;
+
+            font-size: 23px;
+            color: var(--contact-green);
+
+            margin: 0 0 15px;
+
+        }
+
+        .contact-info-card p {
+
+            font-size: 13px;
+            line-height: 1.8;
+
+            color: var(--contact-muted);
+
+            margin: 0 0 18px;
+
+        }
+
+        .contact-info-card a {
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            color: var(--contact-crimson);
+            font-weight: 600;
+            font-size: 13px;
+
+        }
+
+        .contact-info-card a:hover {
+
+            color: var(--contact-green);
+            text-decoration: underline;
+
+        }
+
+        /* ==========================================
+           CONTACT FORM LAYOUT
+        ========================================== */
+
+        .contact-form-section {
+
+            padding: 35px 0 75px;
+
+        }
+
+        .contact-layout {
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 0.85fr)
+                minmax(0, 1.15fr);
+
+            gap: 30px;
+            align-items: stretch;
+
+        }
+
+        /* ==========================================
+           LEFT INFORMATION PANEL
+        ========================================== */
+
+        .contact-brand-panel {
+
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 45px 35px;
+
+            background: linear-gradient(
+                145deg,
+                #103D30,
+                #174D3B,
+                #28634C
+            );
+
+            border-radius: 10px;
+            color: white;
+
+        }
+
+        .contact-brand-panel::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+            height: 300px;
+
+            top: -150px;
+            right: -150px;
+
+            border: 1px solid
+                rgba(197,160,89,0.35);
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+        }
+
+        .contact-brand-panel::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 350px;
+            height: 350px;
+
+            bottom: -220px;
+            left: -160px;
+
+            border: 1px solid
+                rgba(197,160,89,0.35);
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+        }
+
+        .contact-brand-content {
+
+            position: relative;
+            z-index: 1;
+
+        }
+
+        .contact-brand-logo {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 170px;
+            min-height: 100px;
+
+            background: var(--contact-cream);
+
+            border: 2px solid var(--contact-gold);
+            border-radius: 9px;
+
+            padding: 15px;
+            margin-bottom: 30px;
+
+        }
+
+        .contact-brand-logo img {
+
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 85px;
+
+            object-fit: contain;
+
+        }
+
+        .contact-brand-panel h2 {
+
+            color: white;
+
+            font-family: 'Lora', Georgia, serif;
+            font-size: 34px;
+            line-height: 1.4;
+
+            margin: 0 0 20px;
+
+        }
+
+        .contact-brand-panel p {
+
+            color: #E9DDC6;
+
+            font-size: 13px;
+            line-height: 1.9;
+
+        }
+
+        .contact-brand-divider {
+
+            height: 1px;
+
+            background:
+                rgba(197,160,89,0.35);
+
+            margin: 28px 0;
+
+        }
+
+        .contact-support-item {
+
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+
+            margin-bottom: 25px;
+
+        }
+
+        .contact-support-item > i {
+
+            flex-shrink: 0;
+
+            width: 30px;
+
+            color: var(--contact-gold);
+            font-size: 23px;
+
+            margin-top: 3px;
+
+        }
+
+        .contact-support-item h3 {
+
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+
+            margin: 0 0 8px;
+
+        }
+
+        .contact-support-item p {
+
+            margin: 0 0 8px;
+            font-size: 12px;
+
+        }
+
+        .contact-support-item a {
+
+            color: #E5C689;
+            font-size: 13px;
+            font-weight: 500;
+
+        }
+
+        .contact-direct-button {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 12px;
+
+            width: 100%;
+            min-height: 50px;
+
+            background: #168C48;
+            color: white;
+
+            border: 1px solid #168C48;
+            border-radius: 6px;
+
+            padding: 14px;
+            margin-top: 25px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: background 0.25s ease;
+
+        }
+
+        .contact-direct-button:hover {
+
+            background: #116B37;
+
+        }
+
+        .contact-direct-button > i {
+
+            font-size: 23px;
+
+        }
+
+        /* ==========================================
+           RIGHT FORM PANEL
+        ========================================== */
+
+        .contact-form-panel {
+
+            min-width: 0;
+
+            background: white;
+
+            border: 1px solid var(--contact-border);
+            border-radius: 10px;
+
+            padding: 40px;
+
+            box-shadow:
+                0 8px 30px rgba(23,46,69,0.06);
+
+        }
+
+        .contact-form-heading {
+
+            margin-bottom: 30px;
+
+        }
+
+        .contact-form-heading h2 {
+
+            color: var(--contact-green);
+
+            font-family: 'Lora', Georgia, serif;
+            font-size: 32px;
+
+            margin: 0 0 15px;
+
+        }
+
+        .contact-form-heading p {
+
+            color: var(--contact-muted);
+            font-size: 13px;
+            line-height: 1.9;
+
+        }
+
+        .contact-form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 20px;
+
+        }
+
+        .contact-full-width {
+
+            grid-column: 1 / -1;
+
+        }
+
+        .contact-field {
+
+            min-width: 0;
+
+        }
+
+        .contact-field label {
+
+            display: block;
+
+            color: var(--contact-green);
+            font-size: 13px;
+            font-weight: 500;
+
+            margin-bottom: 9px;
+
+        }
+
+        .contact-input-wrapper {
+
+            display: flex;
+            align-items: center;
+
+            background: #FDFBF7;
+
+            border: 1px solid var(--contact-border);
+            border-radius: 6px;
+
+            min-height: 48px;
+
+        }
+
+        .contact-input-wrapper > i {
+
+            flex-shrink: 0;
+
+            width: 18px;
+
+            color: var(--contact-gold);
+            font-size: 15px;
+
+            margin-left: 14px;
+
+            text-align: center;
+
+        }
+
+        .contact-input-wrapper input {
+
+            width: 100%;
+            min-width: 0;
+            flex: 1;
+
+            background: transparent;
+            border: none;
+            outline: none;
+
+            color: #333;
+            font-size: 13px;
+
+            padding: 14px 12px;
+
+        }
+
+        .contact-input-wrapper:focus-within {
+
+            border-color: var(--contact-green);
+
+            box-shadow:
+                0 0 0 3px rgba(23,77,59,0.08);
+
+        }
+
+        .contact-country-code {
+
+            color: var(--contact-green);
+            font-size: 12px;
+
+            border-right:
+                1px solid var(--contact-border);
+
+            margin-left: 9px;
+            padding-right: 9px;
+
+        }
+
+        .contact-field select,
+        .contact-field textarea {
+
+            width: 100%;
+
+            background: #FDFBF7;
+            border: 1px solid var(--contact-border);
+            border-radius: 6px;
+
+            color: #333;
+            font-size: 13px;
+
+            padding: 14px;
+
+            outline: none;
+
+        }
+
+        .contact-field select:focus,
+        .contact-field textarea:focus {
+
+            border-color: var(--contact-green);
+
+            box-shadow:
+                0 0 0 3px rgba(23,77,59,0.08);
+
+        }
+
+        .contact-field textarea {
+
+            min-height: 155px;
+            resize: vertical;
+
+            line-height: 1.8;
+
+        }
+
+        .contact-character-count {
+
+            display: block;
+            text-align: right;
+
+            color: var(--contact-muted);
+            font-size: 10px;
+
+            margin-top: 8px;
+
+        }
+
+        /* ==========================================
+           CONSENT
+        ========================================== */
+
+        .contact-consent {
+
+            display: flex;
+            align-items: flex-start;
+
+            gap: 10px;
+            margin: 22px 0;
+
+            color: var(--contact-muted);
+            font-size: 12px;
+            line-height: 1.9;
+
+        }
+
+        .contact-consent input {
+
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+
+            accent-color: var(--contact-green);
+
+            margin: 4px 0 0;
+
+        }
+
+        .contact-consent a {
+
+            color: var(--contact-crimson);
+            font-weight: 500;
+
+        }
+
+        /* ==========================================
+           FORM SUBMISSION BUTTON
+        ========================================== */
+
+        .contact-submit-button {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+
+            width: 100%;
+            min-height: 54px;
+
+            background: var(--contact-whatsapp);
+            color: white;
+
+            border: none;
+            border-radius: 6px;
+
+            padding: 15px 20px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            cursor: pointer;
+            transition: background 0.25s ease;
+
+        }
+
+        .contact-submit-button:hover:not(:disabled) {
+
+            background: #116B37;
+
+        }
+
+        .contact-submit-button:disabled {
+
+            opacity: 0.55;
+            cursor: not-allowed;
+
+        }
+
+        .contact-submit-button i {
+
+            font-size: 23px;
+
+        }
+
+        .contact-form-note {
+
+            font-size: 11px;
+            color: var(--contact-muted);
+
+            line-height: 1.8;
+            text-align: center;
+
+            margin: 14px 0 0;
+
+        }
+
+        .contact-status {
+
+            padding: 13px 15px;
+            margin-bottom: 15px;
+
+            border-radius: 5px;
+
+            font-size: 12px;
+            line-height: 1.8;
+
+        }
+
+        .contact-status.error {
+
+            background: #FFF0F0;
+            color: #B52D2D;
+            border: 1px solid #EBC3C3;
+
+        }
+
+        .contact-status.success {
+
+            background: #EAF5E8;
+            color: #28643B;
+            border: 1px solid #C8E5D1;
+
+        }
+
+        /* ==========================================
+           SUCCESS SECTION
+        ========================================== */
+
+        .contact-success {
+
+            text-align: center;
+            padding: 35px 10px;
+
+        }
+
+        .contact-success > i {
+
+            color: var(--contact-whatsapp);
+
+            font-size: 70px;
+
+            margin-bottom: 25px;
+
+        }
+
+        .contact-success h2 {
+
+            color: var(--contact-green);
+
+            font-family: 'Lora', Georgia, serif;
+            font-size: 29px;
+
+            margin-bottom: 20px;
+
+        }
+
+        .contact-success p {
+
+            color: var(--contact-muted);
+            font-size: 13px;
+            line-height: 1.9;
+
+            margin-bottom: 25px;
+
+        }
+
+        .contact-enquiry-id {
+
+            background: var(--contact-cream);
+
+            border: 1px solid var(--contact-border);
+            border-radius: 6px;
+
+            padding: 18px;
+            margin-bottom: 25px;
+
+        }
+
+        .contact-enquiry-id span {
+
+            display: block;
+
+            color: var(--contact-muted);
+            font-size: 12px;
+
+            margin-bottom: 10px;
+
+        }
+
+        .contact-enquiry-id strong {
+
+            color: var(--contact-crimson);
+            font-size: 17px;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .contact-reset-button {
+
+            margin-top: 15px;
+
+            width: 100%;
+
+            background: white;
+
+            border: 1px solid var(--contact-green);
+            border-radius: 6px;
+
+            color: var(--contact-green);
+            font-size: 13px;
+
+            padding: 14px;
+
+            cursor: pointer;
+
+        }
+
+        .contact-reset-button:hover {
+
+            background: var(--contact-green);
+            color: white;
+
+        }
+
+        /* ==========================================
+           FAQ SECTION
+        ========================================== */
+
+        .contact-faq-section {
+
+            padding: 70px 0;
+
+            background: #F0E8D9;
+
+        }
+
+        .contact-faq-list {
+
+            max-width: 900px;
+            margin: auto;
+
+        }
+
+        .contact-faq {
+
+            background: white;
+
+            border: 1px solid var(--contact-border);
+            border-radius: 7px;
+
+            margin-bottom: 15px;
+
+            overflow: hidden;
+
+        }
+
+        .contact-faq summary {
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+
+            list-style: none;
+
+            padding: 20px 23px;
+
+            color: var(--contact-green);
+
+            font-size: 14px;
+            font-weight: 500;
+
+            cursor: pointer;
+
+        }
+
+        .contact-faq summary::-webkit-details-marker {
+
+            display: none;
+
+        }
+
+        .contact-faq summary i {
+
+            color: var(--contact-gold);
+            font-size: 14px;
+
+            transition: transform 0.25s ease;
+
+        }
+
+        .contact-faq[open] summary {
+
+            border-bottom:
+                1px solid var(--contact-border);
+
+            background: #FDFBF7;
+
+        }
+
+        .contact-faq[open] summary i {
+
+            transform: rotate(180deg);
+
+        }
+
+        .contact-faq-answer {
+
+            padding: 20px 23px;
+
+            color: var(--contact-muted);
+            font-size: 13px;
+            line-height: 1.9;
+
+        }
+
+        .contact-faq-answer p {
+
+            margin: 0;
+
+        }
+
+        .contact-faq-answer a {
+
+            color: var(--contact-crimson);
+            font-weight: 500;
+
+        }
+
+        /* ==========================================
+           FINAL CALL TO ACTION
+        ========================================== */
+
+        .contact-cta-section {
+
+            padding: 65px 0;
+
+        }
+
+        .contact-cta {
+
+            background: var(--contact-green);
+
+            border-radius: 10px;
+            padding: 45px 25px;
+
+            color: white;
+            text-align: center;
+
+        }
+
+        .contact-cta > i {
+
+            color: var(--contact-gold);
+            font-size: 32px;
+
+            margin-bottom: 18px;
+
+        }
+
+        .contact-cta h2 {
+
+            color: white;
+
+            font-family: 'Lora', Georgia, serif;
+            font-size: 32px;
+
+            margin: 0 0 18px;
+
+        }
+
+        .contact-cta p {
+
+            color: #E9DDC6;
+
+            font-size: 13px;
+            line-height: 1.9;
+
+            margin-bottom: 25px;
+
+        }
+
+        .contact-cta-button {
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 12px;
+
+            background: var(--contact-gold);
+            color: var(--contact-navy);
+
+            border-radius: 5px;
+
+            padding: 14px 25px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+        }
+
+        .contact-cta-button:hover {
+
+            background: #E5C689;
+
+        }
+
+        /* ==========================================
+           ACCESSIBILITY
+        ========================================== */
+
+        .contact-page a:focus-visible,
+        .contact-page button:focus-visible,
+        .contact-page summary:focus-visible,
+        .contact-page input[type="checkbox"]:focus-visible {
+
+            outline: 3px solid var(--contact-gold);
+            outline-offset: 3px;
+
+        }
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+        ========================================== */
+
+        @media (max-width: 1000px) {
+
+            .contact-layout {
+
+                gap: 20px;
+
+            }
+
+            .contact-brand-panel {
+
+                padding: 35px 25px;
+
+            }
+
+            .contact-form-panel {
+
+                padding: 30px 25px;
+
+            }
+
+            .contact-info-card {
+
+                padding: 25px 20px;
+
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .contact-container {
+
+                width: 94%;
+
+            }
+
+            .contact-hero {
+
+                min-height: 280px;
+
+                padding: 40px 20px;
+
+            }
+
+            .contact-hero-label {
+
+                font-size: 9px;
+                letter-spacing: 2px;
+
+            }
+
+            .contact-hero p {
+
+                font-size: 13px;
+
+            }
+
+            .contact-info-section {
+
+                padding: 40px 0 25px;
+
+            }
+
+            .contact-info-grid,
+            .contact-layout {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .contact-form-section {
+
+                padding: 25px 0 45px;
+
+            }
+
+            .contact-brand-panel {
+
+                padding: 28px 22px;
+
+            }
+
+            .contact-brand-logo {
+
+                width: 140px;
+
+            }
+
+            .contact-brand-panel h2 {
+
+                font-size: 28px;
+
+            }
+
+            .contact-form-panel {
+
+                padding: 25px 20px;
+
+            }
+
+            .contact-form-heading h2 {
+
+                font-size: 27px;
+
+            }
+
+            .contact-form-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .contact-input-wrapper input,
+            .contact-field select,
+            .contact-field textarea {
+
+                font-size: 16px;
+
+            }
+
+            .contact-faq-section,
+            .contact-cta-section {
+
+                padding: 45px 0;
+
+            }
+
+            .contact-faq summary {
+
+                font-size: 13px;
+
+                padding: 17px;
+
+            }
+
+            .contact-faq-answer {
+
+                padding: 17px;
+                font-size: 12px;
+
+            }
+
+            .contact-cta h2 {
+
+                font-size: 26px;
+
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .contact-page *,
+            .contact-page *::before,
+            .contact-page *::after {
+
+                animation: none !important;
+                transition: none !important;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+
+<div class="announcement-bar">
+
+    Handcrafted with Love | Made Especially for You
+
+</div>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="navbar">
+
+        <a href="index.html" class="logo">
+
+            <img src="images/logo.png"
+                 alt="Handmade Heavens StyleMate">
+
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <ul class="navigation">
+
+                <li>
+
+                    <a href="index.html">Home</a>
+
+                </li>
+
+                <li class="dropdown">
+
+                    <button type="button"
+                            class="dropdown-toggle">
+
+                        Shop
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+
+                            <a href="shop.html">
+                                All Products
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="category.html?type=bangles">
+                                Thread Bangles
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="category.html?type=earrings">
+                                Earrings
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="category.html?type=necklaces">
+                                Necklaces
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="category.html?type=sarees">
+                                Sarees
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="category.html?type=blouses">
+                                Blouses
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="category.html?type=tops">
+                                Tops
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <li>
+
+                    <a href="customize.html">
+                        Customize
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="virtual-tryon.html">
+                        Virtual Try-On
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="about.html">
+                        About Us
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="contact.html"
+                       aria-current="page"
+                       style="color:#9D2342;">
+
+                        Contact Us
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div class="header-icons">
+
+            <a href="login.html"
+               aria-label="My Account">
+
+                <i class="fa-regular fa-user"></i>
+
+            </a>
+
+            <a href="wishlist.html"
+               aria-label="Wishlist">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <span id="wishlistCount">0</span>
+
+            </a>
+
+            <a href="cart.html"
+               aria-label="Shopping Cart">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span id="cartCount">0</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- MAIN CONTENT -->
+
+<main class="contact-page">
+
+    <!-- BREADCRUMB -->
+
+    <div class="product-breadcrumb">
+
+        <a href="index.html">Home</a>
+
+        <i class="fa-solid fa-angle-right"></i>
+
+        <span>Contact Us</span>
+
+    </div>
+
+    <!-- HERO -->
+
+    <section class="contact-hero">
+
+        <div class="contact-hero-content">
+
+            <i class="fa-regular fa-comments"></i>
+
+            <span class="contact-hero-label">
+
+                WE WOULD LOVE TO HEAR FROM YOU
+
+            </span>
+
+            <h1>Let's Connect</h1>
+
+            <p>
+
+                Have a question, a special design in mind,
+                or need assistance with your order?
+
+                We're here to help you discover your
+                perfect handmade creation.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT INFORMATION -->
+
+    <section class="contact-info-section">
+
+        <div class="contact-container">
+
+            <div class="contact-section-heading">
+
+                <span class="contact-eyebrow">
+
+                    GET IN TOUCH
+
+                </span>
+
+                <h2>How Can We Help You?</h2>
+
+                <p>
+
+                    Connect with Handmade Heavens StyleMate
+                    for personalized shopping assistance.
+
+                </p>
+
+            </div>
+
+            <div class="contact-info-grid">
+
+                <!-- WHATSAPP -->
+
+                <article class="contact-info-card">
+
+                    <div class="contact-info-icon">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                    </div>
+
+                    <h3>WhatsApp Support</h3>
+
+                    <p>
+
+                        Chat directly for product enquiries,
+                        custom designs and shopping assistance.
+
+                    </p>
+
+                    <a href="https://wa.me/917981946018"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        +91 7981946018
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                    </a>
+
+                </article>
+
+                <!-- ORDER SUPPORT -->
+
+                <article class="contact-info-card">
+
+                    <div class="contact-info-icon">
+
+                        <i class="fa-solid fa-box-open"></i>
+
+                    </div>
+
+                    <h3>Order Assistance</h3>
+
+                    <p>
+
+                        View your order requests and connect
+                        with us regarding order confirmation
+                        or delivery information.
+
+                    </p>
+
+                    <a href="orders.html">
+
+                        View My Orders
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </article>
+
+                <!-- CUSTOMIZATION -->
+
+                <article class="contact-info-card">
+
+                    <div class="contact-info-icon">
+
+                        <i class="fa-solid fa-palette"></i>
+
+                    </div>
+
+                    <h3>Custom Designs</h3>
+
+                    <p>
+
+                        Share your favourite colours,
+                        measurements and design ideas
+                        for personalized creations.
+
+                    </p>
+
+                    <a href="customize.html">
+
+                        Start Customizing
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT FORM SECTION -->
+
+    <section class="contact-form-section">
+
+        <div class="contact-container">
+
+            <div class="contact-layout">
+
+                <!-- LEFT BRAND PANEL -->
+
+                <aside class="contact-brand-panel">
+
+                    <div class="contact-brand-content">
+
+                        <div class="contact-brand-logo">
+
+                            <img src="images/logo.png"
+                                 alt="Handmade Heavens StyleMate">
+
+                        </div>
+
+                        <h2>
+
+                            Your Style. Your Story.
+                            Our Assistance.
+
+                        </h2>
+
+                        <p>
+
+                            Every customer deserves a personal
+                            shopping experience. Share your
+                            questions and requirements with us,
+                            and let us help you find something
+                            special.
+
+                        </p>
+
+                        <div class="contact-brand-divider"></div>
+
+                        <div class="contact-support-item">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+
+                            <div>
+
+                                <h3>Direct WhatsApp Chat</h3>
+
+                                <p>
+
+                                    Connect with us for
+                                    personalized assistance.
+
+                                </p>
+
+                                <a href="https://wa.me/917981946018"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    +91 7981946018
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        <div class="contact-support-item">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                            <div>
+
+                                <h3>Response Information</h3>
+
+                                <p>
+
+                                    Send your enquiry at any time.
+                                    We will respond when available.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="contact-support-item">
+
+                            <i class="fa-solid fa-truck"></i>
+
+                            <div>
+
+                                <h3>Delivery Enquiries</h3>
+
+                                <p>
+
+                                    Contact us to confirm delivery
+                                    availability, charges and
+                                    estimated delivery dates.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="contact-support-item">
+
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+
+                            <div>
+
+                                <h3>Personalized Creations</h3>
+
+                                <p>
+
+                                    Discuss custom designs for
+                                    weddings, festivals,
+                                    celebrations and everyday wear.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="contact-brand-divider"></div>
+
+                        <a href="https://wa.me/917981946018"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="contact-direct-button">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+
+                            Chat Directly on WhatsApp
+
+                        </a>
+
+                    </div>
+
+                </aside>
+
+                <!-- RIGHT FORM PANEL -->
+
+                <div class="contact-form-panel">
+
+                    <div id="contactFormContent">
+
+                        <div class="contact-form-heading">
+
+                            <span class="contact-eyebrow">
+
+                                SEND US AN ENQUIRY
+
+                            </span>
+
+                            <h2>We Are Here to Help</h2>
+
+                            <p>
+
+                                Fill in the details below.
+                                Your enquiry will be prepared
+                                as a WhatsApp message.
+
+                            </p>
+
+                        </div>
+
+                        <form id="contactForm" method="post">
+
+                            <div class="contact-form-grid">
+
+                                <!-- FULL NAME -->
+
+                                <div class="contact-field">
+
+                                    <label for="contactName">
+
+                                        Full Name *
+
+                                    </label>
+
+                                    <div class="contact-input-wrapper">
+
+                                        <i class="fa-regular fa-user"></i>
+
+                                        <input type="text"
+                                               id="contactName"
+                                               placeholder="Enter your name"
+                                               autocomplete="name"
+                                               minlength="2"
+                                               maxlength="100"
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- PHONE -->
+
+                                <div class="contact-field">
+
+                                    <label for="contactPhone">
+
+                                        Mobile Number *
+
+                                    </label>
+
+                                    <div class="contact-input-wrapper">
+
+                                        <i class="fa-solid fa-phone"></i>
+
+                                        <span class="contact-country-code">
+
+                                            +91
+
+                                        </span>
+
+                                        <input type="tel"
+                                               id="contactPhone"
+                                               placeholder="Mobile number"
+                                               autocomplete="tel-national"
+                                               inputmode="numeric"
+                                               pattern="[6-9][0-9]{9}"
+                                               maxlength="10"
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- EMAIL -->
+
+                                <div class="contact-field contact-full-width">
+
+                                    <label for="contactEmail">
+
+                                        Email Address (Optional)
+
+                                    </label>
+
+                                    <div class="contact-input-wrapper">
+
+                                        <i class="fa-regular fa-envelope"></i>
+
+                                        <input type="email"
+                                               id="contactEmail"
+                                               placeholder="Enter your email"
+                                               autocomplete="email"
+                                               maxlength="254">
+
+                                    </div>
+
+                                </div>
+
+                                <!-- ENQUIRY CATEGORY -->
+
+                                <div class="contact-field contact-full-width">
+
+                                    <label for="enquiryCategory">
+
+                                        Enquiry Category *
+
+                                    </label>
+
+                                    <select id="enquiryCategory"
+                                            required>
+
+                                        <option value="">
+
+                                            Select enquiry category
+
+                                        </option>
+
+                                        <option value="Product Enquiry">
+
+                                            Product Enquiry
+
+                                        </option>
+
+                                        <option value="Customization">
+
+                                            Customization Request
+
+                                        </option>
+
+                                        <option value="Order Assistance">
+
+                                            Order Assistance
+
+                                        </option>
+
+                                        <option value="Delivery Enquiry">
+
+                                            Delivery Enquiry
+
+                                        </option>
+
+                                        <option value="Payment Enquiry">
+
+                                            Payment Enquiry
+
+                                        </option>
+
+                                        <option value="Return or Cancellation">
+
+                                            Return or Cancellation Enquiry
+
+                                        </option>
+
+                                        <option value="Virtual Try-On">
+
+                                            Virtual Try-On Assistance
+
+                                        </option>
+
+                                        <option value="Website Feedback">
+
+                                            Website Feedback
+
+                                        </option>
+
+                                        <option value="Other">
+
+                                            Other Enquiry
+
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <!-- OPTIONAL ORDER ID -->
+
+                                <div class="contact-field contact-full-width"
+                                     id="contactOrderIdField"
+                                     hidden>
+
+                                    <label for="contactOrderId">
+
+                                        Order Request ID (Optional)
+
+                                    </label>
+
+                                    <div class="contact-input-wrapper">
+
+                                        <i class="fa-solid fa-box"></i>
+
+                                        <input type="text"
+                                               id="contactOrderId"
+                                               placeholder="Enter your HH-ORD order ID"
+                                               maxlength="100">
+
+                                    </div>
+
+                                </div>
+
+                                <!-- SUBJECT -->
+
+                                <div class="contact-field contact-full-width">
+
+                                    <label for="contactSubject">
+
+                                        Subject *
+
+                                    </label>
+
+                                    <div class="contact-input-wrapper">
+
+                                        <i class="fa-solid fa-pen"></i>
+
+                                        <input type="text"
+                                               id="contactSubject"
+                                               placeholder="Briefly describe your enquiry"
+                                               minlength="3"
+                                               maxlength="150"
+                                               required>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- MESSAGE -->
+
+                                <div class="contact-field contact-full-width">
+
+                                    <label for="contactMessage">
+
+                                        Your Message *
+
+                                    </label>
+
+                                    <textarea id="contactMessage"
+                                              placeholder="Tell us how we can assist you..."
+                                              minlength="10"
+                                              maxlength="1000"
+                                              required></textarea>
+
+                                    <span class="contact-character-count"
+                                          id="contactCharacterCount">
+
+                                        0 / 1000 characters
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <!-- PRIVACY CONSENT -->
+
+                            <label class="contact-consent">
+
+                                <input type="checkbox"
+                                       id="contactConsent"
+                                       required>
+
+                                <span>
+
+                                    I agree to the
+
+                                    <a href="privacy.html"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+
+                                        Privacy Policy
+
+                                    </a>
+
+                                    and consent to sharing my
+                                    contact information and enquiry
+                                    with Handmade Heavens through
+                                    WhatsApp.
+
+                                </span>
+
+                            </label>
+
+                            <!-- STATUS MESSAGE -->
+
+                            <div id="contactStatus"
+                                 class="contact-status"
+                                 role="status"
+                                 aria-live="polite"
+                                 hidden></div>
+
+                            <!-- SUBMIT BUTTON -->
+
+                            <button type="submit"
+                                    id="contactSubmitButton"
+                                    class="contact-submit-button"
+                                    disabled>
+
+                                <i class="fa-brands fa-whatsapp"></i>
+
+                                Send Enquiry via WhatsApp
+
+                            </button>
+
+                            <p class="contact-form-note">
+
+                                WhatsApp will open with your prepared
+                                message. Press Send in WhatsApp to
+                                submit your enquiry.
+
+                            </p>
+
+                            <noscript>
+
+                                Please enable JavaScript to use
+                                the enquiry form.
+
+                            </noscript>
+
+                        </form>
+
+                    </div>
+
+                    <!-- ENQUIRY SUCCESS -->
+
+                    <section id="contactSuccess"
+                             class="contact-success"
+                             hidden>
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <h2>Your Enquiry Is Ready!</h2>
+
+                        <p>
+
+                            Thank you for contacting
+                            Handmade Heavens StyleMate.
+
+                            Please send the prepared message
+                            through WhatsApp to complete
+                            your enquiry.
+
+                        </p>
+
+                        <div class="contact-enquiry-id">
+
+                            <span>Your Enquiry Reference</span>
+
+                            <strong id="generatedEnquiryId"></strong>
+
+                        </div>
+
+                        <button type="button"
+                                id="openEnquiryAgain"
+                                class="contact-submit-button">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+
+                            Open WhatsApp Again
+
+                        </button>
+
+                        <button type="button"
+                                id="newEnquiryButton"
+                                class="contact-reset-button">
+
+                            Prepare Another Enquiry
+
+                        </button>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FREQUENTLY ASKED QUESTIONS -->
+
+    <section class="contact-faq-section">
+
+        <div class="contact-container">
+
+            <div class="contact-section-heading">
+
+                <span class="contact-eyebrow">
+
+                    COMMON QUESTIONS
+
+                </span>
+
+                <h2>Frequently Asked Questions</h2>
+
+                <p>
+
+                    Find answers to common questions about
+                    shopping with Handmade Heavens StyleMate.
+
+                </p>
+
+            </div>
+
+            <div class="contact-faq-list">
+
+                <!-- FAQ 1 -->
+
+                <details class="contact-faq">
+
+                    <summary>
+
+                        How can I place an order?
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </summary>
+
+                    <div class="contact-faq-answer">
+
+                        <p>
+
+                            Browse our collections, select
+                            your preferred products and add
+                            them to your shopping cart.
+
+                            Complete the checkout form and
+                            send your order request through
+                            WhatsApp. Your order requires
+                            seller confirmation.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+                <!-- FAQ 2 -->
+
+                <details class="contact-faq">
+
+                    <summary>
+
+                        Can I customize a product?
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </summary>
+
+                    <div class="contact-faq-answer">
+
+                        <p>
+
+                            Yes. Visit our
+
+                            <a href="customize.html">
+
+                                Customization page
+
+                            </a>
+
+                            and share your preferred colours,
+                            sizes, patterns and design ideas.
+
+                            Customization availability and
+                            pricing will be confirmed by
+                            the seller.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+                <!-- FAQ 3 -->
+
+                <details class="contact-faq">
+
+                    <summary>
+
+                        What payment methods are available?
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </summary>
+
+                    <div class="contact-faq-answer">
+
+                        <p>
+
+                            You can indicate Cash on Delivery
+                            or UPI as your preferred payment
+                            method during checkout.
+
+                            Payment availability and
+                            instructions will be confirmed
+                            through WhatsApp.
+
+                            The website does not currently
+                            collect online payments.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+                <!-- FAQ 4 -->
+
+                <details class="contact-faq">
+
+                    <summary>
+
+                        How long does delivery take?
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </summary>
+
+                    <div class="contact-faq-answer">
+
+                        <p>
+
+                            Delivery time depends on product
+                            availability, customization
+                            requirements and delivery location.
+
+                            Please contact us with your PIN code
+                            and product details to confirm the
+                            estimated delivery date.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+                <!-- FAQ 5 -->
+
+                <details class="contact-faq">
+
+                    <summary>
+
+                        How can I check my order status?
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </summary>
+
+                    <div class="contact-faq-answer">
+
+                        <p>
+
+                            Visit the
+
+                            <a href="orders.html">
+
+                                My Orders page
+
+                            </a>
+
+                            to view your locally saved
+                            order requests.
+
+                            You can contact the seller using
+                            your order ID to confirm the
+                            current order status.
+
+                            Live tracking is not yet connected.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+                <!-- FAQ 6 -->
+
+                <details class="contact-faq">
+
+                    <summary>
+
+                        What is the Virtual Try-On feature?
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </summary>
+
+                    <div class="contact-faq-answer">
+
+                        <p>
+
+                            Virtual Try-On is designed to help
+                            you explore how different products
+                            may look before making a selection.
+
+                            Virtual previews are illustrative
+                            and may not reflect exact size,
+                            colour or fit.
+
+                            Visit our
+
+                            <a href="virtual-tryon.html">
+
+                                Virtual Try-On page
+
+                            </a>
+
+                            to explore the feature.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+                <!-- FAQ 7 -->
+
+                <details class="contact-faq">
+
+                    <summary>
+
+                        Can I cancel or return an order?
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </summary>
+
+                    <div class="contact-faq-answer">
+
+                        <p>
+
+                            Please contact us with your
+                            order ID and the reason for
+                            cancellation or return.
+
+                            Eligibility and applicable
+                            conditions must be confirmed
+                            before placing an order.
+
+                            Your applicable consumer rights
+                            remain unaffected.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+                <!-- FAQ 8 -->
+
+                <details class="contact-faq">
+
+                    <summary>
+
+                        Do I need an account to shop?
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </summary>
+
+                    <div class="contact-faq-answer">
+
+                        <p>
+
+                            No. You can browse products,
+                            add items to your cart and
+                            prepare an order request as
+                            a guest.
+
+                            Account-based services will be
+                            available after backend
+                            authentication is connected.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FINAL CALL TO ACTION -->
+
+    <section class="contact-cta-section">
+
+        <div class="contact-container">
+
+            <div class="contact-cta">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <h2>
+
+                    Something Beautiful Awaits You
+
+                </h2>
+
+                <p>
+
+                    Explore our handmade collections
+                    and discover designs that reflect
+                    your individuality.
+
+                </p>
+
+                <a href="shop.html"
+                   class="contact-cta-button">
+
+                    Explore Our Collections
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="product-footer-content">
+
+        <div>
+
+            <h2>Handmade Heavens</h2>
+
+            <p>StyleMate</p>
+
+            <p>
+
+                Celebrating traditional craftsmanship
+                and timeless elegance.
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+
+            <a href="shop.html">Shop</a>
+
+            <a href="customize.html">Customize</a>
+
+            <a href="virtual-tryon.html">Virtual Try-On</a>
+
+            <a href="about.html">About Us</a>
+
+        </div>
+
+        <div>
+
+            <h3>Customer Care</h3>
+
+            <a href="contact.html">Contact Us</a>
+
+            <a href="orders.html">My Orders</a>
+
+            <a href="wishlist.html">Wishlist</a>
+
+            <a href="privacy.html">Privacy Policy</a>
+
+            <a href="https://wa.me/917981946018"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                +91 7981946018
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="product-footer-bottom">
+
+        &copy; 2026 Handmade Heavens StyleMate.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+<!-- FLOATING WHATSAPP SUPPORT -->
+
+<a href="https://wa.me/917981946018"
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contact us on WhatsApp"
+   style="text-decoration:none;">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+    <span class="whatsapp-tooltip">
+
+        Need help? Chat with us!
+
+    </span>
+
+</a>
+
+<!-- TOAST -->
+
+<div class="toast"
+     id="toast"
+     role="status"
+     aria-live="polite"></div>
+
+<!-- EXISTING JAVASCRIPT -->
+
+<script src="js/products.js" defer></script>
+
+<script src="js/script.js" defer></script>
+
+<script src="js/whatsapp.js" defer></script>
+
+<script src="js/api.js" defer></script>
+
+<!-- CONTACT FORM JAVASCRIPT -->
+
+<script>
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const $ = id => document.getElementById(id);
+
+    const WHATSAPP_NUMBER = "917981946018";
+
+    const form = $("contactForm");
+
+    let preparedMessage = "";
+
+    // ==========================================
+    // DISPLAY STATUS
+    // ==========================================
+
+    function showStatus(message, type = "error") {
+
+        const element = $("contactStatus");
+
+        element.textContent = message;
+
+        element.className = `contact-status ${type}`;
+
+        element.hidden = false;
+
+    }
+
+    function clearStatus() {
+
+        $("contactStatus").textContent = "";
+
+        $("contactStatus").hidden = true;
+
+    }
+
+    // ==========================================
+    // MOBILE NUMBER VALIDATION
+    // ==========================================
+
+    $("contactPhone").addEventListener(
+
+        "input",
+
+        function () {
+
+            this.value = this.value
+
+                .replace(/\D/g, "")
+
+                .slice(0, 10);
+
+        }
+
+    );
+
+    // ==========================================
+    // MESSAGE CHARACTER COUNTER
+    // ==========================================
+
+    $("contactMessage").addEventListener(
+
+        "input",
+
+        function () {
+
+            $("contactCharacterCount").textContent =
+
+                `${this.value.length} / 1000 characters`;
+
+        }
+
+    );
+
+    // ==========================================
+    // SHOW ORDER ID WHEN REQUIRED
+    // ==========================================
+
+    function updateEnquiryCategory() {
+
+        const category = $("enquiryCategory").value;
+
+        const orderCategories = [
+
+            "Order Assistance",
+
+            "Delivery Enquiry",
+
+            "Payment Enquiry",
+
+            "Return or Cancellation"
+
+        ];
+
+        const showOrderId =
+
+            orderCategories.includes(category);
+
+        $("contactOrderIdField").hidden = !showOrderId;
+
+        if (!showOrderId) {
+
+            $("contactOrderId").value = "";
+
+        }
+
+    }
+
+    $("enquiryCategory").addEventListener(
+
+        "change",
+
+        updateEnquiryCategory
+
+    );
+
+    // ==========================================
+    // GENERATE UNIQUE ENQUIRY ID
+    // ==========================================
+
+    function generateEnquiryId() {
+
+        const date = new Date();
+
+        const year = date.getFullYear();
+
+        const month = String(
+
+            date.getMonth() + 1
+
+        ).padStart(2, "0");
+
+        const day = String(
+
+            date.getDate()
+
+        ).padStart(2, "0");
+
+        const bytes = new Uint8Array(6);
+
+        crypto.getRandomValues(bytes);
+
+        const randomId = Array.from(bytes)
+
+            .map(byte =>
+
+                byte.toString(16).padStart(2, "0")
+
+            )
+
+            .join("")
+
+            .toUpperCase();
+
+        return `HH-ENQ-${year}${month}${day}-${randomId}`;
+
+    }
+
+    // ==========================================
+    // VALIDATE CONTACT FORM
+    // ==========================================
+
+    function validateForm() {
+
+        clearStatus();
+
+        if (!form.reportValidity()) {
+
+            showStatus(
+
+                "Please complete all required fields."
+
+            );
+
+            return false;
+
+        }
+
+        const name = $("contactName").value.trim();
+
+        const phone = $("contactPhone").value.trim();
+
+        const subject = $("contactSubject").value.trim();
+
+        const message = $("contactMessage").value.trim();
+
+        if (name.length < 2) {
+
+            showStatus("Please enter your full name.");
+
+            $("contactName").focus();
+
+            return false;
+
+        }
+
+        if (!/^[6-9][0-9]{9}$/.test(phone)) {
+
+            showStatus(
+
+                "Please enter a valid 10-digit Indian mobile number."
+
+            );
+
+            $("contactPhone").focus();
+
+            return false;
+
+        }
+
+        if (!$("enquiryCategory").value) {
+
+            showStatus("Please select an enquiry category.");
+
+            $("enquiryCategory").focus();
+
+            return false;
+
+        }
+
+        if (subject.length < 3) {
+
+            showStatus("Please enter a valid subject.");
+
+            $("contactSubject").focus();
+
+            return false;
+
+        }
+
+        if (message.length < 10) {
+
+            showStatus(
+
+                "Your message must contain at least 10 characters."
+
+            );
+
+            $("contactMessage").focus();
+
+            return false;
+
+        }
+
+        if (!$("contactConsent").checked) {
+
+            showStatus(
+
+                "Please accept the privacy and consent conditions."
+
+            );
+
+            return false;
+
+        }
+
+        return true;
+
+    }
+
+    // ==========================================
+    // BUILD WHATSAPP MESSAGE
+    // ==========================================
+
+    function buildWhatsAppMessage(enquiryId) {
+
+        const name = $("contactName").value.trim();
+
+        const phone = $("contactPhone").value.trim();
+
+        const email = $("contactEmail").value.trim();
+
+        const category = $("enquiryCategory").value;
+
+        const subject = $("contactSubject").value.trim();
+
+        const message = $("contactMessage").value.trim();
+
+        const orderId = $("contactOrderId").value.trim();
+
+        return [
+
+            "🌸 *HANDMADE HEAVENS - STYLEMATE* 🌸",
+
+            "",
+
+            "*NEW CUSTOMER ENQUIRY*",
+
+            "━━━━━━━━━━━━━━━━━━",
+
+            "",
+
+            `Enquiry ID: ${enquiryId}`,
+
+            `Date: ${new Date().toLocaleString("en-IN")}`,
+
+            "",
+
+            "👤 *CUSTOMER DETAILS*",
+
+            "",
+
+            `Name: ${name}`,
+
+            `Mobile: +91 ${phone}`,
+
+            `Email: ${email || "Not provided"}`,
+
+            "",
+
+            "📋 *ENQUIRY DETAILS*",
+
+            "",
+
+            `Category: ${category}`,
+
+            `Order ID: ${orderId || "Not provided"}`,
+
+            `Subject: ${subject}`,
+
+            "",
+
+            "💬 *CUSTOMER MESSAGE*",
+
+            "",
+
+            message,
+
+            "",
+
+            "━━━━━━━━━━━━━━━━━━",
+
+            "",
+
+            "Please assist me with this enquiry.",
+
+            "",
+
+            "Thank you! ❤️"
+
+        ].join("\n");
+
+    }
+
+    // ==========================================
+    // OPEN WHATSAPP DIRECTLY
+    // ==========================================
+
+    function openEnquiryWhatsApp() {
+
+        if (!preparedMessage) {
+
+            return;
+
+        }
+
+        const url =
+
+            `https://wa.me/${WHATSAPP_NUMBER}?text=` +
+
+            encodeURIComponent(preparedMessage);
+
+        window.location.href = url;
+
+    }
+
+    // ==========================================
+    // SUBMIT CONTACT FORM
+    // ==========================================
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        if (!validateForm()) {
+
+            return;
+
+        }
+
+        try {
+
+            const enquiryId = generateEnquiryId();
+
+            preparedMessage = buildWhatsAppMessage(
+
+                enquiryId
+
+            );
+
+            $("generatedEnquiryId").textContent =
+
+                enquiryId;
+
+            $("contactFormContent").hidden = true;
+
+            $("contactSuccess").hidden = false;
+
+            $("contactSuccess").scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "center"
+
+            });
+
+            openEnquiryWhatsApp();
+
+        } catch (error) {
+
+            console.error(
+
+                "Contact form error:",
+
+                error
+
+            );
+
+            $("contactFormContent").hidden = false;
+
+            $("contactSuccess").hidden = true;
+
+            showStatus(
+
+                "Unable to prepare your enquiry. Please try again."
+
+            );
+
+        }
+
+    });
+
+    // ==========================================
+    // REOPEN PREPARED WHATSAPP MESSAGE
+    // ==========================================
+
+    $("openEnquiryAgain").addEventListener(
+
+        "click",
+
+        openEnquiryWhatsApp
+
+    );
+
+    // ==========================================
+    // PREPARE ANOTHER ENQUIRY
+    // ==========================================
+
+    $("newEnquiryButton").addEventListener(
+
+        "click",
+
+        function () {
+
+            form.reset();
+
+            preparedMessage = "";
+
+            $("generatedEnquiryId").textContent = "";
+
+            $("contactCharacterCount").textContent =
+
+                "0 / 1000 characters";
+
+            $("contactSuccess").hidden = true;
+
+            $("contactFormContent").hidden = false;
+
+            updateEnquiryCategory();
+
+            clearStatus();
+
+            $("contactName").focus();
+
+        }
+
+    );
+
+    // ==========================================
+    // FAQ ACCORDION
+    // ==========================================
+
+    const faqItems =
+
+        document.querySelectorAll(".contact-faq");
+
+    faqItems.forEach(item => {
+
+        item.addEventListener("toggle", function () {
+
+            if (this.open) {
+
+                faqItems.forEach(other => {
+
+                    if (other !== this) {
+
+                        other.open = false;
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    });
+
+    // ==========================================
+    // INITIALIZE CONTACT PAGE
+    // ==========================================
+
+    updateEnquiryCategory();
+
+    $("contactSubmitButton").disabled = false;
+
+    console.log(
+
+        "Handmade Heavens: Contact page initialized successfully."
+
+    );
+
+});
+
+</script>
+
+<script src="/js/session.js" defer></script>
+</body>
+
+</html>

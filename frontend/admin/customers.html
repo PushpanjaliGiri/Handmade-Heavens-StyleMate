@@ -1,0 +1,2711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Management | Handmade Heavens Admin</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="/admin/admin.css?v=2">
+
+    <style>
+
+        /* CUSTOMER MANAGEMENT */
+
+        .customer-heading-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .customer-profile-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .customer-avatar {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #E5F2EB;
+            color: var(--primary);
+
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .customer-name {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .customer-id {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .customer-secondary {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .customer-dialog {
+            width: min(900px, 94vw);
+        }
+
+        .customer-profile-banner {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+
+            padding: 25px;
+            margin-bottom: 25px;
+
+            background: var(--cream);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+        }
+
+        .customer-large-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 75px;
+            height: 75px;
+            flex-shrink: 0;
+
+            background: var(--primary);
+            color: var(--gold-light);
+
+            font-size: 25px;
+            font-weight: 600;
+            border-radius: 50%;
+        }
+
+        .customer-profile-banner h2 {
+            color: var(--primary);
+            font-family: 'Lora', serif;
+            font-size: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        .customer-profile-banner p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .customer-information-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .customer-info-card {
+            padding: 20px;
+
+            background: #F9FBF9;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .customer-info-card h3 {
+            font-family: 'Lora', serif;
+            color: var(--primary);
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .customer-info-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        .customer-info-card strong {
+            color: var(--primary);
+        }
+
+        .customer-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 20px 0 25px;
+        }
+
+        .customer-metric {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .customer-metric i {
+            color: var(--gold);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .customer-metric p {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .customer-metric h3 {
+            font-size: 23px;
+            color: var(--primary);
+            margin-top: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .customer-section-heading {
+            font-family: 'Lora', serif;
+            color: var(--primary);
+            font-size: 20px;
+            margin: 25px 0 15px;
+        }
+
+        .customer-whatsapp-button {
+            background: #168C48;
+            color: white;
+        }
+
+        .customer-whatsapp-button:hover {
+            background: #116B37;
+        }
+
+        .customer-privacy-note {
+            padding: 15px;
+            background: #FFF8E9;
+            border: 1px solid #EADBB9;
+            border-radius: 7px;
+            color: #806024;
+            font-size: 11px;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .customer-summary-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .customer-summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 14px;
+
+            background: #FAFCFA;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+        }
+
+        .customer-summary-row h4 {
+            font-size: 13px;
+            color: var(--primary);
+        }
+
+        .customer-summary-row p {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .customer-summary-row strong {
+            color: var(--primary);
+            font-size: 17px;
+        }
+
+        @media (max-width: 768px) {
+
+            .customer-information-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .customer-profile-banner {
+                padding: 18px;
+                gap: 15px;
+            }
+
+            .customer-profile-banner h2 {
+                font-size: 20px;
+            }
+
+            .customer-large-avatar {
+                width: 55px;
+                height: 55px;
+                font-size: 19px;
+            }
+
+            .customer-metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .customer-heading-actions {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+<script src="/js/api.js" defer></script>
+<style>body{visibility:hidden}</style>
+</head>
+
+<body data-page="customers">
+
+<div class="sidebar-overlay"
+     id="sidebarOverlay"
+     hidden></div>
+
+<!-- ADMIN SIDEBAR -->
+
+<aside class="admin-sidebar" id="adminSidebar">
+
+    <div class="sidebar-brand">
+
+        <a href="index.html" class="admin-logo">
+
+            <img src="/images/logo.png"
+                 alt="Handmade Heavens StyleMate">
+
+        </a>
+
+        <h2>Handmade Heavens</h2>
+
+        <p>STYLEMATE ADMIN</p>
+
+    </div>
+
+    <nav class="sidebar-navigation"
+         aria-label="Admin navigation">
+
+        <span class="sidebar-section-title">
+            WORKSPACE
+        </span>
+
+        <a href="index.html" class="sidebar-link">
+
+            <i class="fa-solid fa-table-columns"></i>
+            <span>Dashboard</span>
+
+        </a>
+
+        <span class="sidebar-section-title">
+            STORE MANAGEMENT
+        </span>
+
+        <a href="products.html" class="sidebar-link">
+
+            <i class="fa-solid fa-box-open"></i>
+            <span>Products</span>
+
+        </a>
+
+        <a href="products.html?view=categories"
+           class="sidebar-link">
+
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Categories</span>
+
+        </a>
+
+        <a href="orders.html" class="sidebar-link">
+
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>Orders</span>
+
+        </a>
+
+        <a href="customers.html"
+           class="sidebar-link active"
+           aria-current="page">
+
+            <i class="fa-solid fa-users"></i>
+            <span>Customers</span>
+
+        </a>
+
+        <a href="/admin/customizations.html" class="sidebar-link"><i class="fa-solid fa-palette"></i><span>Customization</span></a>
+
+        <a href="products.html?view=inventory"
+           class="sidebar-link">
+
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <span>Inventory</span>
+
+        </a>
+
+        <span class="sidebar-section-title">
+            BUSINESS
+        </span>
+
+        <a href="index.html#analytics"
+           class="sidebar-link">
+
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Analytics</span>
+
+        </a>
+
+        <a href="/admin/settings.html" class="sidebar-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+
+        <span class="sidebar-section-title">
+            STORE
+        </span>
+
+        <a href="../index.html"
+           class="sidebar-link"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <i class="fa-solid fa-store"></i>
+            <span>View Website</span>
+
+        </a>
+
+        <button type="button"
+                class="sidebar-link"
+                disabled
+                title="Authentication not connected">
+
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Logout</span>
+
+        </button>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+        <span class="sidebar-status-dot"></span>
+
+        <span>Development Mode</span>
+
+        <small>Version 1.0</small>
+
+    </div>
+
+</aside>
+
+<!-- MAIN WORKSPACE -->
+
+<div class="admin-workspace">
+
+    <header class="admin-header">
+
+        <div class="admin-header-left">
+
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle sidebar"
+                    aria-controls="adminSidebar"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <div class="header-breadcrumb">
+
+                <span>Admin</span>
+
+                <i class="fa-solid fa-angle-right"></i>
+
+                <strong>Customers</strong>
+
+            </div>
+
+        </div>
+
+        <div class="admin-header-right">
+
+            <button type="button"
+                    id="refreshCustomers"
+                    class="header-icon-button"
+                    aria-label="Refresh customers"
+                    title="Refresh customers">
+
+                <i class="fa-solid fa-rotate-right"></i>
+
+            </button>
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">
+
+                    <i class="fa-solid fa-user-tie"></i>
+
+                </div>
+
+                <div class="admin-profile-details">
+
+                    <strong>Administrator</strong>
+
+                    <small>Development Preview</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="admin-main">
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <span class="section-eyebrow">
+
+                    CUSTOMER RELATIONSHIP MANAGEMENT
+
+                </span>
+
+                <h1>Customer Management</h1>
+
+                <p>
+
+                    Review customer profiles,
+                    order requests and shopping activity.
+
+                </p>
+
+            </div>
+
+            <div class="customer-heading-actions">
+
+                <button type="button"
+                        id="exportCustomers"
+                        class="admin-button admin-button-primary">
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Export Report
+
+                </button>
+
+                <a href="index.html"
+                   class="admin-button admin-button-secondary">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- DEVELOPMENT NOTICE -->
+
+        <div class="development-notice">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <div>
+
+                <strong>Development Preview</strong>
+
+                <p>
+
+                    Customer profiles are derived from order
+                    requests saved in this browser.
+
+                    These are not verified registered accounts.
+                    Secure customer management requires the
+                    backend and MySQL database.
+
+                    Use fictional customer information
+                    during testing.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- CUSTOMER STATISTICS -->
+
+        <section class="dashboard-section">
+
+            <div class="statistics-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-green">
+
+                            <i class="fa-solid fa-users"></i>
+
+                        </div>
+
+                        <span class="stat-label">
+                            Profiles
+                        </span>
+
+                    </div>
+
+                    <p>Total Customer Profiles</p>
+
+                    <h3 id="customerTotal">0</h3>
+
+                    <div class="stat-card-footer">
+
+                        Derived from local order requests
+
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-gold">
+
+                            <i class="fa-solid fa-user-plus"></i>
+
+                        </div>
+
+                        <span class="stat-label">
+                            First Request
+                        </span>
+
+                    </div>
+
+                    <p>Single-Request Customers</p>
+
+                    <h3 id="newCustomers">0</h3>
+
+                    <div class="stat-card-footer">
+
+                        One prepared order request
+
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-navy">
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                        </div>
+
+                        <span class="stat-label">
+                            Returning
+                        </span>
+
+                    </div>
+
+                    <p>Repeat-Request Customers</p>
+
+                    <h3 id="repeatCustomers">0</h3>
+
+                    <div class="stat-card-footer">
+
+                        Two or more prepared requests
+
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-crimson">
+
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                        </div>
+
+                        <span class="stat-label">
+                            Estimated
+                        </span>
+
+                    </div>
+
+                    <p>Total Request Value</p>
+
+                    <h3 id="customerTotalValue">â‚¹0</h3>
+
+                    <div class="stat-card-footer">
+
+                        Not verified revenue
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CUSTOMER SEGMENTS -->
+
+        <section class="dashboard-section">
+
+            <div class="analytics-grid">
+
+                <article class="dashboard-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <h3>Customer Segments</h3>
+
+                            <p>Based on prepared order activity</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="customer-summary-list">
+
+                        <div class="customer-summary-row">
+
+                            <div>
+
+                                <h4>Single Request</h4>
+
+                                <p>One order request</p>
+
+                            </div>
+
+                            <strong id="segmentNew">0</strong>
+
+                        </div>
+
+                        <div class="customer-summary-row">
+
+                            <div>
+
+                                <h4>Returning Customers</h4>
+
+                                <p>Two to four order requests</p>
+
+                            </div>
+
+                            <strong id="segmentReturning">0</strong>
+
+                        </div>
+
+                        <div class="customer-summary-row">
+
+                            <div>
+
+                                <h4>Frequent Customers</h4>
+
+                                <p>Five or more order requests</p>
+
+                            </div>
+
+                            <strong id="segmentFrequent">0</strong>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <article class="dashboard-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <h3>Account Information</h3>
+
+                            <p>Authentication and database status</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="customer-summary-list">
+
+                        <div class="customer-summary-row">
+
+                            <div>
+
+                                <h4>Registered Accounts</h4>
+
+                                <p>Requires customer database</p>
+
+                            </div>
+
+                            <strong>--</strong>
+
+                        </div>
+
+                        <div class="customer-summary-row">
+
+                            <div>
+
+                                <h4>Account Verification</h4>
+
+                                <p>Backend integration pending</p>
+
+                            </div>
+
+                            <span class="status-badge status-pending">
+
+                                Pending
+
+                            </span>
+
+                        </div>
+
+                        <div class="customer-summary-row">
+
+                            <div>
+
+                                <h4>Customer Data Source</h4>
+
+                                <p>Locally prepared requests</p>
+
+                            </div>
+
+                            <span class="status-badge status-neutral">
+
+                                Demo
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- SEARCH AND FILTERS -->
+
+        <div class="management-toolbar">
+
+            <div class="filter-group">
+
+                <input type="search"
+                       id="customerSearch"
+                       placeholder="Search name, email or phone..."
+                       aria-label="Search customers">
+
+                <select id="customerTypeFilter"
+                        aria-label="Customer type">
+
+                    <option value="all">
+                        All Customers
+                    </option>
+
+                    <option value="new">
+                        Single Request
+                    </option>
+
+                    <option value="repeat">
+                        Repeat Customers
+                    </option>
+
+                    <option value="frequent">
+                        Frequent Customers
+                    </option>
+
+                </select>
+
+                <select id="customerSort"
+                        aria-label="Sort customers">
+
+                    <option value="latest">
+                        Latest Activity
+                    </option>
+
+                    <option value="name">
+                        Name A-Z
+                    </option>
+
+                    <option value="orders">
+                        Most Order Requests
+                    </option>
+
+                    <option value="value">
+                        Highest Request Value
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button type="button"
+                    id="clearCustomerFilters"
+                    class="admin-button admin-button-secondary">
+
+                <i class="fa-solid fa-filter-circle-xmark"></i>
+
+                Clear Filters
+
+            </button>
+
+        </div>
+
+        <!-- CUSTOMER TABLE -->
+
+        <article class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h3>Customer Directory</h3>
+
+                    <p id="customerResultCount">
+
+                        Loading customer profiles...
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Customer</th>
+                            <th>Contact</th>
+                            <th>Requests</th>
+                            <th>Estimated Value</th>
+                            <th>Last Activity</th>
+                            <th>Customer Type</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="customersTableBody">
+
+                        <tr>
+
+                            <td colspan="7"
+                                class="table-empty">
+
+                                Loading customer profiles...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="pagination"
+                 id="customerPagination"></div>
+
+        </article>
+
+    </main>
+
+    <footer class="admin-footer">
+
+        <p>
+
+            &copy; 2026 Handmade Heavens StyleMate.
+            All Rights Reserved.
+
+        </p>
+
+        <span>Admin Dashboard | Version 1.0</span>
+
+    </footer>
+
+</div>
+
+<!-- CUSTOMER DETAILS DIALOG -->
+
+<dialog class="admin-dialog customer-dialog"
+        id="customerDialog"
+        aria-labelledby="customerDialogTitle">
+
+    <div class="dialog-header">
+
+        <h2 id="customerDialogTitle">
+
+            Customer Details
+
+        </h2>
+
+        <button type="button"
+                id="closeCustomerDialog"
+                class="dialog-close"
+                aria-label="Close customer details">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <div class="dialog-body">
+
+        <div id="customerDetailsContent"></div>
+
+        <div class="customer-privacy-note">
+
+            These profiles are created from local order
+            requests and are not verified customer accounts.
+
+            Do not disclose customer information or use
+            demonstration phone numbers for real messages.
+
+        </div>
+
+        <div class="admin-form-actions">
+
+            <button type="button"
+                    id="customerWhatsApp"
+                    class="admin-button customer-whatsapp-button">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                Contact Customer
+
+            </button>
+
+            <button type="button"
+                    id="closeCustomerDetails"
+                    class="admin-button admin-button-secondary">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<!-- TOAST -->
+
+<div class="admin-toast"
+     id="adminToast"
+     role="status"
+     aria-live="polite"
+     hidden></div>
+
+<!-- JAVASCRIPT -->
+
+<script src="/js/products.js?v=2" defer></script>
+<script src="/admin/admin.js?v=2" defer></script>
+
+<script>
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const $ = id => document.getElementById(id);
+
+    const Admin = window.HandmadeAdmin;
+
+    if (!Admin) {
+
+        $("customerResultCount").textContent =
+            "Admin JavaScript could not be loaded.";
+
+        return;
+
+    }
+
+    const escape = Admin.escapeHTML;
+
+    const PAGE_SIZE = 10;
+
+    let customers = [];
+
+    let currentPage = 1;
+
+    let selectedCustomer = null;
+
+    /* =========================================
+       PHONE NORMALIZATION
+    ========================================= */
+
+    function normalizePhone(value) {
+
+        let phone = String(value || "")
+            .replace(/\D/g, "");
+
+        if (/^[6-9][0-9]{9}$/.test(phone)) {
+
+            phone = "91" + phone;
+
+        }
+
+        if (/^91[6-9][0-9]{9}$/.test(phone)) {
+
+            return phone;
+
+        }
+
+        return "";
+
+    }
+
+    function formatPhone(value) {
+
+        const phone = normalizePhone(value);
+
+        return phone
+
+            ? "+91 " + phone.slice(2)
+
+            : "Not available";
+
+    }
+
+    function maskPhone(value) {
+
+        const phone = normalizePhone(value);
+
+        return phone
+
+            ? "+91 ******" + phone.slice(-4)
+
+            : "Not available";
+
+    }
+
+    function maskEmail(value) {
+
+        const email = String(value || "");
+
+        const parts = email.split("@");
+
+        if (parts.length !== 2) {
+
+            return "Not available";
+
+        }
+
+        return parts[0].slice(0, 2) +
+               "***@" +
+               parts[1];
+
+    }
+
+    /* =========================================
+       CUSTOMER INITIALS
+    ========================================= */
+
+    function getInitials(name) {
+
+        const words = String(name || "Guest")
+
+            .trim()
+
+            .split(/\s+/)
+
+            .filter(Boolean);
+
+        return words
+
+            .slice(0, 2)
+
+            .map(word => Array.from(word)[0])
+
+            .join("")
+
+            .toUpperCase() || "G";
+
+    }
+
+    /* =========================================
+       DATE HELPERS
+    ========================================= */
+
+    function dateValue(value) {
+
+        return new Date(value).getTime() || 0;
+
+    }
+
+    /* =========================================
+       BUILD CUSTOMER PROFILES
+    ========================================= */
+
+    function loadCustomers() {
+
+        const orders = Admin.getOrderRequests();
+
+        const customerMap = new Map();
+
+        orders.forEach(order => {
+
+            const details = order.customer || {};
+
+            const phone = normalizePhone(
+                details.phone
+            );
+
+            const email = String(
+                details.email || ""
+            ).trim().toLowerCase();
+
+            const validEmail =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            /*
+             * Group by phone where available.
+             * Otherwise group by email.
+             * Requests without contact details
+             * remain separate guest profiles.
+             */
+
+            const key = phone
+
+                ? "phone:" + phone
+
+                : validEmail
+
+                    ? "email:" + email
+
+                    : "guest:" + order.orderId;
+
+            if (!customerMap.has(key)) {
+
+                customerMap.set(key, {
+
+                    key,
+
+                    name: String(
+                        details.name || "Guest Customer"
+                    ),
+
+                    phone,
+
+                    email: validEmail ? email : "",
+
+                    firstActivity: order.createdAt,
+
+                    lastActivity: order.createdAt,
+
+                    latestAddress:
+                        order.deliveryAddress || {},
+
+                    orders: [],
+
+                    orderCount: 0,
+
+                    totalQuantity: 0,
+
+                    totalValue: 0
+
+                });
+
+            }
+
+            const customer = customerMap.get(key);
+
+            // Avoid duplicate order IDs.
+
+            if (customer.orders.some(
+                item => item.orderId === order.orderId
+            )) {
+
+                return;
+
+            }
+
+            customer.orders.push(order);
+
+            customer.orderCount++;
+
+            customer.totalQuantity +=
+                Admin.getOrderQuantity(order);
+
+            customer.totalValue +=
+                Admin.getOrderAmount(order);
+
+            if (
+
+                dateValue(order.createdAt) <
+
+                dateValue(customer.firstActivity)
+
+            ) {
+
+                customer.firstActivity =
+                    order.createdAt;
+
+            }
+
+            if (
+
+                dateValue(order.createdAt) >
+
+                dateValue(customer.lastActivity)
+
+            ) {
+
+                customer.lastActivity =
+                    order.createdAt;
+
+                customer.latestAddress =
+                    order.deliveryAddress || {};
+
+                customer.name = String(
+                    details.name || customer.name
+                );
+
+                customer.email = validEmail
+
+                    ? email
+
+                    : customer.email;
+
+            }
+
+        });
+
+        customers = Array.from(
+            customerMap.values()
+        ).map((customer, index) => ({
+
+            ...customer,
+
+            profileId:
+
+                "HH-LOCAL-" +
+
+                String(index + 1).padStart(4, "0")
+
+        }));
+
+    }
+
+    /* =========================================
+       CUSTOMER TYPE
+    ========================================= */
+
+    function getCustomerType(customer) {
+
+        if (customer.orderCount >= 5) {
+
+            return {
+
+                label: "Frequent",
+
+                badge: "status-success"
+
+            };
+
+        }
+
+        if (customer.orderCount >= 2) {
+
+            return {
+
+                label: "Returning",
+
+                badge: "status-processing"
+
+            };
+
+        }
+
+        return {
+
+            label: "Single Request",
+
+            badge: "status-pending"
+
+        };
+
+    }
+
+    /* =========================================
+       CUSTOMER STATISTICS
+    ========================================= */
+
+    function renderStatistics() {
+
+        const newCustomers = customers.filter(
+
+            customer => customer.orderCount === 1
+
+        ).length;
+
+        const returningCustomers = customers.filter(
+
+            customer =>
+
+                customer.orderCount >= 2 &&
+
+                customer.orderCount <= 4
+
+        ).length;
+
+        const frequentCustomers = customers.filter(
+
+            customer => customer.orderCount >= 5
+
+        ).length;
+
+        const totalValue = customers.reduce(
+
+            (total, customer) =>
+
+                total + customer.totalValue,
+
+            0
+
+        );
+
+        $("customerTotal").textContent =
+            customers.length;
+
+        $("newCustomers").textContent =
+            newCustomers;
+
+        $("repeatCustomers").textContent =
+            returningCustomers + frequentCustomers;
+
+        $("customerTotalValue").textContent =
+            Admin.formatCurrency(totalValue);
+
+        $("segmentNew").textContent =
+            newCustomers;
+
+        $("segmentReturning").textContent =
+            returningCustomers;
+
+        $("segmentFrequent").textContent =
+            frequentCustomers;
+
+    }
+
+    /* =========================================
+       SEARCH AND FILTER
+    ========================================= */
+
+    function getFilteredCustomers() {
+
+        const search = $("customerSearch")
+
+            .value.trim().toLowerCase();
+
+        const type = $("customerTypeFilter").value;
+
+        const sort = $("customerSort").value;
+
+        const filtered = customers.filter(customer => {
+
+            const searchable = [
+
+                customer.name,
+
+                customer.email,
+
+                customer.phone,
+
+                formatPhone(customer.phone),
+
+                customer.profileId
+
+            ].map(value =>
+
+                String(value || "").toLowerCase()
+
+            );
+
+            const matchesSearch = searchable.some(
+
+                value => value.includes(search)
+
+            );
+
+            let matchesType = true;
+
+            if (type === "new") {
+
+                matchesType =
+                    customer.orderCount === 1;
+
+            }
+
+            if (type === "repeat") {
+
+                matchesType =
+                    customer.orderCount >= 2;
+
+            }
+
+            if (type === "frequent") {
+
+                matchesType =
+                    customer.orderCount >= 5;
+
+            }
+
+            return matchesSearch && matchesType;
+
+        });
+
+        switch (sort) {
+
+            case "name":
+
+                filtered.sort((a, b) =>
+
+                    a.name.localeCompare(b.name)
+
+                );
+
+                break;
+
+            case "orders":
+
+                filtered.sort((a, b) =>
+
+                    b.orderCount - a.orderCount
+
+                );
+
+                break;
+
+            case "value":
+
+                filtered.sort((a, b) =>
+
+                    b.totalValue - a.totalValue
+
+                );
+
+                break;
+
+            default:
+
+                filtered.sort((a, b) =>
+
+                    dateValue(b.lastActivity) -
+
+                    dateValue(a.lastActivity)
+
+                );
+
+        }
+
+        return filtered;
+
+    }
+
+    /* =========================================
+       RENDER CUSTOMER TABLE
+    ========================================= */
+
+    function renderCustomers() {
+
+        const filtered = getFilteredCustomers();
+
+        const totalPages = Math.max(
+
+            1,
+
+            Math.ceil(filtered.length / PAGE_SIZE)
+
+        );
+
+        currentPage = Math.min(
+
+            Math.max(currentPage, 1),
+
+            totalPages
+
+        );
+
+        const start = (currentPage - 1) * PAGE_SIZE;
+
+        const visibleCustomers = filtered.slice(
+
+            start,
+
+            start + PAGE_SIZE
+
+        );
+
+        $("customerResultCount").textContent =
+
+            filtered.length
+
+            ? `Showing ${start + 1}â€“${start + visibleCustomers.length} of ${filtered.length} profiles`
+
+            : "No matching customer profiles";
+
+        const tableBody = $("customersTableBody");
+
+        if (!visibleCustomers.length) {
+
+            tableBody.innerHTML = `
+
+                <tr>
+
+                    <td colspan="7" class="table-empty">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <p>No customer profiles available.</p>
+
+                        <p>
+
+                            Prepare a test order from the
+                            customer website to create a
+                            local customer profile.
+
+                        </p>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        } else {
+
+            tableBody.innerHTML = visibleCustomers
+
+                .map(customer => {
+
+                    const type =
+                        getCustomerType(customer);
+
+                    const index =
+                        customers.indexOf(customer);
+
+                    return `
+
+                        <tr>
+
+                            <td>
+
+                                <div class="customer-profile-cell">
+
+                                    <div class="customer-avatar">
+
+                                        ${escape(
+                                            getInitials(customer.name)
+                                        )}
+
+                                    </div>
+
+                                    <div>
+
+                                        <span class="customer-name">
+
+                                            ${escape(customer.name)}
+
+                                        </span>
+
+                                        <span class="customer-id">
+
+                                            ${escape(customer.profileId)}
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+
+                                ${escape(
+                                    maskPhone(customer.phone)
+                                )}
+
+                                <span class="customer-secondary">
+
+                                    ${escape(
+                                        maskEmail(customer.email)
+                                    )}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                ${customer.orderCount}
+
+                            </td>
+
+                            <td class="product-price">
+
+                                ${Admin.formatCurrency(
+                                    customer.totalValue
+                                )}
+
+                            </td>
+
+                            <td>
+
+                                ${escape(
+                                    Admin.formatDate(
+                                        customer.lastActivity
+                                    )
+                                )}
+
+                            </td>
+
+                            <td>
+
+                                <span class="status-badge ${type.badge}">
+
+                                    ${type.label}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <div class="table-actions">
+
+                                    <button type="button"
+
+                                            class="table-action-button"
+
+                                            data-customer-index="${index}"
+
+                                            title="View customer"
+
+                                            aria-label="View customer">
+
+                                        <i class="fa-regular fa-eye"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                }).join("");
+
+        }
+
+        renderPagination(totalPages);
+
+    }
+
+    /* =========================================
+       PAGINATION
+    ========================================= */
+
+    function renderPagination(totalPages) {
+
+        const container =
+            $("customerPagination");
+
+        container.replaceChildren();
+
+        function addButton(label, page, disabled, active) {
+
+            const button =
+                document.createElement("button");
+
+            button.type = "button";
+
+            button.textContent = label;
+
+            button.disabled = disabled;
+
+            if (active) {
+
+                button.classList.add("active");
+
+                button.setAttribute(
+                    "aria-current",
+                    "page"
+                );
+
+            }
+
+            button.addEventListener("click", () => {
+
+                currentPage = page;
+
+                renderCustomers();
+
+            });
+
+            container.appendChild(button);
+
+        }
+
+        addButton(
+
+            "Previous",
+
+            currentPage - 1,
+
+            currentPage === 1,
+
+            false
+
+        );
+
+        const first = Math.max(
+
+            1,
+
+            currentPage - 2
+
+        );
+
+        const last = Math.min(
+
+            totalPages,
+
+            currentPage + 2
+
+        );
+
+        for (let page = first; page <= last; page++) {
+
+            addButton(
+
+                String(page),
+
+                page,
+
+                false,
+
+                page === currentPage
+
+            );
+
+        }
+
+        addButton(
+
+            "Next",
+
+            currentPage + 1,
+
+            currentPage === totalPages,
+
+            false
+
+        );
+
+    }
+
+    /* =========================================
+       CUSTOMER DETAILS
+    ========================================= */
+
+    function openCustomerDetails(index) {
+
+        const customer = customers[index];
+
+        if (!customer) {
+
+            Admin.showToast(
+
+                "Customer profile unavailable.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+        selectedCustomer = customer;
+
+        const type = getCustomerType(customer);
+
+        const address = customer.latestAddress || {};
+
+        const addressText = [
+
+            address.houseNumber,
+
+            address.street,
+
+            address.landmark,
+
+            address.city,
+
+            address.district,
+
+            address.state,
+
+            address.pincode,
+
+            address.country
+
+        ].filter(Boolean).map(escape).join(", ");
+
+        const orderHistory = customer.orders
+
+            .slice()
+
+            .sort((a, b) =>
+
+                dateValue(b.createdAt) -
+
+                dateValue(a.createdAt)
+
+            )
+
+            .map(order => `
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+
+                            ${escape(order.orderId)}
+
+                        </strong>
+
+                    </td>
+
+                    <td>
+
+                        ${escape(
+                            Admin.formatDate(order.createdAt)
+                        )}
+
+                    </td>
+
+                    <td>
+
+                        ${Admin.getOrderQuantity(order)}
+
+                    </td>
+
+                    <td class="product-price">
+
+                        ${Admin.formatCurrency(
+                            Admin.getOrderAmount(order)
+                        )}
+
+                    </td>
+
+                    <td>
+
+                        <span class="status-badge status-pending">
+
+                            Request Prepared
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <a href="orders.html?id=${encodeURIComponent(
+                            order.orderId
+                        )}"
+
+                           class="table-action-button"
+
+                           aria-label="View order request">
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            `).join("");
+
+        $("customerDetailsContent").innerHTML = `
+
+            <div class="customer-profile-banner">
+
+                <div class="customer-large-avatar">
+
+                    ${escape(
+                        getInitials(customer.name)
+                    )}
+
+                </div>
+
+                <div>
+
+                    <h2>
+
+                        ${escape(customer.name)}
+
+                    </h2>
+
+                    <p>
+
+                        ${escape(customer.profileId)}
+
+                    </p>
+
+                    <span class="status-badge ${type.badge}">
+
+                        ${type.label}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="customer-metrics">
+
+                <div class="customer-metric">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    <p>Order Requests</p>
+
+                    <h3>${customer.orderCount}</h3>
+
+                </div>
+
+                <div class="customer-metric">
+
+                    <i class="fa-solid fa-box"></i>
+
+                    <p>Total Product Quantity</p>
+
+                    <h3>${customer.totalQuantity}</h3>
+
+                </div>
+
+                <div class="customer-metric">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <p>Estimated Request Value</p>
+
+                    <h3>
+
+                        ${Admin.formatCurrency(
+                            customer.totalValue
+                        )}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <div class="customer-information-grid">
+
+                <div class="customer-info-card">
+
+                    <h3>Contact Information</h3>
+
+                    <p>
+
+                        <strong>Name:</strong>
+
+                        ${escape(customer.name)}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Email:</strong>
+
+                        ${escape(
+                            customer.email || "Not provided"
+                        )}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Mobile:</strong>
+
+                        ${escape(
+                            formatPhone(customer.phone)
+                        )}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Account:</strong>
+
+                        Unverified local profile
+
+                    </p>
+
+                </div>
+
+                <div class="customer-info-card">
+
+                    <h3>Customer Activity</h3>
+
+                    <p>
+
+                        <strong>First Request:</strong>
+
+                        ${escape(
+                            Admin.formatDate(
+                                customer.firstActivity
+                            )
+                        )}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Latest Request:</strong>
+
+                        ${escape(
+                            Admin.formatDate(
+                                customer.lastActivity
+                            )
+                        )}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Customer Segment:</strong>
+
+                        ${type.label}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Verified Payments:</strong>
+
+                        Not available
+
+                    </p>
+
+                </div>
+
+                <div class="customer-info-card">
+
+                    <h3>Latest Delivery Address</h3>
+
+                    <p>
+
+                        ${addressText || "Not available"}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Address Type:</strong>
+
+                        ${escape(
+                            address.addressType || "Not provided"
+                        )}
+
+                    </p>
+
+                </div>
+
+                <div class="customer-info-card">
+
+                    <h3>Customer Preferences</h3>
+
+                    <p>
+
+                        <strong>Preferred Payment:</strong>
+
+                        ${escape(
+                            customer.orders[0]?.paymentMethod ||
+                            "Not available"
+                        )}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Marketing Consent:</strong>
+
+                        Not verified
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <h3 class="customer-section-heading">
+
+                Customer Order History
+
+            </h3>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Order ID</th>
+
+                            <th>Date</th>
+
+                            <th>Quantity</th>
+
+                            <th>Estimated Value</th>
+
+                            <th>Request Status</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        ${orderHistory}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        `;
+
+        $("customerWhatsApp").disabled =
+            !customer.phone;
+
+        $("customerDialog").showModal();
+
+    }
+
+    /* =========================================
+       CONTACT CUSTOMER
+    ========================================= */
+
+    $("customerWhatsApp").addEventListener(
+
+        "click",
+
+        function () {
+
+            if (!selectedCustomer) {
+
+                return;
+
+            }
+
+            const phone = normalizePhone(
+                selectedCustomer.phone
+            );
+
+            if (!phone) {
+
+                Admin.showToast(
+
+                    "Valid mobile number unavailable.",
+
+                    "warning"
+
+                );
+
+                return;
+
+            }
+
+            const approved = window.confirm(
+
+                "Only contact customers who have authorized communication.\n\n" +
+
+                "Do not send real messages to demonstration numbers.\n\n" +
+
+                "Continue to WhatsApp?"
+
+            );
+
+            if (!approved) {
+
+                return;
+
+            }
+
+            const message = [
+
+                "Hello,",
+
+                "",
+
+                "This is Handmade Heavens StyleMate.",
+
+                "",
+
+                "We are contacting you regarding your product or order enquiry.",
+
+                "",
+
+                "Please let us know how we can assist you.",
+
+                "",
+
+                "Thank you."
+
+            ].join("\n");
+
+            const url =
+
+                `https://wa.me/${phone}?text=` +
+
+                encodeURIComponent(message);
+
+            window.open(
+
+                url,
+
+                "_blank",
+
+                "noopener,noreferrer"
+
+            );
+
+        }
+
+    );
+
+    /* =========================================
+       PRIVACY-FRIENDLY CSV EXPORT
+    ========================================= */
+
+    function exportCustomers() {
+
+        const filtered = getFilteredCustomers();
+
+        if (!filtered.length) {
+
+            Admin.showToast(
+
+                "No customer profiles available to export.",
+
+                "warning"
+
+            );
+
+            return;
+
+        }
+
+        function csvCell(value) {
+
+            let text = String(value ?? "");
+
+            if (
+
+                /^[\s]*[=+\-@]/.test(text) ||
+
+                /^[\t\r\n]/.test(text)
+
+            ) {
+
+                text = "'" + text;
+
+            }
+
+            return '"' +
+                text.replace(/"/g, '""') +
+                '"';
+
+        }
+
+        /*
+         * Names, phone numbers, emails and addresses
+         * are intentionally excluded from CSV export.
+         */
+
+        const headers = [
+
+            "Local Profile ID",
+
+            "Customer Segment",
+
+            "Order Requests",
+
+            "Total Quantity",
+
+            "Estimated Request Value INR",
+
+            "First Request",
+
+            "Latest Request"
+
+        ];
+
+        const rows = filtered.map(customer => [
+
+            customer.profileId,
+
+            getCustomerType(customer).label,
+
+            customer.orderCount,
+
+            customer.totalQuantity,
+
+            customer.totalValue,
+
+            Admin.formatDate(
+                customer.firstActivity
+            ),
+
+            Admin.formatDate(
+                customer.lastActivity
+            )
+
+        ]);
+
+        const csv = [
+
+            headers,
+
+            ...rows
+
+        ].map(row =>
+
+            row.map(csvCell).join(",")
+
+        ).join("\r\n");
+
+        const blob = new Blob(
+
+            ["\uFEFF", csv],
+
+            {
+
+                type: "text/csv;charset=utf-8;"
+
+            }
+
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+            "handmade-heavens-customer-report.csv";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(
+
+            () => URL.revokeObjectURL(url),
+
+            1000
+
+        );
+
+        Admin.showToast(
+
+            "Customer report exported successfully."
+
+        );
+
+    }
+
+    /* =========================================
+       CLEAR FILTERS
+    ========================================= */
+
+    function clearFilters() {
+
+        $("customerSearch").value = "";
+
+        $("customerTypeFilter").value = "all";
+
+        $("customerSort").value = "latest";
+
+        currentPage = 1;
+
+        renderCustomers();
+
+    }
+
+    /* =========================================
+       RENDER ALL
+    ========================================= */
+
+    function renderAll() {
+
+        renderStatistics();
+
+        renderCustomers();
+
+    }
+
+    /* =========================================
+       EVENTS
+    ========================================= */
+
+    $("customersTableBody").addEventListener(
+
+        "click",
+
+        function (event) {
+
+            const button = event.target.closest(
+
+                "button[data-customer-index]"
+
+            );
+
+            if (!button) {
+
+                return;
+
+            }
+
+            openCustomerDetails(
+
+                Number(button.dataset.customerIndex)
+
+            );
+
+        }
+
+    );
+
+    $("customerSearch").addEventListener(
+
+        "input",
+
+        function () {
+
+            currentPage = 1;
+
+            renderCustomers();
+
+        }
+
+    );
+
+    [
+
+        "customerTypeFilter",
+
+        "customerSort"
+
+    ].forEach(id => {
+
+        $(id).addEventListener(
+
+            "change",
+
+            function () {
+
+                currentPage = 1;
+
+                renderCustomers();
+
+            }
+
+        );
+
+    });
+
+    $("clearCustomerFilters").addEventListener(
+
+        "click",
+
+        clearFilters
+
+    );
+
+    $("exportCustomers").addEventListener(
+
+        "click",
+
+        exportCustomers
+
+    );
+
+    $("refreshCustomers").addEventListener(
+
+        "click",
+
+        function () {
+
+            loadCustomers();
+
+            renderAll();
+
+            Admin.showToast(
+
+                "Customer profiles refreshed."
+
+            );
+
+        }
+
+    );
+
+    $("closeCustomerDialog").addEventListener(
+
+        "click",
+
+        () => $("customerDialog").close()
+
+    );
+
+    $("closeCustomerDetails").addEventListener(
+
+        "click",
+
+        () => $("customerDialog").close()
+
+    );
+
+    $("customerDialog").addEventListener(
+
+        "close",
+
+        function () {
+
+            selectedCustomer = null;
+
+            $("customerDetailsContent")
+                .replaceChildren();
+
+        }
+
+    );
+
+    window.addEventListener(
+
+        "storage",
+
+        function (event) {
+
+            if (
+
+                event.key === "hh_orders" ||
+
+                event.key === null
+
+            ) {
+
+                if ($("customerDialog").open) {
+
+                    $("customerDialog").close();
+
+                }
+
+                loadCustomers();
+
+                renderAll();
+
+            }
+
+        }
+
+    );
+
+    /* =========================================
+       INITIALIZATION
+    ========================================= */
+
+    loadCustomers();
+
+    renderAll();
+
+    console.log(
+
+        "Customer Management initialized:",
+
+        customers.length,
+
+        "local customer profiles"
+
+    );
+
+});
+
+</script>
+
+<script src="/js/session.js" defer></script>
+<script src="/admin/live-admin.js" defer></script>
+<script src="/admin/live-operations.js" defer></script>
+</body>
+</html>
+

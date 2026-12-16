@@ -1,0 +1,719 @@
+
+/* =========================================
+   HANDMADE HEAVENS - STYLEMATE
+   Responsive Design
+========================================= */
+
+
+/* ==============================
+   LARGE DESKTOPS
+============================== */
+
+@media screen and (min-width: 1600px) {
+
+    .hero {
+        min-height: 650px;
+    }
+
+    .hero-content {
+        max-width: 520px;
+    }
+
+    .navigation {
+        gap: 35px;
+    }
+
+    .category-grid {
+        gap: 25px;
+    }
+
+}
+
+
+/* ==============================
+   LAPTOPS
+============================== */
+
+@media screen and (max-width: 1200px) {
+
+    .main-header {
+        padding: 12px 3%;
+        gap: 18px;
+    }
+
+    .brand img {
+        width: 195px;
+        height: 70px;
+    }
+
+    .navigation {
+        gap: 18px;
+    }
+
+    .navigation > a,
+    .dropdown-toggle {
+        font-size: 14px;
+    }
+
+    .header-actions {
+        gap: 16px;
+    }
+
+    .icon-button {
+        font-size: 21px;
+    }
+
+    .hero {
+        min-height: 470px;
+        padding: 40px 5%;
+    }
+
+    .hero-content {
+        width: 42%;
+    }
+
+    .category-grid {
+        gap: 14px;
+    }
+
+    .category-card h3 {
+        font-size: 20px;
+    }
+
+    .customization-section {
+        gap: 40px;
+        padding: 60px 5%;
+    }
+
+    .footer-grid {
+        gap: 25px;
+    }
+
+}
+
+
+/* ==============================
+   TABLETS AND SMALL LAPTOPS
+============================== */
+
+@media screen and (max-width: 1024px) {
+
+    .announcement-bar {
+        justify-content: center;
+    }
+
+    .announcement-links {
+        display: none;
+    }
+
+    .main-header {
+        min-height: 85px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--ivory);
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border-bottom: 2px solid var(--gold);
+        box-shadow: var(--shadow);
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    .navigation.active {
+        display: flex;
+    }
+
+    .navigation > a {
+        padding: 14px 5px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .navigation > a.active::after {
+        display: none;
+    }
+
+    .navigation .stylemate-link {
+        margin: 12px 0;
+        padding: 12px 20px;
+        text-align: center;
+        border-radius: 8px;
+    }
+
+    .dropdown-toggle {
+        width: 100%;
+        text-align: left;
+        padding: 14px 5px;
+    }
+
+    .dropdown-menu {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border: none;
+        background: var(--cream);
+        border-radius: 6px;
+    }
+
+    .dropdown:not(.open) .dropdown-menu {
+        display: none;
+    }
+
+    .dropdown.open .dropdown-menu {
+        display: block;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+
+    .hero h1 {
+        font-size: 60px;
+    }
+
+    .hero-tagline {
+        font-size: 20px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .category-card h3 {
+        font-size: 25px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .customization-content h2 {
+        font-size: 40px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+    }
+
+}
+
+
+/* ==============================
+   TABLETS AND LARGE PHONES
+============================== */
+
+@media screen and (max-width: 768px) {
+
+    .announcement-bar {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .announcement-content {
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
+    .main-header {
+        min-height: 75px;
+        padding: 10px 4%;
+    }
+
+    .brand img {
+        width: 175px;
+        height: 58px;
+    }
+
+    .header-actions {
+        gap: 15px;
+    }
+
+    .icon-button {
+        font-size: 20px;
+    }
+
+    .hero {
+        min-height: 530px;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 35px 5%;
+
+        background-image:
+            linear-gradient(
+                180deg,
+                rgba(255, 247, 233, 0.97) 0%,
+                rgba(255, 247, 233, 0.85) 42%,
+                rgba(255, 247, 233, 0.05) 75%
+            ),
+           url('../images/banners/hero.png');
+
+        background-position: center, 75% bottom;
+        background-size: cover;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .hero h1 {
+        font-size: 56px;
+        margin: 10px 0;
+    }
+
+    .hero-tagline {
+        font-size: 19px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .traditional-decoration {
+        font-size: 18px;
+    }
+
+    .section-heading {
+        gap: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 35px;
+    }
+
+    .heading-decoration {
+        font-size: 25px;
+    }
+
+    .section-description {
+        font-size: 12px;
+        margin-bottom: 25px;
+    }
+
+    .category-section,
+    .featured-section,
+    .benefits-section {
+        padding: 40px 4%;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .category-card {
+        border-radius: 15px 15px 8px 8px;
+    }
+
+    .category-card h3 {
+        font-size: 20px;
+        padding: 12px 4px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .product-info {
+        padding: 13px;
+    }
+
+    .product-info h3 {
+        font-size: 22px;
+    }
+
+    .product-price {
+        font-size: 17px;
+    }
+
+    .festive-section {
+        min-height: 350px;
+        padding: 40px 6%;
+        background-position: 65% center;
+    }
+
+    .festive-content h2 {
+        font-size: 40px;
+    }
+
+    .customization-section {
+        grid-template-columns: 1fr;
+        padding: 45px 6%;
+        gap: 30px;
+    }
+
+    .customization-image {
+        max-width: 500px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .customization-content {
+        text-align: center;
+    }
+
+    .customization-content h2 {
+        font-size: 38px;
+    }
+
+    .customization-features {
+        align-items: center;
+    }
+
+    .stylemate-section {
+        padding: 45px 5%;
+    }
+
+    .stylemate-content h2 {
+        font-size: 45px;
+    }
+
+    .stylemate-content h2 i {
+        font-size: 27px;
+    }
+
+    .tryon-steps {
+        gap: 12px;
+    }
+
+    .tryon-step {
+        padding: 20px 10px;
+    }
+
+    .tryon-step h3 {
+        font-size: 21px;
+    }
+
+    .tryon-step p {
+        font-size: 11px;
+    }
+
+    .footer-grid {
+        padding: 40px 5%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .whatsapp-float {
+        width: 55px;
+        height: 55px;
+        bottom: 18px;
+        right: 18px;
+        font-size: 30px;
+    }
+
+}
+
+
+/* ==============================
+   MOBILE PHONES
+============================== */
+
+@media screen and (max-width: 480px) {
+
+    .announcement-bar {
+        font-size: 10px;
+        min-height: 30px;
+    }
+
+    .announcement-content {
+        gap: 6px;
+    }
+
+    .main-header {
+        padding: 8px 4%;
+        gap: 8px;
+    }
+
+    .brand img {
+        width: 135px;
+        height: 55px;
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+
+    .icon-button {
+        font-size: 18px;
+    }
+
+    .menu-toggle {
+        font-size: 21px;
+    }
+
+    .count-badge {
+        min-width: 15px;
+        height: 15px;
+        font-size: 9px;
+        top: -6px;
+        right: -7px;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 30px 5%;
+    }
+
+    .hero h1 {
+        font-size: 49px;
+    }
+
+    .hero-tagline {
+        font-size: 17px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .primary-button,
+    .outline-button,
+    .gold-button {
+        padding: 12px 20px;
+        font-size: 13px;
+    }
+
+    .section-heading h2 {
+        font-size: 31px;
+    }
+
+    .heading-decoration {
+        font-size: 21px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .category-card h3 {
+        font-size: 21px;
+    }
+
+    .product-grid {
+        gap: 12px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-info h3 {
+        font-size: 20px;
+    }
+
+    .product-category {
+        font-size: 10px;
+    }
+
+    .product-price {
+        font-size: 16px;
+    }
+
+    .old-price {
+        font-size: 11px;
+    }
+
+    .product-actions {
+        gap: 6px;
+    }
+
+    .add-to-cart {
+        padding: 10px 5px;
+        font-size: 11px;
+    }
+
+    .wishlist-button {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .product-badge {
+        font-size: 9px;
+        padding: 4px 8px;
+        top: 8px;
+        left: 8px;
+    }
+
+    .festive-content h2 {
+        font-size: 36px;
+    }
+
+    .festive-content p {
+        font-size: 12px;
+    }
+
+    .customization-content h2 {
+        font-size: 35px;
+    }
+
+    .stylemate-content h2 {
+        font-size: 39px;
+    }
+
+    .stylemate-content > p {
+        font-size: 13px;
+    }
+
+    .tryon-steps {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .tryon-step {
+        padding: 22px;
+    }
+
+    .tryon-step h3 {
+        font-size: 25px;
+    }
+
+    .tryon-step p {
+        font-size: 12px;
+    }
+
+    .privacy-note {
+        font-size: 11px;
+        align-items: flex-start;
+    }
+
+    .benefits-grid {
+        gap: 10px;
+    }
+
+    .benefit-card {
+        padding: 15px 8px;
+    }
+
+    .benefit-card h3 {
+        font-size: 22px;
+    }
+
+    .benefit-card p {
+        font-size: 11px;
+    }
+
+    .benefit-card i {
+        width: 50px;
+        height: 50px;
+        font-size: 22px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-brand h2 {
+        font-size: 32px;
+    }
+
+    .footer-column h3 {
+        font-size: 23px;
+    }
+
+    .footer-column a {
+        font-size: 12px;
+    }
+
+    .search-panel {
+        padding: 15px 4%;
+    }
+
+    .search-panel input {
+        padding: 12px;
+        font-size: 12px;
+        min-width: 0;
+    }
+
+    .search-panel button {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        font-size: 28px;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .whatsapp-tooltip {
+        display: none;
+    }
+
+    .toast {
+        width: 85%;
+        text-align: center;
+        font-size: 12px;
+        bottom: 75px;
+    }
+
+}
+
+
+/* ==============================
+   EXTRA SMALL MOBILE DEVICES
+============================== */
+
+@media screen and (max-width: 360px) {
+
+    .brand img {
+        width: 110px;
+    }
+
+    .header-actions {
+        gap: 9px;
+    }
+
+    .icon-button {
+        font-size: 17px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .category-card h3 {
+        font-size: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .product-info h3 {
+        font-size: 18px;
+    }
+
+}

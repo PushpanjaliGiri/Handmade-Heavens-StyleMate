@@ -1,0 +1,2725 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Order Management | Handmade Heavens Admin</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="/admin/admin.css?v=2">
+
+    <style>
+
+        .order-heading-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .order-details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .order-detail-card {
+            background: #F9FBF9;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .order-detail-card h3 {
+            color: var(--primary);
+            font-family: 'Lora', serif;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .order-detail-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .order-detail-card strong {
+            color: var(--primary);
+        }
+
+        .order-product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .order-product-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .order-product-item img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 7px;
+        }
+
+        .order-product-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .order-product-info h4 {
+            color: var(--primary);
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .order-product-info p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .order-product-amount {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .order-summary {
+            background: var(--cream);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .order-summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        .order-summary-total {
+            border-top: 1px solid var(--gold);
+            padding-top: 15px;
+            color: var(--primary);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .order-section-title {
+            color: var(--primary);
+            font-family: 'Lora', serif;
+            font-size: 20px;
+            margin: 25px 0 15px;
+        }
+
+        .order-status-form {
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .order-status-note {
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #FFF8E9;
+            border: 1px solid #EADBB9;
+            border-radius: 6px;
+            color: #806024;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .order-whatsapp-button {
+            background: #168C48;
+            color: white;
+        }
+
+        .order-whatsapp-button:hover {
+            background: #116B37;
+        }
+
+        .order-dialog {
+            width: min(850px, 94vw);
+        }
+
+        .order-id-text {
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .order-secondary-text {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .order-history {
+            margin-top: 15px;
+        }
+
+        .order-history-entry {
+            border-left: 3px solid var(--gold);
+            background: #F9FBF9;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .order-history-entry strong {
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .order-history-entry p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 768px) {
+
+            .order-details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-product-item {
+                gap: 10px;
+            }
+
+            .order-product-item img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .order-product-amount {
+                font-size: 11px;
+            }
+
+            .order-heading-actions {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+<script src="/js/api.js" defer></script>
+<style>body{visibility:hidden}</style>
+</head>
+
+<body data-page="orders">
+
+<div class="sidebar-overlay"
+     id="sidebarOverlay"
+     hidden></div>
+
+<!-- SIDEBAR -->
+
+<aside class="admin-sidebar" id="adminSidebar">
+
+    <div class="sidebar-brand">
+
+        <a href="index.html" class="admin-logo">
+            <img src="../images/logo.png"
+                 alt="Handmade Heavens StyleMate">
+        </a>
+
+        <h2>Handmade Heavens</h2>
+        <p>STYLEMATE ADMIN</p>
+
+    </div>
+
+    <nav class="sidebar-navigation"
+         aria-label="Admin navigation">
+
+        <span class="sidebar-section-title">
+            WORKSPACE
+        </span>
+
+        <a href="index.html" class="sidebar-link">
+            <i class="fa-solid fa-table-columns"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <span class="sidebar-section-title">
+            STORE MANAGEMENT
+        </span>
+
+        <a href="products.html" class="sidebar-link">
+            <i class="fa-solid fa-box-open"></i>
+            <span>Products</span>
+        </a>
+
+        <a href="products.html?view=categories"
+           class="sidebar-link">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Categories</span>
+        </a>
+
+        <a href="orders.html"
+           class="sidebar-link active"
+           aria-current="page">
+
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>Orders</span>
+
+            <span class="sidebar-count"
+                  id="sidebarOrderCount">0</span>
+
+        </a>
+
+        <a href="customers.html" class="sidebar-link">
+            <i class="fa-solid fa-users"></i>
+            <span>Customers</span>
+        </a>
+
+        <a href="/admin/customizations.html" class="sidebar-link"><i class="fa-solid fa-palette"></i><span>Customization</span></a>
+
+        <a href="products.html?view=inventory"
+           class="sidebar-link">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <span>Inventory</span>
+        </a>
+
+        <span class="sidebar-section-title">
+            BUSINESS
+        </span>
+
+        <a href="index.html#analytics"
+           class="sidebar-link">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Analytics</span>
+        </a>
+
+        <a href="/admin/settings.html" class="sidebar-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+
+        <span class="sidebar-section-title">
+            STORE
+        </span>
+
+        <a href="../index.html"
+           class="sidebar-link"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <i class="fa-solid fa-store"></i>
+            <span>View Website</span>
+
+        </a>
+
+        <button type="button"
+                class="sidebar-link"
+                disabled>
+
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Logout</span>
+
+        </button>
+
+    </nav>
+
+    <div class="sidebar-footer">
+        <span class="sidebar-status-dot"></span>
+        <span>Development Mode</span>
+        <small>Version 1.0</small>
+    </div>
+
+</aside>
+
+<!-- MAIN WORKSPACE -->
+
+<div class="admin-workspace">
+
+    <header class="admin-header">
+
+        <div class="admin-header-left">
+
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle sidebar"
+                    aria-controls="adminSidebar"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <div class="header-breadcrumb">
+
+                <span>Admin</span>
+
+                <i class="fa-solid fa-angle-right"></i>
+
+                <strong>Orders</strong>
+
+            </div>
+
+        </div>
+
+        <div class="admin-header-right">
+
+            <button type="button"
+                    id="refreshOrders"
+                    class="header-icon-button"
+                    title="Refresh orders"
+                    aria-label="Refresh orders">
+
+                <i class="fa-solid fa-rotate-right"></i>
+
+            </button>
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+
+                <div class="admin-profile-details">
+                    <strong>Administrator</strong>
+                    <small>Development Preview</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="admin-main">
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+
+                <span class="section-eyebrow">
+                    STORE MANAGEMENT
+                </span>
+
+                <h1>Order Management</h1>
+
+                <p>
+                    Review customer order requests,
+                    payment preferences and delivery progress.
+                </p>
+
+            </div>
+
+            <div class="order-heading-actions">
+
+                <button type="button"
+                        id="exportOrders"
+                        class="admin-button admin-button-primary">
+
+                    <i class="fa-solid fa-download"></i>
+                    Export Orders
+
+                </button>
+
+                <a href="index.html"
+                   class="admin-button admin-button-secondary">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- DEVELOPMENT NOTICE -->
+
+        <div class="development-notice">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <div>
+
+                <strong>Development Preview</strong>
+
+                <p>
+                    Orders are loaded from this browser.
+                    Status changes are demonstration records only.
+                    They do not confirm actual orders, verify payments,
+                    notify customers or update a live database.
+                    Use fictional customer details during testing.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ORDER STATISTICS -->
+
+        <section class="dashboard-section">
+
+            <div class="statistics-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-green">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+
+                        <span class="stat-label">Orders</span>
+
+                    </div>
+
+                    <p>Total Requests</p>
+                    <h3 id="orderTotal">0</h3>
+
+                    <div class="stat-card-footer">
+                        Locally prepared requests
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-gold">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+
+                        <span class="stat-label">Pending</span>
+
+                    </div>
+
+                    <p>Pending Requests</p>
+                    <h3 id="orderPending">0</h3>
+
+                    <div class="stat-card-footer">
+                        Awaiting demo confirmation
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-navy">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+
+                        <span class="stat-label">Confirmed</span>
+
+                    </div>
+
+                    <p>Confirmed Orders</p>
+                    <h3 id="orderConfirmed">0</h3>
+
+                    <div class="stat-card-footer">
+                        Demo confirmed orders
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-purple">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+
+                        <span class="stat-label">Processing</span>
+
+                    </div>
+
+                    <p>Processing Orders</p>
+                    <h3 id="orderProcessing">0</h3>
+
+                    <div class="stat-card-footer">
+                        Demo preparation stage
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-navy">
+                            <i class="fa-solid fa-truck"></i>
+                        </div>
+
+                        <span class="stat-label">Shipping</span>
+
+                    </div>
+
+                    <p>Shipped Orders</p>
+                    <h3 id="orderShipped">0</h3>
+
+                    <div class="stat-card-footer">
+                        Demo shipping stage
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+
+                        <span class="stat-label">Completed</span>
+
+                    </div>
+
+                    <p>Delivered Orders</p>
+                    <h3 id="orderDelivered">0</h3>
+
+                    <div class="stat-card-footer">
+                        Demo delivery status
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-crimson">
+                            <i class="fa-solid fa-ban"></i>
+                        </div>
+
+                        <span class="stat-label">Cancelled</span>
+
+                    </div>
+
+                    <p>Cancelled Orders</p>
+                    <h3 id="orderCancelled">0</h3>
+
+                    <div class="stat-card-footer">
+                        Demo cancellations
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-card-top">
+
+                        <div class="stat-icon stat-gold">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                        </div>
+
+                        <span class="stat-label">Value</span>
+
+                    </div>
+
+                    <p>Estimated Request Value</p>
+                    <h3 id="orderValue">â‚¹0</h3>
+
+                    <div class="stat-card-footer">
+                        Non-cancelled requests; not revenue
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- FILTERS -->
+
+        <div class="management-toolbar">
+
+            <div class="filter-group">
+
+                <input type="search"
+                       id="orderSearch"
+                       placeholder="Search order ID or customer..."
+                       aria-label="Search orders">
+
+                <select id="orderStatusFilter"
+                        aria-label="Filter order status">
+
+                    <option value="all">All Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="processing">Processing</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+
+                </select>
+
+                <select id="paymentFilter"
+                        aria-label="Filter payment status">
+
+                    <option value="all">All Payments</option>
+                    <option value="unverified">Not Verified</option>
+                    <option value="unpaid">Demo Unpaid</option>
+                    <option value="paid">Demo Paid</option>
+                    <option value="refunded">Demo Refunded</option>
+
+                </select>
+
+                <select id="paymentMethodFilter"
+                        aria-label="Payment method">
+
+                    <option value="all">All Methods</option>
+                    <option value="COD">Cash on Delivery</option>
+                    <option value="UPI">UPI</option>
+
+                </select>
+
+                <select id="orderSort"
+                        aria-label="Sort orders">
+
+                    <option value="latest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="amount-high">Amount: High to Low</option>
+                    <option value="amount-low">Amount: Low to High</option>
+
+                </select>
+
+            </div>
+
+            <button type="button"
+                    id="clearOrderFilters"
+                    class="admin-button admin-button-secondary">
+
+                <i class="fa-solid fa-filter-circle-xmark"></i>
+                Clear Filters
+
+            </button>
+
+        </div>
+
+        <!-- ORDER TABLE -->
+
+        <article class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h3>Customer Order Requests</h3>
+
+                    <p id="orderResultCount">
+                        Loading orders...
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="resetOrderStatuses"
+                        class="admin-button admin-button-secondary">
+
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Reset Demo Statuses
+
+                </button>
+
+            </div>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Items</th>
+                            <th>Amount</th>
+                            <th>Payment</th>
+                            <th>Order Status</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="ordersTableBody">
+
+                        <tr>
+                            <td colspan="8" class="table-empty">
+                                Loading order requests...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="pagination"
+                 id="orderPagination"></div>
+
+        </article>
+
+    </main>
+
+    <footer class="admin-footer">
+
+        <p>
+            &copy; 2026 Handmade Heavens StyleMate.
+            All Rights Reserved.
+        </p>
+
+        <span>Admin Dashboard | Version 1.0</span>
+
+    </footer>
+
+</div>
+
+<!-- ORDER DETAILS DIALOG -->
+
+<dialog class="admin-dialog order-dialog"
+        id="orderDialog"
+        aria-labelledby="orderDialogTitle">
+
+    <div class="dialog-header">
+
+        <h2 id="orderDialogTitle">Order Details</h2>
+
+        <button type="button"
+                class="dialog-close"
+                id="closeOrderDialog"
+                aria-label="Close order details">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <div class="dialog-body">
+
+        <div id="orderDetailsContent"></div>
+
+        <!-- UPDATE ORDER STATUS -->
+
+        <form id="orderStatusForm"
+              class="order-status-form">
+
+            <input type="hidden" id="selectedOrderId">
+
+            <h3 class="order-section-title">
+                Update Order Status
+            </h3>
+
+            <div class="order-status-note">
+
+                Changes below are for demonstration only.
+                Saving a payment status does not verify that
+                money was received or refunded.
+
+            </div>
+
+            <div class="admin-form-grid">
+
+                <div class="admin-form-field">
+
+                    <label for="updateOrderStatus">
+                        Order Status
+                    </label>
+
+                    <select id="updateOrderStatus" required>
+
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+
+                    </select>
+
+                </div>
+
+                <div class="admin-form-field">
+
+                    <label for="updatePaymentStatus">
+                        Demo Payment Status
+                    </label>
+
+                    <select id="updatePaymentStatus" required>
+
+                        <option value="unverified">Not Verified</option>
+                        <option value="unpaid">Unpaid</option>
+                        <option value="paid">Paid</option>
+                        <option value="refunded">Refunded</option>
+
+                    </select>
+
+                </div>
+
+                <div class="admin-form-field">
+
+                    <label for="trackingNumber">
+                        Tracking Number
+                    </label>
+
+                    <input type="text"
+                           id="trackingNumber"
+                           maxlength="100"
+                           placeholder="Optional demo tracking ID">
+
+                </div>
+
+                <div class="admin-form-field">
+
+                    <label for="courierName">
+                        Courier Name
+                    </label>
+
+                    <input type="text"
+                           id="courierName"
+                           maxlength="100"
+                           placeholder="Optional courier name">
+
+                </div>
+
+                <div class="admin-form-field full-width">
+
+                    <label for="adminOrderNotes">
+                        Administrator Notes
+                    </label>
+
+                    <textarea id="adminOrderNotes"
+                              maxlength="1000"
+                              placeholder="Enter internal demonstration notes..."></textarea>
+
+                </div>
+
+            </div>
+
+            <h3 class="order-section-title">
+                Status History
+            </h3>
+
+            <div class="order-history"
+                 id="orderStatusHistory"></div>
+
+            <div class="admin-form-actions">
+
+                <button type="button"
+                        id="contactCustomer"
+                        class="admin-button order-whatsapp-button">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Contact Customer
+
+                </button>
+
+                <button type="button"
+                        id="cancelOrderDialog"
+                        class="admin-button admin-button-secondary">
+
+                    Close
+
+                </button>
+
+                <button type="submit"
+                        class="admin-button admin-button-primary">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Demo Status
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+<!-- TOAST -->
+
+<div class="admin-toast"
+     id="adminToast"
+     role="status"
+     aria-live="polite"
+     hidden></div>
+
+<!-- EXISTING JAVASCRIPT -->
+
+<script src="/js/products.js?v=2" defer></script>
+<script src="/admin/admin.js?v=2" defer></script>
+
+<script>
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const $ = id => document.getElementById(id);
+
+    const Admin = window.HandmadeAdmin;
+
+    if (!Admin) {
+
+        $("orderResultCount").textContent =
+            "Admin JavaScript could not be loaded.";
+
+        return;
+
+    }
+
+    const STORAGE_KEY = "hh_admin_demo_order_statuses";
+
+    const PAGE_SIZE = 10;
+
+    const escape = Admin.escapeHTML;
+
+    const STATUSES = {
+
+        pending: {
+            label: "Pending",
+            badge: "status-pending"
+        },
+
+        confirmed: {
+            label: "Demo Confirmed",
+            badge: "status-confirmed"
+        },
+
+        processing: {
+            label: "Demo Processing",
+            badge: "status-processing"
+        },
+
+        shipped: {
+            label: "Demo Shipped",
+            badge: "status-shipped"
+        },
+
+        delivered: {
+            label: "Demo Delivered",
+            badge: "status-delivered"
+        },
+
+        cancelled: {
+            label: "Demo Cancelled",
+            badge: "status-cancelled"
+        }
+
+    };
+
+    const PAYMENTS = {
+
+        unverified: {
+            label: "Not Verified",
+            badge: "status-neutral"
+        },
+
+        unpaid: {
+            label: "Demo Unpaid",
+            badge: "status-pending"
+        },
+
+        paid: {
+            label: "Demo Paid",
+            badge: "status-success"
+        },
+
+        refunded: {
+            label: "Demo Refunded",
+            badge: "status-processing"
+        }
+
+    };
+
+    let orders = [];
+
+    let demoStatuses = Object.create(null);
+
+    let currentPage = 1;
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    /* =========================================
+       LOAD ORDER REQUESTS
+    ========================================= */
+
+    function loadOrders() {
+
+        orders = Admin.getOrderRequests();
+
+        const saved = Admin.readStorage(
+            STORAGE_KEY,
+            {}
+        );
+
+        demoStatuses = Object.create(null);
+
+        if (saved &&
+            typeof saved === "object" &&
+            !Array.isArray(saved)) {
+
+            Object.entries(saved).forEach(([id, value]) => {
+
+                if (value && typeof value === "object") {
+
+                    demoStatuses[id] = value;
+
+                }
+
+            });
+
+        }
+
+    }
+
+    /* =========================================
+       READ ORDER STATUS
+    ========================================= */
+
+    function getDemoStatus(order) {
+
+        const saved = demoStatuses[order.orderId] || {};
+
+        return {
+
+            status: Object.hasOwn(STATUSES, saved.status)
+
+                ? saved.status
+
+                : "pending",
+
+            paymentStatus: Object.hasOwn(
+                PAYMENTS,
+                saved.paymentStatus
+            )
+
+                ? saved.paymentStatus
+
+                : "unverified",
+
+            trackingNumber: String(
+                saved.trackingNumber || ""
+            ),
+
+            courier: String(
+                saved.courier || ""
+            ),
+
+            notes: String(
+                saved.notes || ""
+            ),
+
+            history: Array.isArray(saved.history)
+
+                ? saved.history.filter(Boolean)
+
+                : []
+
+        };
+
+    }
+
+    /* =========================================
+       ORDER STATISTICS
+    ========================================= */
+
+    function renderStatistics() {
+
+        const counts = {
+
+            pending: 0,
+
+            confirmed: 0,
+
+            processing: 0,
+
+            shipped: 0,
+
+            delivered: 0,
+
+            cancelled: 0
+
+        };
+
+        let estimatedValue = 0;
+
+        orders.forEach(order => {
+
+            const status = getDemoStatus(order).status;
+
+            counts[status]++;
+
+            if (status !== "cancelled") {
+
+                estimatedValue += Admin.getOrderAmount(order);
+
+            }
+
+        });
+
+        $("orderTotal").textContent = orders.length;
+
+        $("orderPending").textContent = counts.pending;
+
+        $("orderConfirmed").textContent = counts.confirmed;
+
+        $("orderProcessing").textContent = counts.processing;
+
+        $("orderShipped").textContent = counts.shipped;
+
+        $("orderDelivered").textContent = counts.delivered;
+
+        $("orderCancelled").textContent = counts.cancelled;
+
+        $("orderValue").textContent =
+            Admin.formatCurrency(estimatedValue);
+
+        $("sidebarOrderCount").textContent =
+            counts.pending;
+
+    }
+
+    /* =========================================
+       FILTER ORDERS
+    ========================================= */
+
+    function getFilteredOrders() {
+
+        const search = $("orderSearch")
+            .value.trim().toLowerCase();
+
+        const status = $("orderStatusFilter").value;
+
+        const payment = $("paymentFilter").value;
+
+        const method = $("paymentMethodFilter").value;
+
+        const sort = $("orderSort").value;
+
+        const filtered = orders.filter(order => {
+
+            const customer = order.customer || {};
+
+            const details = getDemoStatus(order);
+
+            const searchable = [
+
+                order.orderId,
+
+                customer.name,
+
+                customer.phone,
+
+                customer.email
+
+            ].map(value => String(value || "").toLowerCase());
+
+            const matchesSearch = searchable.some(
+
+                value => value.includes(search)
+
+            );
+
+            const matchesStatus =
+
+                status === "all" ||
+
+                details.status === status;
+
+            const matchesPayment =
+
+                payment === "all" ||
+
+                details.paymentStatus === payment;
+
+            const matchesMethod =
+
+                method === "all" ||
+
+                order.paymentMethod === method;
+
+            return (
+
+                matchesSearch &&
+
+                matchesStatus &&
+
+                matchesPayment &&
+
+                matchesMethod
+
+            );
+
+        });
+
+        if (sort === "oldest") {
+
+            filtered.sort((a, b) =>
+
+                (new Date(a.createdAt).getTime() || 0) -
+
+                (new Date(b.createdAt).getTime() || 0)
+
+            );
+
+        } else if (sort === "amount-high") {
+
+            filtered.sort((a, b) =>
+
+                Admin.getOrderAmount(b) -
+
+                Admin.getOrderAmount(a)
+
+            );
+
+        } else if (sort === "amount-low") {
+
+            filtered.sort((a, b) =>
+
+                Admin.getOrderAmount(a) -
+
+                Admin.getOrderAmount(b)
+
+            );
+
+        } else {
+
+            filtered.sort((a, b) =>
+
+                (new Date(b.createdAt).getTime() || 0) -
+
+                (new Date(a.createdAt).getTime() || 0)
+
+            );
+
+        }
+
+        return filtered;
+
+    }
+
+    /* =========================================
+       PAYMENT METHOD LABEL
+    ========================================= */
+
+    function paymentMethodLabel(method) {
+
+        if (method === "COD") {
+            return "Cash on Delivery";
+        }
+
+        if (method === "UPI") {
+            return "UPI";
+        }
+
+        return "Not specified";
+
+    }
+
+    /* =========================================
+       MASK PHONE NUMBER
+    ========================================= */
+
+    function maskPhone(phone) {
+
+        const digits = String(phone || "")
+            .replace(/\D/g, "");
+
+        return digits.length >= 4
+
+            ? "******" + digits.slice(-4)
+
+            : "Not available";
+
+    }
+
+    /* =========================================
+       RENDER ORDER TABLE
+    ========================================= */
+
+    function renderOrders() {
+
+        const filtered = getFilteredOrders();
+
+        const totalPages = Math.max(
+
+            1,
+
+            Math.ceil(filtered.length / PAGE_SIZE)
+
+        );
+
+        currentPage = Math.min(
+
+            Math.max(currentPage, 1),
+
+            totalPages
+
+        );
+
+        const start = (currentPage - 1) * PAGE_SIZE;
+
+        const visibleOrders = filtered.slice(
+
+            start,
+
+            start + PAGE_SIZE
+
+        );
+
+        $("orderResultCount").textContent =
+
+            filtered.length
+
+            ? `Showing ${start + 1}â€“${start + visibleOrders.length} of ${filtered.length} requests`
+
+            : "No matching order requests";
+
+        const body = $("ordersTableBody");
+
+        if (!visibleOrders.length) {
+
+            body.innerHTML = `
+
+                <tr>
+
+                    <td colspan="8" class="table-empty">
+
+                        <i class="fa-solid fa-bag-shopping"></i>
+
+                        <p>No order requests available.</p>
+
+                        <p>
+                            Prepare a test order from the
+                            customer website to populate this page.
+                        </p>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        } else {
+
+            body.innerHTML = visibleOrders.map(order => {
+
+                const details = getDemoStatus(order);
+
+                const status = STATUSES[details.status];
+
+                const payment = PAYMENTS[details.paymentStatus];
+
+                const customer = order.customer || {};
+
+                return `
+
+                    <tr>
+
+                        <td>
+
+                            <span class="order-id-text">
+
+                                ${escape(order.orderId)}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <strong>
+
+                                ${escape(
+                                    customer.name || "Guest"
+                                )}
+
+                            </strong>
+
+                            <span class="order-secondary-text">
+
+                                ${escape(
+                                    maskPhone(customer.phone)
+                                )}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            ${escape(
+                                Admin.formatDate(order.createdAt)
+                            )}
+
+                        </td>
+
+                        <td>
+
+                            ${Admin.getOrderQuantity(order)}
+
+                        </td>
+
+                        <td class="product-price">
+
+                            ${Admin.formatCurrency(
+                                Admin.getOrderAmount(order)
+                            )}
+
+                        </td>
+
+                        <td>
+
+                            <span class="status-badge ${payment.badge}">
+
+                                ${payment.label}
+
+                            </span>
+
+                            <span class="order-secondary-text">
+
+                                ${paymentMethodLabel(
+                                    order.paymentMethod
+                                )}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="status-badge ${status.badge}">
+
+                                ${status.label}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <button type="button"
+
+                                        class="table-action-button"
+
+                                        data-order-id="${escape(order.orderId)}"
+
+                                        aria-label="View order"
+
+                                        title="View order">
+
+                                    <i class="fa-regular fa-eye"></i>
+
+                                </button>
+
+                                <button type="button"
+
+                                        class="table-action-button"
+
+                                        data-order-id="${escape(order.orderId)}"
+
+                                        aria-label="Edit order status"
+
+                                        title="Edit order status">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }).join("");
+
+        }
+
+        renderPagination(totalPages);
+
+    }
+
+    /* =========================================
+       PAGINATION
+    ========================================= */
+
+    function renderPagination(totalPages) {
+
+        const container = $("orderPagination");
+
+        container.replaceChildren();
+
+        function addButton(label, page, disabled, active) {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.textContent = label;
+
+            button.disabled = disabled;
+
+            if (active) {
+
+                button.classList.add("active");
+
+                button.setAttribute("aria-current", "page");
+
+            }
+
+            button.addEventListener("click", () => {
+
+                currentPage = page;
+
+                renderOrders();
+
+            });
+
+            container.appendChild(button);
+
+        }
+
+        addButton(
+
+            "Previous",
+
+            currentPage - 1,
+
+            currentPage === 1,
+
+            false
+
+        );
+
+        const first = Math.max(1, currentPage - 2);
+
+        const last = Math.min(totalPages, currentPage + 2);
+
+        for (let page = first; page <= last; page++) {
+
+            addButton(
+
+                String(page),
+
+                page,
+
+                false,
+
+                page === currentPage
+
+            );
+
+        }
+
+        addButton(
+
+            "Next",
+
+            currentPage + 1,
+
+            currentPage === totalPages,
+
+            false
+
+        );
+
+    }
+
+    /* =========================================
+       VIEW ORDER DETAILS
+    ========================================= */
+
+    function openOrderDetails(orderId) {
+
+        const order = orders.find(
+
+            item => item.orderId === orderId
+
+        );
+
+        if (!order) {
+
+            Admin.showToast(
+                "Order request not found.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        const customer = order.customer || {};
+
+        const address = order.deliveryAddress || {};
+
+        const details = getDemoStatus(order);
+
+        const status = STATUSES[details.status];
+
+        const payment = PAYMENTS[details.paymentStatus];
+
+        const addressText = [
+
+            address.houseNumber,
+
+            address.street,
+
+            address.landmark,
+
+            address.city,
+
+            address.district,
+
+            address.state,
+
+            address.pincode,
+
+            address.country
+
+        ].filter(Boolean).map(escape).join(", ");
+
+        const productsHTML = order.items
+
+            .filter(Boolean)
+
+            .map(product => `
+
+                <div class="order-product-item">
+
+                    <img src="${escape(
+                        Admin.getProductImage(product)
+                    )}"
+
+                         alt="${escape(product.name)}">
+
+                    <div class="order-product-info">
+
+                        <h4>
+
+                            ${escape(
+                                product.name || "Product"
+                            )}
+
+                        </h4>
+
+                        <p>
+
+                            Product ID:
+                            ${escape(product.id || "--")}
+
+                        </p>
+
+                        <p>
+
+                            Size: ${escape(product.size || "N/A")}
+
+                            |
+
+                            Qty: ${Admin.getNumber(product.quantity)}
+
+                        </p>
+
+                        <p>
+
+                            Unit Price:
+                            ${Admin.formatCurrency(product.price)}
+
+                        </p>
+
+                    </div>
+
+                    <span class="order-product-amount">
+
+                        ${Admin.formatCurrency(
+
+                            Admin.getNumber(product.price) *
+
+                            Admin.getNumber(product.quantity)
+
+                        )}
+
+                    </span>
+
+                </div>
+
+            `).join("");
+
+        $("orderDetailsContent").innerHTML = `
+
+            <div class="order-details-grid">
+
+                <div class="order-detail-card">
+
+                    <h3>Order Information</h3>
+
+                    <p>
+
+                        <strong>Order ID:</strong>
+
+                        ${escape(order.orderId)}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Created:</strong>
+
+                        ${escape(
+                            Admin.formatDate(order.createdAt)
+                        )}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Status:</strong>
+
+                        <span class="status-badge ${status.badge}">
+
+                            ${status.label}
+
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Payment Preference:</strong>
+
+                        ${paymentMethodLabel(order.paymentMethod)}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Payment Status:</strong>
+
+                        <span class="status-badge ${payment.badge}">
+
+                            ${payment.label}
+
+                        </span>
+
+                    </p>
+
+                </div>
+
+                <div class="order-detail-card">
+
+                    <h3>Customer Information</h3>
+
+                    <p>
+
+                        <strong>Name:</strong>
+
+                        ${escape(customer.name || "Guest")}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Mobile:</strong>
+
+                        ${escape(customer.phone || "--")}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Email:</strong>
+
+                        ${escape(customer.email || "--")}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Alternate Phone:</strong>
+
+                        ${escape(customer.alternatePhone || "--")}
+
+                    </p>
+
+                </div>
+
+                <div class="order-detail-card">
+
+                    <h3>Delivery Address</h3>
+
+                    <p>
+
+                        ${addressText || "Address not available"}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Address Type:</strong>
+
+                        ${escape(address.addressType || "--")}
+
+                    </p>
+
+                </div>
+
+                <div class="order-detail-card">
+
+                    <h3>Delivery Information</h3>
+
+                    <p>
+
+                        <strong>Courier:</strong>
+
+                        ${escape(details.courier || "Not assigned")}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Tracking Number:</strong>
+
+                        ${escape(details.trackingNumber || "Not available")}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Customer Notes:</strong>
+
+                        ${escape(order.notes || "No notes")}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <h3 class="order-section-title">
+
+                Ordered Products
+
+            </h3>
+
+            <div class="order-product-list">
+
+                ${productsHTML || "<p>No items available.</p>"}
+
+            </div>
+
+            <div class="order-summary">
+
+                <div class="order-summary-row">
+
+                    <span>Total Quantity</span>
+
+                    <strong>
+
+                        ${Admin.getOrderQuantity(order)}
+
+                    </strong>
+
+                </div>
+
+                <div class="order-summary-row">
+
+                    <span>Product Subtotal</span>
+
+                    <strong>
+
+                        ${Admin.formatCurrency(
+                            Admin.getOrderAmount(order)
+                        )}
+
+                    </strong>
+
+                </div>
+
+                <div class="order-summary-row">
+
+                    <span>Delivery Charges</span>
+
+                    <strong>To be confirmed</strong>
+
+                </div>
+
+                <div class="order-summary-row order-summary-total">
+
+                    <span>Estimated Request Value</span>
+
+                    <strong>
+
+                        ${Admin.formatCurrency(
+                            Admin.getOrderAmount(order)
+                        )}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        `;
+
+        $("orderDetailsContent")
+
+            .querySelectorAll("img")
+
+            .forEach(image => {
+
+                image.addEventListener("error", () => {
+
+                    image.src = "../images/logo.png";
+
+                }, { once: true });
+
+            });
+
+        $("selectedOrderId").value = orderId;
+
+        $("updateOrderStatus").value = details.status;
+
+        $("updatePaymentStatus").value = details.paymentStatus;
+
+        $("trackingNumber").value = details.trackingNumber;
+
+        $("courierName").value = details.courier;
+
+        $("adminOrderNotes").value = details.notes;
+
+        renderHistory(details.history);
+
+        $("orderDialogTitle").textContent =
+            "Order Request Details";
+
+        if (!$("orderDialog").open) {
+
+            $("orderDialog").showModal();
+
+        }
+
+    }
+
+    /* =========================================
+       STATUS HISTORY
+    ========================================= */
+
+    function renderHistory(history) {
+
+        const container = $("orderStatusHistory");
+
+        if (!history.length) {
+
+            container.innerHTML = `
+
+                <div class="order-history-entry">
+
+                    <p>No demonstration updates yet.</p>
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+        container.innerHTML = history
+
+            .slice()
+
+            .reverse()
+
+            .map(entry => `
+
+                <div class="order-history-entry">
+
+                    <strong>
+
+                        ${escape(entry.message || "Status updated")}
+
+                    </strong>
+
+                    <p>
+
+                        ${escape(
+                            Admin.formatDate(entry.date)
+                        )}
+
+                    </p>
+
+                </div>
+
+            `).join("");
+
+    }
+
+    /* =========================================
+       SAVE DEMO STATUS
+    ========================================= */
+
+    $("orderStatusForm").addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+            const orderId = $("selectedOrderId").value;
+
+            const order = orders.find(
+
+                item => item.orderId === orderId
+
+            );
+
+            if (!order) {
+
+                Admin.showToast(
+                    "Order request not found.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            const status = $("updateOrderStatus").value;
+
+            const paymentStatus =
+                $("updatePaymentStatus").value;
+
+            if (!Object.hasOwn(STATUSES, status) ||
+
+                !Object.hasOwn(PAYMENTS, paymentStatus)) {
+
+                Admin.showToast(
+                    "Invalid status selection.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            const previous = getDemoStatus(order);
+
+            const updated = {
+
+                status,
+
+                paymentStatus,
+
+                trackingNumber:
+                    $("trackingNumber").value.trim(),
+
+                courier:
+                    $("courierName").value.trim(),
+
+                notes:
+                    $("adminOrderNotes").value.trim(),
+
+                updatedAt:
+                    new Date().toISOString(),
+
+                history: [
+
+                    ...previous.history,
+
+                    {
+
+                        date: new Date().toISOString(),
+
+                        message:
+
+                            `${STATUSES[previous.status].label} â†’ ` +
+
+                            `${STATUSES[status].label}; ` +
+
+                            `Payment: ${PAYMENTS[paymentStatus].label}`
+
+                    }
+
+                ].slice(-50)
+
+            };
+
+            const nextStatuses = Object.assign(
+
+                Object.create(null),
+
+                demoStatuses
+
+            );
+
+            nextStatuses[orderId] = updated;
+
+            if (!Admin.writeStorage(
+                STORAGE_KEY,
+                nextStatuses
+            )) {
+
+                return;
+
+            }
+
+            demoStatuses = nextStatuses;
+
+            renderAll();
+
+            openOrderDetails(orderId);
+
+            Admin.showToast(
+
+                "Demonstration order status saved."
+
+            );
+
+        }
+
+    );
+
+    /* =========================================
+       CONTACT CUSTOMER VIA WHATSAPP
+    ========================================= */
+
+    $("contactCustomer").addEventListener(
+        "click",
+        function () {
+
+            const order = orders.find(
+
+                item => item.orderId ===
+                    $("selectedOrderId").value
+
+            );
+
+            if (!order) {
+                return;
+            }
+
+            let phone = String(
+                order.customer?.phone || ""
+            ).replace(/\D/g, "");
+
+            if (/^[6-9][0-9]{9}$/.test(phone)) {
+
+                phone = "91" + phone;
+
+            }
+
+            if (!/^91[6-9][0-9]{9}$/.test(phone)) {
+
+                Admin.showToast(
+
+                    "Valid Indian customer mobile number unavailable.",
+
+                    "warning"
+
+                );
+
+                return;
+
+            }
+
+            const approved = window.confirm(
+
+                "Open WhatsApp for this customer?\n\n" +
+
+                "Only contact customers who have authorized " +
+
+                "communication. Do not send messages to sample " +
+
+                "phone numbers during testing."
+
+            );
+
+            if (!approved) {
+                return;
+            }
+
+            const message = [
+
+                "Hello,",
+
+                "",
+
+                "This is Handmade Heavens StyleMate.",
+
+                "",
+
+                `Regarding your order request: ${order.orderId}`,
+
+                "",
+
+                "We would like to discuss your order details.",
+
+                "",
+
+                "Thank you."
+
+            ].join("\n");
+
+            const url =
+
+                `https://wa.me/${phone}?text=` +
+
+                encodeURIComponent(message);
+
+            window.open(
+
+                url,
+
+                "_blank",
+
+                "noopener,noreferrer"
+
+            );
+
+        }
+
+    );
+
+    /* =========================================
+       EXPORT ORDER CSV
+    ========================================= */
+
+    function exportOrders() {
+
+        const filtered = getFilteredOrders();
+
+        if (!filtered.length) {
+
+            Admin.showToast(
+
+                "No order requests to export.",
+
+                "warning"
+
+            );
+
+            return;
+
+        }
+
+        function csvCell(value) {
+
+            let text = String(value ?? "");
+
+            if (/^[\s]*[=+\-@]/.test(text) ||
+
+                /^[\t\r\n]/.test(text)) {
+
+                text = "'" + text;
+
+            }
+
+            return '"' + text.replace(/"/g, '""') + '"';
+
+        }
+
+        const headers = [
+
+            "Order ID",
+
+            "Date",
+
+            "Quantity",
+
+            "Estimated Value INR",
+
+            "Payment Preference",
+
+            "Demo Payment Status",
+
+            "Demo Order Status"
+
+        ];
+
+        const rows = filtered.map(order => {
+
+            const details = getDemoStatus(order);
+
+            return [
+
+                order.orderId,
+
+                Admin.formatDate(order.createdAt),
+
+                Admin.getOrderQuantity(order),
+
+                Admin.getOrderAmount(order),
+
+                paymentMethodLabel(order.paymentMethod),
+
+                PAYMENTS[details.paymentStatus].label,
+
+                STATUSES[details.status].label
+
+            ];
+
+        });
+
+        const csv = [
+
+            headers,
+
+            ...rows
+
+        ].map(row =>
+
+            row.map(csvCell).join(",")
+
+        ).join("\r\n");
+
+        const blob = new Blob(
+
+            ["\uFEFF", csv],
+
+            { type: "text/csv;charset=utf-8;" }
+
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+            "handmade-heavens-demo-orders.csv";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(
+
+            () => URL.revokeObjectURL(url),
+
+            1000
+
+        );
+
+        Admin.showToast(
+            "Order request report exported."
+        );
+
+    }
+
+    /* =========================================
+       RESET DEMO STATUSES
+    ========================================= */
+
+    function resetDemoStatuses() {
+
+        const approved = window.confirm(
+
+            "Reset all demonstration order statuses?\n\n" +
+
+            "Original customer order requests will not be deleted."
+
+        );
+
+        if (!approved) {
+            return;
+        }
+
+        try {
+
+            localStorage.removeItem(STORAGE_KEY);
+
+            loadOrders();
+
+            renderAll();
+
+            $("orderDialog").close();
+
+            Admin.showToast(
+
+                "Demonstration statuses reset."
+
+            );
+
+        } catch (error) {
+
+            Admin.showToast(
+
+                "Unable to reset statuses.",
+
+                "error"
+
+            );
+
+        }
+
+    }
+
+    /* =========================================
+       CLEAR FILTERS
+    ========================================= */
+
+    function clearFilters() {
+
+        $("orderSearch").value = "";
+
+        $("orderStatusFilter").value = "all";
+
+        $("paymentFilter").value = "all";
+
+        $("paymentMethodFilter").value = "all";
+
+        $("orderSort").value = "latest";
+
+        currentPage = 1;
+
+        renderOrders();
+
+    }
+
+    /* =========================================
+       RENDER ALL
+    ========================================= */
+
+    function renderAll() {
+
+        renderStatistics();
+
+        renderOrders();
+
+    }
+
+    /* =========================================
+       EVENT LISTENERS
+    ========================================= */
+
+    $("ordersTableBody").addEventListener(
+        "click",
+        event => {
+
+            const button = event.target.closest(
+
+                "button[data-order-id]"
+
+            );
+
+            if (button) {
+
+                openOrderDetails(
+
+                    button.dataset.orderId
+
+                );
+
+            }
+
+        }
+    );
+
+    $("orderSearch").addEventListener(
+        "input",
+        () => {
+
+            currentPage = 1;
+
+            renderOrders();
+
+        }
+    );
+
+    [
+
+        "orderStatusFilter",
+
+        "paymentFilter",
+
+        "paymentMethodFilter",
+
+        "orderSort"
+
+    ].forEach(id => {
+
+        $(id).addEventListener("change", () => {
+
+            currentPage = 1;
+
+            renderOrders();
+
+        });
+
+    });
+
+    $("clearOrderFilters").addEventListener(
+
+        "click",
+
+        clearFilters
+
+    );
+
+    $("exportOrders").addEventListener(
+
+        "click",
+
+        exportOrders
+
+    );
+
+    $("resetOrderStatuses").addEventListener(
+
+        "click",
+
+        resetDemoStatuses
+
+    );
+
+    $("refreshOrders").addEventListener(
+
+        "click",
+
+        () => {
+
+            loadOrders();
+
+            renderAll();
+
+            Admin.showToast(
+                "Order requests refreshed."
+            );
+
+        }
+
+    );
+
+    $("closeOrderDialog").addEventListener(
+
+        "click",
+
+        () => $("orderDialog").close()
+
+    );
+
+    $("cancelOrderDialog").addEventListener(
+
+        "click",
+
+        () => $("orderDialog").close()
+
+    );
+
+    window.addEventListener("storage", event => {
+
+        if (event.key === "hh_orders" ||
+
+            event.key === STORAGE_KEY ||
+
+            event.key === null) {
+
+            loadOrders();
+
+            renderAll();
+
+            if ($("orderDialog").open) {
+
+                $("orderDialog").close();
+
+                Admin.showToast(
+
+                    "Order data changed. Reopen the details to continue.",
+
+                    "warning"
+
+                );
+
+            }
+
+        }
+
+    });
+
+    /* =========================================
+       INITIALIZATION
+    ========================================= */
+
+    loadOrders();
+
+    const requestedStatus = params.get("status");
+
+    if (Object.hasOwn(STATUSES, requestedStatus)) {
+
+        $("orderStatusFilter").value =
+            requestedStatus;
+
+    }
+
+    renderAll();
+
+    const requestedOrder = params.get("id");
+
+    if (requestedOrder) {
+
+        openOrderDetails(requestedOrder);
+
+    }
+
+    console.log(
+
+        "Order Management initialized:",
+
+        orders.length,
+
+        "order requests"
+
+    );
+
+});
+
+</script>
+
+<script src="/js/session.js" defer></script>
+<script src="/admin/live-admin.js" defer></script>
+<script src="/admin/live-operations.js" defer></script>
+</body>
+</html>
+

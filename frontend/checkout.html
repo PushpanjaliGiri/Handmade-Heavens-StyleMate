@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | Handmade Heavens StyleMate</title>
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        body {
+            background: #f3f7f4;
+            color: #17352d;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .checkout-header {
+            background: #17352d;
+            color: white;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .checkout-header a {
+            color: white;
+        }
+
+        .checkout-wrapper {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        #liveCheckoutRoot {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            #liveCheckoutRoot {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script src="/js/api.js" defer></script>
+    <script src="/js/live-checkout.js" defer></script>
+</head>
+
+<body>
+
+    <header class="checkout-header">
+        <h1>Handmade Heavens StyleMate</h1>
+        <p>Secure Checkout</p>
+        <a href="/shop.html">Continue Shopping</a>
+    </header>
+
+    <main class="checkout-wrapper">
+
+        <h1>Complete Your Order</h1>
+
+        <div id="liveCheckoutRoot">
+            Connecting to the store...
+        </div>
+
+    </main>
+
+</body>
+</html>
